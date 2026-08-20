@@ -89,6 +89,19 @@
 </head>
 <body>
 
+<!-- Глобальный спрайт наконечников стрелок для всех SVG-схем -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <marker id="ah-l"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="mk mk-l"/></marker>
+    <marker id="ah-g"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="mk mk-g"/></marker>
+    <marker id="ah-h"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="mk mk-h"/></marker>
+    <marker id="ah-a"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="mk mk-a"/></marker>
+    <marker id="ah-d"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="mk mk-d"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="mk mk-ok"/></marker>
+  </defs>
+</svg>
+
+
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <div id="progress" role="progressbar" aria-label="Прогресс чтения"></div>
 
@@ -185,7 +198,7 @@
         <h3><i class="fa-solid fa-feather" style="color:var(--hermes-2)"></i> Hermes Agent</h3>
         <p class="tagline">Open-source · self-hosted · всё лежит файлами</p>
         <ul>
-          <li><strong>90 000+ звёзд на GitHub</strong> за два месяца</li>
+          <li><strong>200 000+ звёзд на GitHub</strong> — рубеж уже пройден</li>
           <li>Личность в <code>SOUL.md</code>, факты в <code>MEMORY.md</code> и <code>USER.md</code></li>
           <li>Навыки — Markdown-файлы, которые агент <strong>пишет сам</strong></li>
           <li><strong>Curator</strong> чистит библиотеку навыков в фоне</li>
@@ -232,7 +245,7 @@
     <div class="callout callout--tip rv" style="margin-top:22px">
       <div class="callout__title"><i class="fa-solid fa-arrow-right-long"></i> Что изменилось</div>
       <p><strong>SpaceXAI выпустила Grok Bot.</strong> Вместо машины на задачу вы получаете <strong>машину на человека</strong>. Она остаётся включённой, привязана к вашему аккаунту, и весь ростер Ботов её разделяет.</p>
-      <p>Параллельно <strong>Hermes Agent</strong> от NousResearch набрал 90 000+ звёзд на GitHub за два месяца — разработчики тихо строят персональных агентов, которые изучают их рабочий процесс, помнят контекст и работают 24/7. Тот же класс задачи, диаметрально другое инженерное решение.</p>
+      <p>Параллельно <strong>Hermes Agent</strong> от NousResearch перешагнул рубеж <strong>200 000 звёзд на GitHub</strong> — разработчики тихо строят персональных агентов, которые изучают их рабочий процесс, помнят контекст и работают 24/7. Тот же класс задачи, диаметрально другое инженерное решение.</p>
     </div>
 
     <div class="tl rv" style="margin-top:30px">
@@ -322,6 +335,47 @@
         <div class="callout callout--warn">
           <p>Всё остальное <strong>явно заменяемо</strong>: временные каталоги, вручную установленные пакеты и незафиксированное состояние приложений не несут никаких гарантий. <strong>Долговечные файлы проекта должны лежать в общем рабочем пространстве.</strong></p>
         </div>
+<figure class="fig rv" id="fig-grok-zones">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 340" role="img" aria-labelledby="fig-g2-t">
+<title id="fig-g2-t">Одна машина, две гарантии: долговечная зона и заменяемая зона</title>
+<text x="340" y="30" text-anchor="middle" class="t-hd">Одна машина — две разные гарантии</text>
+
+<rect x="24" y="52" width="300" height="216" rx="14" class="bx-ok"/>
+<text x="174" y="80" text-anchor="middle" class="t-b fl-ok" font-size="14">Долговечная зона</text>
+<text x="174" y="100" text-anchor="middle" class="t-xs">переживает обновления и восстановление</text>
+<g class="t-sm">
+<text x="52" y="130" class="t-mono">/workspace</text>
+<text x="52" y="158">Файлы проекта</text>
+<text x="52" y="186">Состояние браузера</text>
+<text x="52" y="214">Поддерживаемые логины</text>
+</g>
+<circle cx="290" cy="126" r="9" class="bx-ok"/><path class="ln-ok" d="M286 126 l3.5 4 l6-8"/>
+<circle cx="290" cy="154" r="9" class="bx-ok"/><path class="ln-ok" d="M286 154 l3.5 4 l6-8"/>
+<circle cx="290" cy="182" r="9" class="bx-ok"/><path class="ln-ok" d="M286 182 l3.5 4 l6-8"/>
+<circle cx="290" cy="210" r="9" class="bx-ok"/><path class="ln-ok" d="M286 210 l3.5 4 l6-8"/>
+<text x="174" y="248" text-anchor="middle" class="t-xs fl-ok">Сохраняется при пересборке машины</text>
+
+<rect x="356" y="52" width="300" height="216" rx="14" class="bx-d"/>
+<text x="506" y="80" text-anchor="middle" class="t-b fl-d" font-size="14">Заменяемая зона</text>
+<text x="506" y="100" text-anchor="middle" class="t-xs">никаких гарантий сохранности</text>
+<g class="t-sm">
+<text x="384" y="130">Временные каталоги</text>
+<text x="384" y="158">Пакеты, поставленные вручную</text>
+<text x="384" y="186">Незафиксированное состояние</text>
+<text x="384" y="214">Всё вне /workspace</text>
+</g>
+<g class="fl-d" font-size="13" text-anchor="middle">
+<text x="626" y="134">!</text><text x="626" y="162">!</text><text x="626" y="190">!</text><text x="626" y="218">!</text>
+</g>
+<text x="506" y="248" text-anchor="middle" class="t-xs fl-d">Может исчезнуть в любой момент</text>
+
+<text x="340" y="300" text-anchor="middle" class="t-sm t-b">Долговечное состояние переживает пересборку. Всё остальное на машине — расходное.</text>
+<text x="340" y="322" text-anchor="middle" class="t-xs">Правило: файлы проекта держите только в /workspace</text>
+</svg>
+</div>
+<figcaption><b>Схема 2.</b> Контракт долговечности делит одну и ту же машину на две зоны с принципиально разными гарантиями. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
         <p><strong>Спецификация машины:</strong> SpaceXAI не публиковала ни операционную систему, ни содержимое образа, ни характеристики машины. Один широко разошедшийся отчёт пользователя, исследовавшего окружение, описывает <strong>Debian, примерно 8 виртуальных CPU, около 16 ГБ памяти и диск в диапазоне сотни гигабайт, без GPU</strong>. Это неофициальные данные.</p>
       </div></div>
     </div>
@@ -337,6 +391,97 @@
           <li>Один Бот может <strong>продолжить с того, что сохранил другой</strong></li>
         </ul>
         <p>Практически: исследовательский Бот сохраняет файл, а пишущий Бот подхватывает его <strong>без загрузки и без дополнительного логина</strong>. Передача не стоит ничего, потому что ничего не нужно устанавливать заново.</p>
+<figure class="fig rv" id="fig-grok-shared">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 400" role="img" aria-labelledby="fig-g1-t">
+  <title id="fig-g1-t">Один облачный компьютер на аккаунт: у каждого Бота свой экран и своя память, но файлы, cookies, логины и учётные данные общие</title>
+  <rect x="8" y="8" width="664" height="384" rx="16" class="bx dash" fill="none"/>
+  <text x="28" y="36" class="t-hd fl-g">Один облачный компьютер на аккаунт</text>
+
+  <g>
+    <rect x="34" y="60" width="180" height="92" rx="12" class="bx-g"/>
+    <text x="124" y="86" text-anchor="middle" class="t-b" font-size="14">Бот 1</text>
+    <text x="124" y="108" text-anchor="middle" class="t-xs">свой экран</text>
+    <text x="124" y="126" text-anchor="middle" class="t-xs">своя память</text>
+    <text x="124" y="144" text-anchor="middle" class="t-xs">своя роль</text>
+  </g>
+  <g>
+    <rect x="250" y="60" width="180" height="92" rx="12" class="bx-g"/>
+    <text x="340" y="86" text-anchor="middle" class="t-b" font-size="14">Бот 2</text>
+    <text x="340" y="108" text-anchor="middle" class="t-xs">свой экран</text>
+    <text x="340" y="126" text-anchor="middle" class="t-xs">своя память</text>
+    <text x="340" y="144" text-anchor="middle" class="t-xs">своя роль</text>
+  </g>
+  <g>
+    <rect x="466" y="60" width="180" height="92" rx="12" class="bx-g"/>
+    <text x="556" y="86" text-anchor="middle" class="t-b" font-size="14">Бот 3</text>
+    <text x="556" y="108" text-anchor="middle" class="t-xs">свой экран</text>
+    <text x="556" y="126" text-anchor="middle" class="t-xs">своя память</text>
+    <text x="556" y="144" text-anchor="middle" class="t-xs">своя роль</text>
+  </g>
+
+  <path class="ln" d="M124 152 L124 190 M340 152 L340 190 M556 152 L556 190"/>
+  <path class="ln" d="M124 190 L556 190 M340 190 L340 212"/>
+  <path class="ln-a" d="M340 212 L340 232" marker-end="url(#ah-a)"/>
+
+  <rect x="34" y="240" width="612" height="118" rx="14" class="bx-a"/>
+  <text x="340" y="266" text-anchor="middle" class="t-b fl-a" font-size="14">Общее для всех Ботов аккаунта</text>
+  <g class="t-sm" text-anchor="middle">
+    <text x="110" y="300" class="t-mono">файлы</text>
+    <text x="110" y="320" class="t-xs">/workspace</text>
+    <text x="264" y="300" class="t-mono">cookies</text>
+    <text x="264" y="320" class="t-xs">браузерные сессии</text>
+    <text x="418" y="300" class="t-mono">логины</text>
+    <text x="418" y="320" class="t-xs">входы в приложения</text>
+    <text x="572" y="300" class="t-mono">креденшелы</text>
+    <text x="572" y="320" class="t-xs">терминал и CLI</text>
+  </g>
+  <text x="340" y="346" text-anchor="middle" class="t-xs">Отдельные Боты — не граница безопасности</text>
+</svg>
+</div>
+<figcaption><b>Схема 1.</b> У каждого Бота свой экран, своя память и своя роль, но все Боты аккаунта работают на одной машине и тянут одни и те же файлы, cookies, логины и учётные данные. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption>
+</figure><figure class="fig rv" id="fig-grok-tradeoff">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 400" role="img" aria-labelledby="fig-g3-t">
+<title id="fig-g3-t">Один общий компьютер: бесплатная передача работы с одной стороны и единая граница безопасности с другой</title>
+<rect x="230" y="16" width="220" height="66" rx="12" class="bx-g"/>
+<text x="340" y="42" text-anchor="middle" class="t-b" font-size="14">Один общий компьютер</text>
+<text x="340" y="64" text-anchor="middle" class="t-xs">cookies · файлы · креденшелы</text>
+
+<path class="ln-g" d="M300 82 L170 118" marker-end="url(#ah-l)"/>
+<path class="ln-d" d="M380 82 L510 118" marker-end="url(#ah-l)"/>
+
+<rect x="24" y="126" width="292" height="200" rx="14" class="bx-ok"/>
+<text x="170" y="152" text-anchor="middle" class="t-b fl-ok" font-size="14">Плюс</text>
+<rect x="46" y="170" width="112" height="50" rx="10" class="bx"/>
+<text x="102" y="192" text-anchor="middle" class="t-sm t-b">Бот-</text>
+<text x="102" y="208" text-anchor="middle" class="t-sm t-b">исследователь</text>
+<path class="ln-ok" d="M162 195 L182 195" marker-end="url(#ah-l)"/>
+<rect x="186" y="170" width="108" height="50" rx="10" class="bx"/>
+<text x="240" y="192" text-anchor="middle" class="t-sm t-b">Бот-</text>
+<text x="240" y="208" text-anchor="middle" class="t-sm t-b">редактор</text>
+<text x="170" y="244" text-anchor="middle" class="t-xs">сохранил файл → второй сразу его подхватил</text>
+<text x="170" y="272" text-anchor="middle" class="t-sm t-b fl-ok">Ни загрузки, ни второго логина</text>
+<text x="170" y="298" text-anchor="middle" class="t-xs">передача работы не стоит ничего</text>
+
+<rect x="364" y="126" width="292" height="200" rx="14" class="bx-d"/>
+<text x="510" y="152" text-anchor="middle" class="t-b fl-d" font-size="14">Предел</text>
+<rect x="384" y="170" width="112" height="50" rx="10" class="bx"/>
+<text x="440" y="199" text-anchor="middle" class="t-sm t-b">Экран Бота A</text>
+<rect x="524" y="170" width="112" height="50" rx="10" class="bx"/>
+<text x="580" y="199" text-anchor="middle" class="t-sm t-b">Экран Бота B</text>
+<path class="ln dash" d="M510 164 L510 226"/>
+<text x="510" y="242" text-anchor="middle" class="t-xs">разные рабочие поверхности</text>
+<rect x="384" y="256" width="252" height="46" rx="10" class="bx-d"/>
+<text x="510" y="284" text-anchor="middle" class="t-sm t-b fl-d">Одна граница безопасности</text>
+
+<text x="340" y="352" text-anchor="middle" class="t-sm t-b">Общий компьютер даёт бесплатный хендофф с одной стороны</text>
+<text x="340" y="370" text-anchor="middle" class="t-sm t-b">и единственную границу безопасности с другой.</text>
+<text x="340" y="392" text-anchor="middle" class="t-xs">Разные экраны — это не разные границы безопасности</text></svg>
+</div>
+<figcaption><b>Схема 3.</b> Свободные передачи работы и общие креденшелы — это один и тот же факт, увиденный с двух сторон. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
         <div class="callout callout--warn">
           <div class="callout__title"><i class="fa-solid fa-key"></i> Правило работы с общей средой</div>
           <p>Не размещайте на компьютере креденшел или файл, если <strong>какой-то другой Бот на вашем аккаунте не должен им пользоваться</strong>. Свободные хендоффы и общие креденшелы — это один и тот же факт, увиденный с двух сторон.</p>
@@ -360,6 +505,42 @@
             <p>Берёт на себя всё остальное: порталы вендоров, менеджеры рекламы, старые внутренние инструменты — всё, у чего нет чистого программного интерфейса.</p>
           </div>
         </div>
+<figure class="fig rv" id="fig-grok-action">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-g4-t">
+<title id="fig-g4-t">Решение: использовать коннектор, если он есть, иначе управлять браузером</title>
+<rect x="256" y="20" width="168" height="52" rx="12" class="bx-g"/>
+<text x="340" y="52" text-anchor="middle" class="t-b" font-size="14">Боту нужен сервис</text>
+<path class="ln" d="M340 72 L340 96" marker-end="url(#ah-l)"/>
+<path class="bx-a" d="M340 100 L432 140 L340 180 L248 140 z"/>
+<text x="340" y="136" text-anchor="middle" class="t-sm t-b">Коннектор</text>
+<text x="340" y="153" text-anchor="middle" class="t-sm t-b">существует?</text>
+
+<path class="ln-ok" d="M248 140 L150 140 L150 196" marker-end="url(#ah-l)"/>
+<text x="196" y="132" text-anchor="middle" class="t-xs fl-ok t-b">Да</text>
+<rect x="46" y="200" width="208" height="66" rx="12" class="bx-ok"/>
+<text x="150" y="226" text-anchor="middle" class="t-b fl-ok" font-size="13.5">Использовать коннектор</text>
+<text x="150" y="248" text-anchor="middle" class="t-xs">структурно, надёжнее, предсказуемо</text>
+
+<path class="ln-a" d="M432 140 L530 140 L530 196" marker-end="url(#ah-l)"/>
+<text x="484" y="132" text-anchor="middle" class="t-xs fl-a t-b">Нет</text>
+<rect x="426" y="200" width="208" height="66" rx="12" class="bx-a"/>
+<text x="530" y="226" text-anchor="middle" class="t-b fl-a" font-size="13.5">Управлять браузером</text>
+<text x="530" y="248" text-anchor="middle" class="t-xs">длинный хвост, визуальные сценарии</text></svg>
+</div>
+<figcaption><b>Схема 4.</b> Коннектор предпочтителен там, где он есть. Пиксельное управление браузером — резервный путь для всего остального. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
+<figure class="vid rv" id="vid-plugins">
+  <video controls preload="metadata" playsinline width="1796" height="1080" aria-label="Подключение коннекторов (Plugins) в Grok Bot">
+    <source src="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/08/integrations.mp4" type="video/mp4">
+    Ваш браузер не воспроизводит встроенное видео. <a class="ext" href="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/08/integrations.mp4" target="_blank" rel="noopener">Откройте файл напрямую</a>.
+  </video>
+  <figcaption>
+    <b>Подключение коннекторов (Plugins) в Grok Bot</b>
+    Коннекторы в текущем приложении отображаются как Plugins и действуют на весь аккаунт, а не на отдельного Бота.
+    <span class="vid-note"><i class="fa-solid fa-circle-info"></i> Видео из первоисточника <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a> и раздаётся с CDN издателя</span>
+  </figcaption>
+</figure>
         <div class="callout callout--warn">
           <p>Поскольку программное покрытие бизнес-софта ограничено, система откатывается к <strong>управлению на уровне пикселей</strong> — а значит, наследует всю хрупкость нижележащего сайта. <strong>Изменение вёрстки, новый запрос согласия или таймаут сессии могут сломать воркфлоу</strong>, который работал раньше.</p>
         </div>
@@ -377,6 +558,64 @@
           <div class="step"><div><h4>Выполните только заблокированный шаг</h4><p>Введите пароль, passkey или код.</p></div></div>
           <div class="step"><div><h4>Верните управление</h4><p>И скажите Боту продолжать.</p></div></div>
         </div>
+<figure class="fig rv" id="fig-grok-takeover">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 430" role="img" aria-labelledby="fig-g5-t">
+<title id="fig-g5-t">Два пути, когда Бот упирается в блокирующий шаг: ручная передача управления или защищённый запрос секрета</title>
+<rect x="20" y="120" width="176" height="150" rx="12" class="bx-g"/>
+<text x="108" y="146" text-anchor="middle" class="t-b" font-size="13.5">Бот упёрся</text>
+<text x="108" y="164" text-anchor="middle" class="t-b" font-size="13.5">в блокирующий шаг</text>
+<g class="t-xs" text-anchor="middle">
+<text x="108" y="192">пароль</text>
+<text x="108" y="210">passkey</text>
+<text x="108" y="228">код 2FA</text>
+<text x="108" y="246">CAPTCHA, оплата, ID</text>
+</g>
+
+<path class="ln-a" d="M196 165 L250 100 L268 100" marker-end="url(#ah-a)"/>
+<text x="236" y="120" text-anchor="middle" class="t-xs fl-a">нет коннектора</text>
+<path class="ln-ok" d="M196 232 L250 330 L268 330" marker-end="url(#ah-ok)"/>
+<text x="240" y="318" text-anchor="middle" class="t-xs fl-ok">есть коннектор</text>
+
+<rect x="268" y="22" width="392" height="176" rx="14" class="bx-a"/>
+<text x="464" y="46" text-anchor="middle" class="t-b fl-a" font-size="13.5">Ручная передача управления</text>
+<g>
+<rect x="284" y="60" width="112" height="42" rx="9" class="bx"/>
+<text x="340" y="79" text-anchor="middle" class="t-xs t-b">Открыть</text>
+<text x="340" y="94" text-anchor="middle" class="t-xs t-b">Agent Computer</text>
+<path class="ln-a" d="M398 81 L414 81" marker-end="url(#ah-a)"/>
+<rect x="418" y="60" width="106" height="42" rx="9" class="bx"/>
+<text x="471" y="86" text-anchor="middle" class="t-xs t-b">Взять контроль</text>
+<path class="ln-a" d="M526 81 L542 81" marker-end="url(#ah-a)"/>
+<rect x="546" y="60" width="100" height="42" rx="9" class="bx"/>
+<text x="596" y="79" text-anchor="middle" class="t-xs t-b">Выполнить</text>
+<text x="596" y="94" text-anchor="middle" class="t-xs t-b">только этот шаг</text>
+</g>
+<path class="ln-a" d="M596 104 L596 118 L400 118 L400 132" marker-end="url(#ah-a)"/>
+<rect x="316" y="136" width="168" height="42" rx="9" class="bx-ok"/>
+<text x="400" y="155" text-anchor="middle" class="t-xs t-b">Вернуть контроль →</text>
+<text x="400" y="170" text-anchor="middle" class="t-xs t-b">Бот продолжает</text>
+
+<rect x="268" y="230" width="392" height="176" rx="14" class="bx-ok"/>
+<text x="464" y="254" text-anchor="middle" class="t-b fl-ok" font-size="13.5">Защищённый запрос секрета</text>
+<rect x="284" y="268" width="150" height="42" rx="9" class="bx"/>
+<text x="359" y="287" text-anchor="middle" class="t-xs t-b">Бот запрашивает</text>
+<text x="359" y="302" text-anchor="middle" class="t-xs t-b">секрет у вас</text>
+<path class="ln-ok" d="M436 289 L456 289" marker-end="url(#ah-ok)"/>
+<rect x="460" y="262" width="186" height="86" rx="10" class="bx dash"/>
+<g class="t-xs" text-anchor="middle">
+<text x="553" y="284">значение замаскировано</text>
+<text x="553" y="304">исключено из транскрипта</text>
+<text x="553" y="324">никогда не видит модель</text>
+</g>
+<path class="ln-ok" d="M553 350 L553 366 L400 366 L400 376" marker-end="url(#ah-ok)"/>
+<text x="400" y="396" text-anchor="middle" class="t-sm t-b fl-ok">Бот продолжает работу</text>
+
+<text x="340" y="424" text-anchor="middle" class="t-xs">Секрет не доходит до модели, а управление всегда возвращается Боту</text>
+</svg>
+</div>
+<figcaption><b>Схема 5.</b> Блокирующий шаг разрешается либо точечным ручным вмешательством, либо защищённым запросом секрета — и в обоих случаях модель секрета не видит. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
         <p>Для поддерживаемых подключений есть <strong>защищённый запрос секрета</strong>: значение маскируется, исключается из транскрипта и <strong>не показывается модели</strong>.</p>
         <div class="callout callout--warn">
           <p><strong>Никогда не вставляйте пароль или одноразовый код в обычный чат.</strong> Takeover-флоу существует именно для того, чтобы эти значения не попадали в транскрипт.</p>
@@ -392,6 +631,46 @@
           <div class="callout__title"><i class="fa-solid fa-eye-slash"></i> Механизм не опубликован</div>
           <p>Является ли это буфером резюме, файлом на диске, поисковым индексом или какой-то комбинацией — <strong>нигде в документации не указано</strong>. Это ключевое отличие от Hermes, где память лежит открытыми файлами с известными лимитами.</p>
         </div>
+<figure class="fig rv" id="fig-grok-duplicate">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="fig-g6-t">
+<title id="fig-g6-t">Дублирование Бота копирует личность, но никогда не копирует память</title>
+<rect x="20" y="120" width="150" height="86" rx="12" class="bx-g"/>
+<text x="95" y="152" text-anchor="middle" class="t-b" font-size="14">Исходный Бот</text>
+<rect x="20" y="222" width="150" height="60" rx="10" class="bx dash"/>
+<text x="95" y="245" text-anchor="middle" class="t-xs">механизм памяти</text>
+<text x="95" y="264" text-anchor="middle" class="t-xs t-b">не опубликован</text>
+<path class="ln dash" d="M95 206 L95 222"/>
+
+<path class="ln-ok" d="M170 148 L232 76 L252 76" marker-end="url(#ah-ok)"/>
+<path class="ln-d" d="M170 178 L232 250 L252 250" marker-end="url(#ah-d)"/>
+<text x="212" y="168" text-anchor="middle" class="t-xs t-b">Дублировать</text>
+
+<rect x="252" y="20" width="196" height="122" rx="12" class="bx-ok"/>
+<text x="350" y="44" text-anchor="middle" class="t-b fl-ok" font-size="13.5">Переносится</text>
+<g class="t-xs" text-anchor="middle">
+<text x="350" y="66">профиль</text><text x="350" y="84">настройки</text>
+<text x="350" y="102">включённые навыки</text><text x="350" y="120">рутины и аватар</text>
+</g>
+<path class="ln-ok" d="M448 80 L488 80" marker-end="url(#ah-ok)"/>
+<rect x="492" y="42" width="164" height="76" rx="12" class="bx-g"/>
+<text x="574" y="68" text-anchor="middle" class="t-b" font-size="13.5">Новый Бот</text>
+<text x="574" y="88" text-anchor="middle" class="t-xs">без истории,</text>
+<text x="574" y="105" text-anchor="middle" class="t-xs">без выученной памяти</text>
+
+<rect x="252" y="212" width="196" height="80" rx="12" class="bx-d"/>
+<text x="350" y="236" text-anchor="middle" class="t-b fl-d" font-size="13.5">Не переносится</text>
+<text x="350" y="258" text-anchor="middle" class="t-xs">история переписки</text>
+<text x="350" y="276" text-anchor="middle" class="t-xs">выученная память</text>
+<path class="ln-d dash" d="M448 252 L500 252"/>
+<g><circle cx="524" cy="252" r="16" class="bx-d"/>
+<path class="ln-d" d="M516 244 L532 260 M532 244 L516 260"/></g>
+
+<text x="340" y="320" text-anchor="middle" class="t-sm t-b">Дублирование Бота копирует его личность, но никогда — его память</text>
+</svg>
+</div>
+<figcaption><b>Схема 6.</b> Клонирование переносит конфигурацию и навыки, но новый Бот стартует с чистой историей и без накопленной памяти. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
         <p><strong>Инженерный итог по Grok Bot:</strong> одна долговечная машина, слой действий «сначала коннектор, потом браузер», аутентификация с человеком в цикле и память на каждого Бота, чьи внутренности остаются закрытыми.</p>
       </div></div>
     </div>
@@ -401,6 +680,11 @@
     <div class="callout callout--warn rv">
       <p>Установите локальное исполнение в <strong>«никогда не разрешено»</strong>, если у Бота нет конкретной причины работать с вашими локальными файлами. Это <strong>никак не ограничивает</strong> облачный компьютер.</p>
     </div>
+
+<div class="shots-wrap rv">
+  <p class="shots-intro"><i class="fa-solid fa-camera"></i> Как выглядят сами экраны настроек Grok Bot — от онбординга до Auto Review — можно посмотреть в оригинальной статье. Скриншоты интерфейса не копируются сюда — они остаются в <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>:</p>
+  <div class="shots"><a class="shot-lnk" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Онбординг и создание первого Бота</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Agent Computer и передача управления</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Settings → Plugins: список коннекторов</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Auto Review: правила Require Approval и Always Allow</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Execution on Local Computer</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Групповой чат нескольких Ботов</span></a></div>
+</div>
 
     <h3 class="rv" style="margin-top:36px">Auto Review: автоматическая проверка действий</h3>
     <p class="rv">Там, где доступно принуждение, Grok Bot оценивает вызовы инструментов и действия на компьютере <strong>до их выполнения</strong>.</p>
@@ -421,6 +705,45 @@
         <p>Когда подходят оба правила — <strong>Require Approval побеждает</strong>.</p>
       </article>
     </div>
+<figure class="fig rv" id="fig-grok-review">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="fig-g8-t">
+<title id="fig-g8-t">Логика Auto Review: Require Approval всегда останавливает действие, Always Allow пропускает только при отсутствии возражений</title>
+<rect x="238" y="16" width="204" height="48" rx="12" class="bx-g"/>
+<text x="340" y="46" text-anchor="middle" class="t-b" font-size="13.5">Предложенное действие</text>
+<path class="ln" d="M340 64 L340 84" marker-end="url(#ah-l)"/>
+<path class="bx-d" d="M340 88 L446 124 L340 160 L234 124 z"/>
+<text x="340" y="120" text-anchor="middle" class="t-xs t-b">Попадает в</text>
+<text x="340" y="136" text-anchor="middle" class="t-xs t-b">Require Approval?</text>
+
+<path class="ln-d" d="M234 124 L120 124 L120 246" marker-end="url(#ah-d)"/>
+<text x="176" y="115" text-anchor="middle" class="t-xs fl-d t-b">Да</text>
+<path class="ln" d="M340 160 L340 180" marker-end="url(#ah-l)"/>
+<text x="358" y="176" class="t-xs">Нет</text>
+<path class="bx-ok" d="M340 184 L446 220 L340 256 L234 220 z"/>
+<text x="340" y="216" text-anchor="middle" class="t-xs t-b">Попадает в</text>
+<text x="340" y="232" text-anchor="middle" class="t-xs t-b">Always Allow?</text>
+
+<path class="ln-ok" d="M446 220 L556 220 L556 250" marker-end="url(#ah-ok)"/>
+<text x="500" y="211" text-anchor="middle" class="t-xs fl-ok t-b">Да</text>
+<rect x="462" y="254" width="188" height="52" rx="11" class="bx-ok"/>
+<text x="556" y="276" text-anchor="middle" class="t-sm t-b fl-ok">Выполняется</text>
+<text x="556" y="294" text-anchor="middle" class="t-sm t-b fl-ok">автоматически</text>
+
+<path class="ln-d" d="M234 220 L180 220 L180 250" marker-end="url(#ah-d)"/>
+<text x="206" y="211" text-anchor="middle" class="t-xs fl-d t-b">Нет</text>
+<rect x="30" y="254" width="188" height="52" rx="11" class="bx-d"/>
+<text x="124" y="276" text-anchor="middle" class="t-sm t-b fl-d">Остановлено</text>
+<text x="124" y="294" text-anchor="middle" class="t-sm t-b fl-d">на подтверждение</text>
+
+<rect x="462" y="90" width="196" height="62" rx="11" class="bx dash"/>
+<text x="560" y="114" text-anchor="middle" class="t-xs t-b">Если правило подходит</text>
+<text x="560" y="132" text-anchor="middle" class="t-xs t-b">к обоим спискам —</text>
+<text x="560" y="148" text-anchor="middle" class="t-xs t-b fl-d">побеждает Require Approval</text>
+</svg>
+</div>
+<figcaption><b>Схема 8.</b> Require Approval всегда останавливает действие, а Always Allow пропускает его только тогда, когда ничто другое не возражает. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
     <div class="callout callout--warn rv" style="margin-top:18px">
       <div class="callout__title"><i class="fa-solid fa-circle-exclamation"></i> Две важные оговорки</div>
       <ul style="margin:0;padding-left:20px">
@@ -444,6 +767,35 @@
       <div class="callout__title"><i class="fa-solid fa-hourglass-half"></i> Главный вывод главы</div>
       <p><strong>Не автоматизируйте первый удачный вывод.</strong> Документированный порядок существует потому, что рутина наследует <strong>каждое неозвученное допущение</strong> задачи, из которой она построена.</p>
     </div>
+<figure class="fig rv" id="fig-grok-order">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 250" role="img" aria-labelledby="fig-g7-t">
+<title id="fig-g7-t">Правильный порядок автоматизации: выполнить задачу, поправить результат, сохранить как навык, затем поставить на расписание</title>
+<rect x="16" y="70" width="146" height="80" rx="12" class="bx"/>
+<text x="89" y="100" text-anchor="middle" class="t-sm t-b">1. Выполнить</text>
+<text x="89" y="118" text-anchor="middle" class="t-sm t-b">одну живую задачу</text>
+<path class="ln-g" d="M164 110 L186 110" marker-end="url(#ah-g)"/>
+<rect x="190" y="70" width="146" height="80" rx="12" class="bx"/>
+<text x="263" y="100" text-anchor="middle" class="t-sm t-b">2. Править вывод,</text>
+<text x="263" y="118" text-anchor="middle" class="t-sm t-b">пока он не надёжен</text>
+<path class="ln-g" d="M338 110 L360 110" marker-end="url(#ah-g)"/>
+<rect x="364" y="70" width="146" height="80" rx="12" class="bx-g"/>
+<text x="437" y="100" text-anchor="middle" class="t-sm t-b">3. Сохранить метод</text>
+<text x="437" y="118" text-anchor="middle" class="t-sm t-b">как навык</text>
+<path class="ln-g" d="M512 110 L534 110" marker-end="url(#ah-g)"/>
+<rect x="538" y="70" width="126" height="80" rx="12" class="bx-ok"/>
+<text x="601" y="100" text-anchor="middle" class="t-sm t-b">4. Поставить</text>
+<text x="601" y="118" text-anchor="middle" class="t-sm t-b">на расписание</text>
+
+<path class="ln-d dash" d="M89 62 Q345 6 601 62" marker-end="url(#ah-d)"/>
+<text x="345" y="30" text-anchor="middle" class="t-xs fl-d t-b">Прыжок через шаги — главная причина ранних разочарований</text>
+
+<text x="340" y="196" text-anchor="middle" class="t-sm t-b">Выполните задачу, поправьте её, сохраните навыком, и только затем ставьте на расписание.</text>
+<text x="340" y="222" text-anchor="middle" class="t-xs">Рутина закрепляет метод — она не изобретает его за вас</text>
+</svg>
+</div>
+<figcaption><b>Схема 7.</b> Порядок здесь важнее скорости: рутина автоматизирует уже проверенный метод, а не догадку. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>.</figcaption></figure>
 
     <div class="tabs" data-tabs="grok" role="tablist" style="margin-top:26px">
       <button class="tab active" data-pane="pane-bot" role="tab" aria-selected="true">Создание Бота</button>
@@ -478,6 +830,18 @@
         <h4><i class="fa-solid fa-graduation-cap" style="color:var(--grok-2)"></i> Что такое навык в Grok Bot</h4>
         <p>Навык — это <strong>переиспользуемый набор инструкций</strong> о том, как выполнять задачу. Он фиксирует шаги, правила принятия решений, ожидаемый вывод и границы безопасности. Навыки доступны всем вашим Ботам, хотя конкретному Боту всё ещё может потребоваться нужный коннектор или логин, чтобы им воспользоваться.</p>
         <p>Вы обращаетесь к сохранённому навыку, набирая <strong>слэш</strong> <code>/</code> в поле ввода, а Ботов, группы, рутины и коннекторы упоминаете через <strong>собаку</strong> <code>@</code>.</p>
+
+<figure class="vid rv" id="vid-grok-skill">
+  <video controls preload="metadata" playsinline width="1646" height="1080" aria-label="Сохранение проверенного метода как навыка в Grok Bot">
+    <source src="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/08/Grok-Bot-skill-creare.mp4" type="video/mp4">
+    Ваш браузер не воспроизводит встроенное видео. <a class="ext" href="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/08/Grok-Bot-skill-creare.mp4" target="_blank" rel="noopener">Откройте файл напрямую</a>.
+  </video>
+  <figcaption>
+    <b>Сохранение проверенного метода как навыка в Grok Bot</b>
+    Сначала один реальный прогон, затем правка вывода до надёжного результата — и только потом сохранение метода как навыка.
+    <span class="vid-note"><i class="fa-solid fa-circle-info"></i> Видео из первоисточника <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a> и раздаётся с CDN издателя</span>
+  </figcaption>
+</figure>
         <h4 style="margin-top:18px">Идеальный навык описывает шесть вещей</h4>
         <div class="grid grid--3">
           <div class="callout" style="margin:0"><strong>1. Когда применять</strong></div>
@@ -506,6 +870,18 @@
           <p><strong>Важно:</strong> перетестируйте продемонстрированный навык после любого изменения сайта, коннектора или формата источника. <strong>Воркфлоу, выученный за один проход по сайту, не имеет никакой защиты от изменения этого сайта.</strong></p>
         </div>
         <p>Запись снижает барьер для людей, которые никогда бы не написали процедуру руками. Она же <strong>перекладывает работу по укреплению этой процедуры на человека</strong>.</p>
+
+<figure class="vid rv" id="vid-grok-teach">
+  <video controls preload="metadata" playsinline width="1646" height="1080" aria-label="Teach a task: обучение браузерному воркфлоу демонстрацией">
+    <source src="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/08/Grok-Bot-teach-task.mp4" type="video/mp4">
+    Ваш браузер не воспроизводит встроенное видео. <a class="ext" href="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/08/Grok-Bot-teach-task.mp4" target="_blank" rel="noopener">Откройте файл напрямую</a>.
+  </video>
+  <figcaption>
+    <b>Teach a task: обучение браузерному воркфлоу демонстрацией</b>
+    Запись фиксирует видимое взаимодействие с компьютером до десяти минут; аудио с микрофона не записывается.
+    <span class="vid-note"><i class="fa-solid fa-circle-info"></i> Видео из первоисточника <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a> и раздаётся с CDN издателя</span>
+  </figcaption>
+</figure>
       </div>
     </div>
 
@@ -558,11 +934,11 @@
     <div class="section__head rv">
       <span class="section__kicker section__kicker--h"><i class="fa-solid fa-feather"></i> Глава 5 · Hermes Agent</span>
       <h2>Агент, который становится лучше, чем дольше вы им пользуетесь</h2>
-      <p><a class="ext" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a> перешагнул <strong>90 000 звёзд на GitHub за два месяца</strong>. Разработчики тихо строят персональных ИИ-агентов, которые изучают их рабочий процесс, помнят их контекст и работают 24/7.</p>
+      <p><a class="ext" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a> перешагнул рубеж <strong>200 000 звёзд на GitHub</strong> — на момент подготовки материала счётчик показывает более <strong>233 000</strong>. Разработчики тихо строят персональных ИИ-агентов, которые изучают их рабочий процесс, помнят их контекст и работают 24/7.</p>
     </div>
 
     <div class="stats rv">
-      <div class="stat"><b class="col-hermes">90 000+</b><span>звёзд на GitHub за 2 месяца</span></div>
+      <div class="stat"><b class="col-hermes">200 000+</b><span>звёзд на GitHub (233k+ на момент проверки)</span></div>
       <div class="stat"><b class="col-hermes">687</b><span>навыков в Skills Hub, 18 категорий</span></div>
       <div class="stat"><b class="col-hermes">3</b><span>слоя памяти</span></div>
       <div class="stat"><b class="col-hermes">$2–10</b><span>стоимость одного прогона GEPA</span></div>
@@ -589,6 +965,59 @@
 
     <h3 class="rv" style="margin-top:36px">Как это устроено внутри</h3>
     <p class="rv">Всё течёт через <strong>единственный класс <code>AIAgent</code></strong> в скрипте <code>run_agent.py</code>. CLI, шлюз сообщений, batch-раннер, интеграция с IDE — все они лишь точки входа в один и тот же core-агент. Именно это делает историю про платформенную независимость реальной. Основной цикл — <strong>ReAct-стиля и синхронный</strong>: собрать системный промпт, проверить необходимость компрессии, сделать прерываемый API-вызов, выполнить вызовы инструментов и снова в цикл.</p>
+<figure class="fig rv" id="fig-hermes-arch">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 400" role="img" aria-labelledby="fig-h1-t">
+<title id="fig-h1-t">Архитектура Hermes Agent: один класс AIAgent, много точек входа, ReAct-цикл с бюджетом 90 ходов</title>
+<rect x="14" y="60" width="130" height="188" rx="12" class="bx"/>
+<text x="79" y="84" text-anchor="middle" class="t-sm t-b">Точки входа</text>
+<g class="t-xs" text-anchor="middle">
+<text x="79" y="112">CLI</text><text x="79" y="138">Gateway</text>
+<text x="79" y="164">ACP (IDE)</text><text x="79" y="190">Batch</text>
+<text x="79" y="216">API-сервер</text>
+</g>
+<path class="ln-h" d="M146 154 L186 154" marker-end="url(#ah-h)"/>
+
+<rect x="190" y="40" width="290" height="228" rx="14" class="bx-h"/>
+<text x="335" y="66" text-anchor="middle" class="t-b fl-h" font-size="14">AIAgent</text>
+<text x="335" y="84" text-anchor="middle" class="t-mono">run_agent.py</text>
+<rect x="208" y="98" width="254" height="34" rx="8" class="bx"/>
+<text x="335" y="120" text-anchor="middle" class="t-xs t-b">Сборка промпта</text>
+<rect x="208" y="138" width="254" height="34" rx="8" class="bx"/>
+<text x="335" y="160" text-anchor="middle" class="t-xs t-b">Резолвинг провайдера (3 формата API)</text>
+<rect x="208" y="178" width="254" height="34" rx="8" class="bx"/>
+<text x="335" y="200" text-anchor="middle" class="t-xs t-b">Диспетчер инструментов</text>
+<rect x="208" y="218" width="254" height="34" rx="8" class="bx"/>
+<text x="335" y="240" text-anchor="middle" class="t-xs t-b">Сжатие контекста</text>
+
+<rect x="190" y="286" width="290" height="52" rx="11" class="bx-a"/>
+<text x="335" y="308" text-anchor="middle" class="t-xs t-b">ReAct-цикл, синхронный</text>
+<text x="335" y="326" text-anchor="middle" class="t-xs t-b fl-a">жёсткий бюджет 90 ходов на всю иерархию</text>
+<path class="ln-a dash" d="M335 268 L335 286"/>
+
+<path class="ln-h" d="M482 110 L522 110" marker-end="url(#ah-h)"/>
+<rect x="526" y="72" width="140" height="76" rx="12" class="bx"/>
+<text x="596" y="98" text-anchor="middle" class="t-xs t-b">Хранилище сессий</text>
+<text x="596" y="120" text-anchor="middle" class="t-mono">SQLite + FTS5</text>
+<text x="596" y="138" text-anchor="middle" class="t-xs">полнотекстовый поиск</text>
+
+<path class="ln-h" d="M482 196 L522 196" marker-end="url(#ah-h)"/>
+<rect x="526" y="164" width="140" height="150" rx="12" class="bx"/>
+<text x="596" y="188" text-anchor="middle" class="t-xs t-b">Бэкенды инструментов</text>
+<g class="t-xs" text-anchor="middle">
+<text x="596" y="212">терминал (6 сред)</text>
+<text x="596" y="232">браузер</text>
+<text x="596" y="252">веб и MCP</text>
+<text x="596" y="272">файлы</text>
+<text x="596" y="292">зрение и TTS</text>
+</g>
+
+<text x="340" y="372" text-anchor="middle" class="t-sm t-b">Один класс — множество лиц: одна и та же логика обслуживает CLI, IDE, Telegram и API</text>
+<text x="340" y="392" text-anchor="middle" class="t-xs">Локально, Docker, SSH, Modal, Daytona или Singularity — выбор среды исполнения не меняет агента</text>
+</svg>
+</div>
+<figcaption><b>Схема 9.</b> Вся система построена вокруг единственного класса с ReAct-циклом; точки входа и среды исполнения подключаются к нему как сменные модули. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
 
     <div class="grid grid--3 rv">
       <article class="card">
@@ -634,6 +1063,58 @@ over politeness theater.</code></pre>
       <h2>У Hermes нет одной памяти — у него три слоя</h2>
       <p>Каждый слой спроектирован под свою цель. Это прямая противоположность закрытой памяти Grok Bot: здесь вы знаете и формат, и лимиты, и поведение.</p>
     </div>
+<figure class="fig rv" id="fig-hermes-memory">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 380" role="img" aria-labelledby="fig-h2-t">
+<title id="fig-h2-t">Три уровня памяти Hermes Agent: в промпте, поиск по сессиям и внешние провайдеры</title>
+<text x="340" y="28" text-anchor="middle" class="t-hd">Три слоя, три скорости</text>
+<path class="ln dash" d="M40 44 L640 44" marker-end="url(#ah-l)"/>
+<text x="60" y="38" class="t-xs">быстрее и меньше</text>
+<text x="620" y="38" text-anchor="end" class="t-xs">медленнее и глубже</text>
+
+<rect x="16" y="60" width="206" height="230" rx="14" class="bx-h"/>
+<text x="119" y="86" text-anchor="middle" class="t-b fl-h" font-size="13.5">Уровень 1 — в промпте</text>
+<rect x="34" y="102" width="170" height="46" rx="9" class="bx"/>
+<text x="119" y="122" text-anchor="middle" class="t-mono">MEMORY.md</text>
+<text x="119" y="140" text-anchor="middle" class="t-xs">2 200 символов</text>
+<rect x="34" y="158" width="170" height="46" rx="9" class="bx"/>
+<text x="119" y="178" text-anchor="middle" class="t-mono">USER.md</text>
+<text x="119" y="196" text-anchor="middle" class="t-xs">1 375 символов</text>
+<text x="119" y="228" text-anchor="middle" class="t-xs">замороженный снимок</text>
+<text x="119" y="248" text-anchor="middle" class="t-xs">безопасен для prefix-кэша</text>
+<text x="119" y="274" text-anchor="middle" class="t-xs t-b fl-h">мгновенно · крошечный объём</text>
+
+<rect x="238" y="60" width="206" height="230" rx="14" class="bx-a"/>
+<text x="341" y="86" text-anchor="middle" class="t-b fl-a" font-size="13.5">Уровень 2 — поиск сессий</text>
+<rect x="256" y="102" width="170" height="46" rx="9" class="bx"/>
+<text x="341" y="122" text-anchor="middle" class="t-mono">SQLite + FTS5</text>
+<text x="341" y="140" text-anchor="middle" class="t-xs">полнотекстовый индекс</text>
+<rect x="256" y="158" width="170" height="46" rx="9" class="bx"/>
+<text x="341" y="178" text-anchor="middle" class="t-mono">session_search</text>
+<text x="341" y="196" text-anchor="middle" class="t-xs">вызывается по требованию</text>
+<text x="341" y="228" text-anchor="middle" class="t-xs">саммари через Gemini Flash</text>
+<text x="341" y="248" text-anchor="middle" class="t-xs">вся история диалогов</text>
+<text x="341" y="274" text-anchor="middle" class="t-xs t-b fl-a">по запросу · объём не ограничен</text>
+
+<rect x="460" y="60" width="206" height="230" rx="14" class="bx-g"/>
+<text x="563" y="86" text-anchor="middle" class="t-b" font-size="13.5">Уровень 3 — внешние</text>
+<rect x="478" y="102" width="170" height="40" rx="9" class="bx"/>
+<text x="563" y="127" text-anchor="middle" class="t-xs t-b">Honcho — диалектика</text>
+<rect x="478" y="150" width="170" height="40" rx="9" class="bx"/>
+<text x="563" y="167" text-anchor="middle" class="t-xs t-b">Holographic — локально</text>
+<text x="563" y="183" text-anchor="middle" class="t-xs">HRR-представления</text>
+<rect x="478" y="198" width="170" height="40" rx="9" class="bx"/>
+<text x="563" y="215" text-anchor="middle" class="t-xs t-b">Supermemory</text>
+<text x="563" y="231" text-anchor="middle" class="t-xs">фенсинг контекста</text>
+<text x="563" y="258" text-anchor="middle" class="t-xs">всего 8 провайдеров на выбор</text>
+<text x="563" y="278" text-anchor="middle" class="t-xs t-b">глубже · модель вас самого</text>
+
+<text x="340" y="326" text-anchor="middle" class="t-sm t-b">Три слоя, три скорости. Агент сам выбирает подходящий под вопрос.</text>
+<text x="340" y="352" text-anchor="middle" class="t-xs">Консолидация запускается примерно при 80% заполнения контекстного окна</text>
+</svg>
+</div>
+<figcaption><b>Схема 10.</b> Первый уровень всегда в промпте и потому мгновенный, второй ищется по требованию, третий строит долгосрочную модель пользователя. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
 
     <div class="acc acc--h open rv">
       <button class="acc__btn" type="button"><span class="acc__num">1</span> Уровень 1 — два крошечных Markdown-файла <i class="fa-solid fa-chevron-down arrow"></i></button>
@@ -775,6 +1256,42 @@ platforms: [linux, macos]
       <div class="step step--h"><div><h4>Уровень 1 — полное содержимое навыка</h4><p>Загружается, только когда навык реально нужен.</p></div></div>
       <div class="step step--h"><div><h4>Уровень 2 — конкретные reference-файлы</h4><p>Агент может углубиться в отдельные справочные файлы внутри навыка.</p></div></div>
     </div>
+<figure class="fig rv" id="fig-hermes-disclosure">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="fig-h3-t">
+<title id="fig-h3-t">Прогрессивное раскрытие навыков: уровень 0 в каталоге, уровень 1 по требованию, уровень 2 при углублении</title>
+<text x="340" y="28" text-anchor="middle" class="t-hd">Платим только за то, что реально используем</text>
+
+<rect x="30" y="52" width="420" height="66" rx="12" class="bx-h"/>
+<text x="52" y="76" class="t-b fl-h" font-size="13.5">Уровень 0 — только имя и описание</text>
+<text x="52" y="100" class="t-xs">≈100 токенов на навык · ≈3 000 токенов на весь каталог из 687 навыков</text>
+<rect x="466" y="52" width="184" height="66" rx="12" class="bx dash"/>
+<text x="558" y="78" text-anchor="middle" class="t-xs t-b">старт сессии</text>
+<text x="558" y="98" text-anchor="middle" class="t-xs">грузит только уровень 0</text>
+
+<path class="ln-h" d="M240 118 L240 142" marker-end="url(#ah-h)"/>
+<text x="256" y="136" class="t-xs fl-h">по требованию</text>
+
+<rect x="30" y="146" width="420" height="66" rx="12" class="bx-a"/>
+<text x="52" y="170" class="t-b fl-a" font-size="13.5">Уровень 1 — полное тело навыка</text>
+<text x="52" y="194" class="t-xs">инструкции и правила подгружаются, когда навык выбран</text>
+<rect x="466" y="146" width="184" height="66" rx="12" class="bx dash"/>
+<text x="558" y="172" text-anchor="middle" class="t-mono">skill_view</text>
+<text x="558" y="192" text-anchor="middle" class="t-xs">поднимает уровень 1</text>
+
+<path class="ln-a" d="M240 212 L240 236" marker-end="url(#ah-a)"/>
+<text x="256" y="230" class="t-xs fl-a">при углублении</text>
+
+<rect x="30" y="240" width="420" height="66" rx="12" class="bx-g"/>
+<text x="52" y="264" class="t-b" font-size="13.5">Уровень 2 — файлы-справочники внутри навыка</text>
+<text x="52" y="288" class="t-xs">агент дочитывает детали только тогда, когда они понадобились</text>
+<rect x="466" y="240" width="184" height="66" rx="12" class="bx dash"/>
+<text x="558" y="266" text-anchor="middle" class="t-xs t-b">агент сам решает</text>
+<text x="558" y="286" text-anchor="middle" class="t-xs">спускаться ли глубже</text>
+</svg>
+</div>
+<figcaption><b>Схема 11.</b> Каталог из сотен навыков стоит около трёх тысяч токенов, потому что полное содержимое подгружается только у выбранного навыка. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
 
     <h3 class="rv" style="margin-top:38px">Цикл самоулучшения — главный дифференциатор</h3>
     <p class="rv">Агент <strong>создаёт свои навыки автономно</strong>, используя инструмент <code>skill_manage</code>. Создание навыка срабатывает, когда:</p>
@@ -805,6 +1322,58 @@ platforms: [linux, macos]
       <div class="callout__title"><i class="fa-solid fa-rotate"></i> Как работает цикл</div>
       <p>Агент встречает проблему → решает её через пробы и ошибки → <strong>сохраняет успешный подход как файл <code>SKILL.md</code></strong> → в следующий раз при похожей проблеме загружает навык и следует проверенной процедуре <strong>вместо повторного изобретения подхода с нуля</strong>.</p>
     </div>
+<figure class="fig rv" id="fig-skill-birth">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-h4-t">
+<title id="fig-h4-t">Как рождается навык: задача, перебор вариантов, рабочее решение, запись через skill_manage и мгновенный доступ в следующей сессии</title>
+<text x="340" y="26" text-anchor="middle" class="t-hd">Как разовое решение становится постоянным навыком</text>
+
+<rect x="18" y="52" width="146" height="72" rx="11" class="bx-d"/>
+<text x="91" y="78" text-anchor="middle" class="t-sm t-b fl-d">Задача впервые</text>
+<text x="91" y="98" text-anchor="middle" class="t-xs">готового рецепта нет</text>
+<text x="91" y="114" text-anchor="middle" class="t-xs">агент идёт наугад</text>
+
+<path class="ln-d" d="M164 88 L188 88" marker-end="url(#ah-d)"/>
+
+<rect x="192" y="52" width="146" height="72" rx="11" class="bx-a"/>
+<text x="265" y="78" text-anchor="middle" class="t-sm t-b fl-a">Проба и ошибка</text>
+<text x="265" y="98" text-anchor="middle" class="t-xs">лишние шаги и тупики</text>
+<text x="265" y="114" text-anchor="middle" class="t-xs">токены тратятся зря</text>
+
+<path class="ln-a" d="M338 88 L362 88" marker-end="url(#ah-a)"/>
+
+<rect x="366" y="52" width="146" height="72" rx="11" class="bx-ok"/>
+<text x="439" y="78" text-anchor="middle" class="t-sm t-b fl-ok">Рабочий путь найден</text>
+<text x="439" y="98" text-anchor="middle" class="t-xs">последовательность,</text>
+<text x="439" y="114" text-anchor="middle" class="t-xs">которая сработала</text>
+
+<path class="ln-ok" d="M512 88 L536 88" marker-end="url(#ah-ok)"/>
+
+<rect x="540" y="52" width="122" height="72" rx="11" class="bx-h"/>
+<text x="601" y="80" text-anchor="middle" class="t-mono fl-h">skill_manage</text>
+<text x="601" y="102" text-anchor="middle" class="t-xs">агент сам</text>
+<text x="601" y="118" text-anchor="middle" class="t-xs">записывает навык</text>
+
+<path class="ln-h" d="M601 124 L601 158" marker-end="url(#ah-h)"/>
+
+<rect x="404" y="164" width="258" height="66" rx="11" class="bx"/>
+<text x="533" y="188" text-anchor="middle" class="t-mono">SKILL.md</text>
+<text x="533" y="210" text-anchor="middle" class="t-xs">имя, описание и полный текст инструкции</text>
+<text x="533" y="224" text-anchor="middle" class="t-xs">лежат обычным файлом в каталоге профиля</text>
+
+<path class="ln-h" d="M404 197 L344 197" marker-end="url(#ah-h)"/>
+
+<rect x="88" y="164" width="252" height="66" rx="11" class="bx-h"/>
+<text x="214" y="188" text-anchor="middle" class="t-sm t-b fl-h">Следующая сессия</text>
+<text x="214" y="210" text-anchor="middle" class="t-xs">навык виден в каталоге на уровне 0</text>
+<text x="214" y="224" text-anchor="middle" class="t-xs">задача решается сразу и по шагам</text>
+
+<text x="340" y="262" text-anchor="middle" class="t-sm t-b">Проба и ошибка оплачивается один раз, а результат остаётся навсегда.</text>
+<text x="340" y="284" text-anchor="middle" class="t-xs">Навык — не код, а текстовая инструкция, которую можно прочитать и поправить руками</text>
+</svg>
+</div>
+<figcaption><b>Схема 13.</b> Навык рождается из первой неуклюжей попытки: как только путь найден, агент записывает его через skill_manage в обычный файл, и со следующей сессии задача решается сразу. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
 
     <p class="rv">Инструмент поддерживает <strong>шесть действий</strong>: <code>create</code>, <code>patch</code> (точечное исправление — предпочтительно, потому что экономно по токенам), <code>edit</code> (полная перезапись), <code>delete</code>, <code>write_file</code> и <code>remove_file</code>.</p>
 
@@ -838,6 +1407,54 @@ platforms: [linux, macos]
         <li>Критические навыки можно <strong>запинить</strong>: <code>hermes curator pin &lt;skill&gt;</code> — защита от архивации и удаления. Патчи и правки при этом проходят, так что агент может улучшить запиненный навык, не требуя от вас предварительного отпинивания.</li>
       </ul>
     </div>
+<figure class="fig rv" id="fig-curator">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 356" role="img" aria-labelledby="fig-h5-t">
+<title id="fig-h5-t">Жизненный цикл навыка под управлением Curator: активный, устаревший через тридцать дней, архивный через девяносто дней и возвращение из архива</title>
+<text x="340" y="26" text-anchor="middle" class="t-hd">Curator: садовник для каталога навыков</text>
+
+<rect x="18" y="48" width="644" height="52" rx="11" class="bx dash"/>
+<text x="40" y="72" class="t-sm t-b">Расписание запусков</text>
+<text x="40" y="90" class="t-xs">через 7 дней после установки, затем каждые 2 часа — короткая ревизия каталога</text>
+<text x="640" y="80" text-anchor="end" class="t-mono fl-h">7д + 2ч</text>
+
+<rect x="24" y="120" width="180" height="92" rx="12" class="bx-ok"/>
+<text x="114" y="146" text-anchor="middle" class="t-b fl-ok" font-size="13.5">Активный</text>
+<text x="114" y="168" text-anchor="middle" class="t-xs">навык вызывался недавно</text>
+<text x="114" y="186" text-anchor="middle" class="t-xs">лежит в каталоге</text>
+<text x="114" y="204" text-anchor="middle" class="t-xs">и виден агенту</text>
+
+<path class="ln-a" d="M204 166 L246 166" marker-end="url(#ah-a)"/>
+<text x="225" y="156" text-anchor="middle" class="t-xs fl-a">30 дней</text>
+<text x="225" y="184" text-anchor="middle" class="t-xs">без вызовов</text>
+
+<rect x="250" y="120" width="180" height="92" rx="12" class="bx-a"/>
+<text x="340" y="146" text-anchor="middle" class="t-b fl-a" font-size="13.5">Устаревший</text>
+<text x="340" y="168" text-anchor="middle" class="t-xs">помечен как неактуальный</text>
+<text x="340" y="186" text-anchor="middle" class="t-xs">но по-прежнему</text>
+<text x="340" y="204" text-anchor="middle" class="t-xs">доступен для вызова</text>
+
+<path class="ln-d" d="M430 166 L472 166" marker-end="url(#ah-d)"/>
+<text x="451" y="156" text-anchor="middle" class="t-xs fl-d">90 дней</text>
+<text x="451" y="184" text-anchor="middle" class="t-xs">без вызовов</text>
+
+<rect x="476" y="120" width="180" height="92" rx="12" class="bx-d"/>
+<text x="566" y="146" text-anchor="middle" class="t-b fl-d" font-size="13.5">Архивный</text>
+<text x="566" y="168" text-anchor="middle" class="t-xs">убран из каталога,</text>
+<text x="566" y="186" text-anchor="middle" class="t-xs">не тратит контекст,</text>
+<text x="566" y="204" text-anchor="middle" class="t-xs">но не удалён</text>
+
+<path class="ln-ok" d="M566 212 L566 240 L114 240 L114 214" marker-end="url(#ah-ok)"/>
+<text x="340" y="258" text-anchor="middle" class="t-xs t-b fl-ok">Возврат из архива в один шаг — навык не потерян, а отложен</text>
+
+<rect x="24" y="272" width="632" height="66" rx="12" class="bx-h"/>
+<text x="46" y="296" class="t-sm t-b fl-h">Перед каждым изменением — снимок каталога</text>
+<text x="46" y="314" class="t-xs">Curator складывает архив tar.gz со всем состоянием навыков, поэтому любую ревизию можно откатить.</text>
+<text x="46" y="331" class="t-xs t-b">Ничего необратимого Curator не делает.</text>
+</svg>
+</div>
+<figcaption><b>Схема 14.</b> Curator не удаляет навыки, а понижает их в статусе: неиспользуемое уходит из контекста, но остаётся в архиве и возвращается одним шагом, а перед каждой ревизией сохраняется снимок. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
 
     <h3 class="rv" style="margin-top:40px">GEPA: эволюция навыков offline по трассам выполнения</h3>
     <p class="rv">Вот где становится интересно. У внутриагентного обучающего цикла (создание навыков + Curator) есть <strong>известная слабость</strong>:</p>
@@ -873,6 +1490,62 @@ platforms: [linux, macos]
 
     <div class="callout callout--ok rv" style="margin-top:20px">
       <p><strong>GPU не требуется.</strong> Всё работает через API-вызовы. Стоимость: <strong>примерно $2–10 за прогон оптимизации</strong>.</p>
+<figure class="fig rv" id="fig-gepa">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 372" role="img" aria-labelledby="fig-h6-t">
+<title id="fig-h6-t">Сравнение GRPO и GEPA: двадцать четыре тысячи прогонов ради изменения весов против шестисот семидесяти восьми прогонов ради изменения текста подсказок</title>
+<text x="340" y="26" text-anchor="middle" class="t-hd">Два способа сделать агента лучше</text>
+
+<rect x="18" y="46" width="312" height="278" rx="14" class="bx-d"/>
+<text x="174" y="72" text-anchor="middle" class="t-b fl-d" font-size="14">GRPO — обучение весов</text>
+
+<rect x="42" y="88" width="264" height="46" rx="10" class="bx"/>
+<text x="174" y="108" text-anchor="middle" class="t-sm t-b">24 000 прогонов</text>
+<text x="174" y="126" text-anchor="middle" class="t-xs">чтобы получить сигнал для обновления</text>
+
+<path class="ln-d" d="M174 134 L174 154" marker-end="url(#ah-d)"/>
+
+<rect x="42" y="158" width="264" height="46" rx="10" class="bx"/>
+<text x="174" y="178" text-anchor="middle" class="t-sm t-b">Числовая награда</text>
+<text x="174" y="196" text-anchor="middle" class="t-xs">одно число вместо объяснения</text>
+
+<path class="ln-d" d="M174 204 L174 224" marker-end="url(#ah-d)"/>
+
+<rect x="42" y="228" width="264" height="46" rx="10" class="bx-d"/>
+<text x="174" y="248" text-anchor="middle" class="t-sm t-b fl-d">Меняются веса модели</text>
+<text x="174" y="266" text-anchor="middle" class="t-xs">нужны GPU, и результат не прочитать</text>
+
+<text x="174" y="298" text-anchor="middle" class="t-xs">Дорого, медленно и непрозрачно</text>
+<text x="174" y="316" text-anchor="middle" class="t-xs">улучшение живёт внутри чекпоинта</text>
+
+<rect x="350" y="46" width="312" height="278" rx="14" class="bx-ok"/>
+<text x="506" y="72" text-anchor="middle" class="t-b fl-ok" font-size="14">GEPA — эволюция подсказок</text>
+
+<rect x="374" y="88" width="264" height="46" rx="10" class="bx"/>
+<text x="506" y="108" text-anchor="middle" class="t-sm t-b">678 прогонов</text>
+<text x="506" y="126" text-anchor="middle" class="t-xs">примерно в 35 раз меньше попыток</text>
+
+<path class="ln-ok" d="M506 134 L506 154" marker-end="url(#ah-ok)"/>
+
+<rect x="374" y="158" width="264" height="46" rx="10" class="bx"/>
+<text x="506" y="178" text-anchor="middle" class="t-sm t-b">Разбор от языковой модели</text>
+<text x="506" y="196" text-anchor="middle" class="t-xs">текстовое объяснение, что пошло не так</text>
+
+<path class="ln-ok" d="M506 204 L506 224" marker-end="url(#ah-ok)"/>
+
+<rect x="374" y="228" width="264" height="46" rx="10" class="bx-ok"/>
+<text x="506" y="248" text-anchor="middle" class="t-sm t-b fl-ok">Меняется текст инструкций</text>
+<text x="506" y="266" text-anchor="middle" class="t-xs">GPU не нужны, правку видно глазами</text>
+
+<text x="506" y="298" text-anchor="middle" class="t-xs">Дешевле, быстрее и полностью читаемо</text>
+<text x="506" y="316" text-anchor="middle" class="t-xs">улучшение живёт в обычном тексте</text>
+
+<text x="340" y="350" text-anchor="middle" class="t-sm t-b">Осмысленный разбор одной неудачи заменяет тысячи слепых попыток.</text>
+<text x="340" y="368" text-anchor="middle" class="t-xs">Эксперименты вынесены в отдельный репозиторий hermes-agent-self-evolution</text>
+</svg>
+</div>
+<figcaption><b>Схема 15.</b> GEPA заменяет числовую награду текстовым разбором ошибки и правит не веса, а инструкции: попыток нужно на порядок меньше, а результат можно прочитать глазами. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
       <p>Это можно пропустить на старте, но крайне эффективно, когда вы упёрлись в стену и не хотите тратить время и деньги на файнтюнинг (RL/GRPO). <a class="ext" href="https://www.dailydoseofds.com/p/how-to-beat-grpo-without-touching-model-weights/" target="_blank" rel="noopener">Подробная статья про GEPA</a> · <a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener">Репозиторий с деталями</a></p>
     </div>
 
@@ -896,6 +1569,62 @@ platforms: [linux, macos]
       <div class="callout__title"><i class="fa-solid fa-key"></i> Главный тезис в одном абзаце</div>
       <p><strong>Выбор в основном о том, кто впитывает эксплуатацию.</strong> Hermes даёт вам инспектируемые файлы и реальную изоляцию — и просит вас запускать и обслуживать машину. Grok Bot убирает обслуживание и <strong>вместе с ним забирает изоляцию</strong>.</p>
     </div>
+<figure class="fig rv" id="fig-isolation">
+<span class="fig__hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> схему можно прокрутить по горизонтали</span>
+<div class="fig__scroll">
+<svg viewBox="0 0 680 380" role="img" aria-labelledby="fig-g9-t">
+<title id="fig-g9-t">Границы изоляции: у Grok Bot одна машина на аккаунт, у Hermes Agent отдельный профиль на каждую роль</title>
+<text x="340" y="26" text-anchor="middle" class="t-hd">Где проходит граница между агентами</text>
+
+<rect x="20" y="46" width="308" height="296" rx="14" class="bx-g"/>
+<text x="174" y="72" text-anchor="middle" class="t-b fl-g" font-size="14">Grok Bot</text>
+<text x="174" y="92" text-anchor="middle" class="t-xs">граница — аккаунт</text>
+
+<rect x="44" y="108" width="80" height="44" rx="9" class="bx"/>
+<text x="84" y="135" text-anchor="middle" class="t-xs t-b">Бот 1</text>
+<rect x="134" y="108" width="80" height="44" rx="9" class="bx"/>
+<text x="174" y="135" text-anchor="middle" class="t-xs t-b">Бот 2</text>
+<rect x="224" y="108" width="80" height="44" rx="9" class="bx"/>
+<text x="264" y="135" text-anchor="middle" class="t-xs t-b">Бот 3</text>
+
+<path class="ln" d="M84 152 L84 172 M174 152 L174 172 M264 152 L264 172"/>
+<path class="ln" d="M84 172 L264 172 M174 172 L174 192"/>
+<path class="ln-a" d="M174 192 L174 210" marker-end="url(#ah-a)"/>
+
+<rect x="44" y="218" width="260" height="70" rx="11" class="bx-a"/>
+<text x="174" y="244" text-anchor="middle" class="t-sm t-b fl-a">Одна машина, один набор доступов</text>
+<text x="174" y="266" text-anchor="middle" class="t-xs">cookies · файлы · логины · CLI</text>
+<text x="174" y="282" text-anchor="middle" class="t-xs">общие для всех Ботов</text>
+<text x="174" y="314" text-anchor="middle" class="t-xs t-b">Разделить доступы между Ботами нельзя</text>
+<text x="174" y="332" text-anchor="middle" class="t-xs">разные экраны ≠ разные права</text>
+
+<rect x="352" y="46" width="308" height="296" rx="14" class="bx-h"/>
+<text x="506" y="72" text-anchor="middle" class="t-b fl-h" font-size="14">Hermes Agent</text>
+<text x="506" y="92" text-anchor="middle" class="t-xs">граница — профиль</text>
+
+<rect x="374" y="108" width="126" height="86" rx="10" class="bx"/>
+<text x="437" y="130" text-anchor="middle" class="t-xs t-b">Профиль «работа»</text>
+<text x="437" y="150" text-anchor="middle" class="t-xs">своя память</text>
+<text x="437" y="168" text-anchor="middle" class="t-xs">свои навыки</text>
+<text x="437" y="186" text-anchor="middle" class="t-xs">свои ключи</text>
+
+<rect x="512" y="108" width="126" height="86" rx="10" class="bx"/>
+<text x="575" y="130" text-anchor="middle" class="t-xs t-b">Профиль «личное»</text>
+<text x="575" y="150" text-anchor="middle" class="t-xs">своя память</text>
+<text x="575" y="168" text-anchor="middle" class="t-xs">свои навыки</text>
+<text x="575" y="186" text-anchor="middle" class="t-xs">свои ключи</text>
+
+<path class="ln dash" d="M506 100 L506 202"/>
+
+<rect x="374" y="212" width="264" height="76" rx="11" class="bx-ok"/>
+<text x="506" y="238" text-anchor="middle" class="t-sm t-b fl-ok">Каждый профиль — свой каталог</text>
+<text x="506" y="258" text-anchor="middle" class="t-mono">~/.hermes/profiles/&lt;имя&gt;</text>
+<text x="506" y="278" text-anchor="middle" class="t-xs">клонируется флагом --clone</text>
+<text x="506" y="314" text-anchor="middle" class="t-xs t-b">Изоляция настраивается вами</text>
+<text x="506" y="332" text-anchor="middle" class="t-xs">и цена этого — ручная настройка каждого профиля</text>
+</svg>
+</div>
+<figcaption><b>Схема 12.</b> В Grok Bot граница изоляции проходит по аккаунту, поэтому все Боты делят один набор доступов. В Hermes Agent границу задаёте вы сами, разводя роли по отдельным профилям. Схема составлена по материалу <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>.</figcaption></figure>
 
     <h3 class="rv" style="margin-top:34px">Сводная таблица по всем осям</h3>
     <div class="table-wrap rv">
@@ -1262,6 +1991,18 @@ source ~/.bashrc   # или ~/.zshrc</code></pre>
         <p>Если хочется говорить с агентом с телефона, направьте его на Telegram-бота. Получите токен бота у <strong><code>@BotFather</code></strong> (команда <code>/newbot</code>), затем получите свой Telegram user ID у <strong><code>@userinfobot</code></strong>. Это даёт полностью рабочего агента.</p>
       </div>
 
+<figure class="vid rv" id="vid-hermes-setup">
+  <video controls preload="metadata" playsinline width="1764" height="1080" aria-label="Установка Hermes Agent и подключение Telegram-бота">
+    <source src="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/05/hermes-1.mp4" type="video/mp4">
+    Ваш браузер не воспроизводит встроенное видео. <a class="ext" href="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/05/hermes-1.mp4" target="_blank" rel="noopener">Откройте файл напрямую</a>.
+  </video>
+  <figcaption>
+    <b>Установка Hermes Agent и подключение Telegram-бота</b>
+    Мастер настройки проводит через провайдера, API-ключ, модель и инструменты, после чего агент отвечает и в терминале, и в Telegram.
+    <span class="vid-note"><i class="fa-solid fa-circle-info"></i> Видео из первоисточника <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a> и раздаётся с CDN издателя</span>
+  </figcaption>
+</figure>
+
       <h4 class="rv" style="margin-top:26px">Добавление новых навыков</h4>
       <p class="rv">Hermes поддерживает собственный официальный <a class="ext" href="https://hermes-agent.nousresearch.com/docs/skills" target="_blank" rel="noopener">Skills Hub</a> с <strong>687 навыками в 18 категориях</strong>. Разбивка:</p>
       <div class="grid grid--4 rv">
@@ -1275,6 +2016,11 @@ source ~/.bashrc   # или ~/.zshrc</code></pre>
       <pre class="rv"><code>hermes skills tap add yourname/your-skills-repo
 hermes skills install yourname/your-skills-repo/&lt;skill-name&gt;</code></pre>
       <p class="rv">Именно так вы делитесь навыками внутри команды или поддерживаете свою приватную коллекцию.</p>
+
+<div class="shots-wrap rv">
+  <p class="shots-intro"><i class="fa-solid fa-camera"></i> Реальные экраны CLI и Skills Hub, а также график роста звёзд репозитория, есть в оригинальной статье. Скриншоты интерфейса не копируются сюда — они остаются в <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a>:</p>
+  <div class="shots"><a class="shot-lnk" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Мастер hermes setup в терминале</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Каталог Skills Hub: 687 навыков и 18 категорий</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>График роста звёзд репозитория на star-history</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Диалог с агентом в Telegram</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Вывод hermes profile list</span></a><a class="shot-lnk" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i><span>Дайджест исследователя, доставленный cron-заданием</span></a></div>
+</div>
     </div>
 
     <!-- HERMES MULTI -->
@@ -1289,6 +2035,18 @@ hermes profile list</code></pre>
       <div class="callout callout--hermes rv">
         <p><code>--clone</code> копирует конфиг и <code>.env</code> вашего профиля по умолчанию как отправную точку.</p>
       </div>
+
+<figure class="vid rv" id="vid-hermes-profiles">
+  <video controls preload="metadata" playsinline width="1764" height="1080" aria-label="Создание изолированных профилей Hermes: дизайнер, программист, исследователь">
+    <source src="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/05/hermes-2.mp4" type="video/mp4">
+    Ваш браузер не воспроизводит встроенное видео. <a class="ext" href="https://storage.ghost.io/c/3f/df/3fdf6ed2-17ac-4b12-a693-8078bd13e748/content/media/2026/05/hermes-2.mp4" target="_blank" rel="noopener">Откройте файл напрямую</a>.
+  </video>
+  <figcaption>
+    <b>Создание изолированных профилей Hermes: дизайнер, программист, исследователь</b>
+    Каждый профиль — полностью изолированный инстанс со своим конфигом, памятью, навыками, сессиями и SOUL.md.
+    <span class="vid-note"><i class="fa-solid fa-circle-info"></i> Видео из первоисточника <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a> и раздаётся с CDN издателя</span>
+  </figcaption>
+</figure>
 
       <h4 class="rv" style="margin-top:24px">Свой Telegram-бот для каждого профиля</h4>
       <p class="rv">Каждому профилю нужен <strong>свой бот от BotFather</strong>. Telegram допускает <strong>только одно соединение на токен</strong>, поэтому шаринг ломает работу. Запустите <code>/newbot</code> три раза у BotFather, сохраните три токена, затем прогоните мастер шлюза по разу на профиль:</p>
@@ -1477,7 +2235,7 @@ Set this up as a recurring cron job.</code></pre>
         <a href="#t-g16" data-src="grok">16. Grok Bot против Hermes</a>
         <a href="#t-g17" data-src="grok">17. Установка на macOS</a>
         <a href="#t-g18" data-src="grok">18. Заключение по Grok Bot</a>
-        <a href="#t-h1" data-src="hermes">19. Hermes: 90 000 звёзд</a>
+        <a href="#t-h1" data-src="hermes">19. Hermes: 200 000+ звёзд</a>
         <a href="#t-h2" data-src="hermes">20. Что делает его другим</a>
         <a href="#t-h3" data-src="hermes">21. Как он построен</a>
         <a href="#t-h4" data-src="hermes">22. До памяти: SOUL.md</a>
@@ -1855,14 +2613,14 @@ Set this up as a recurring cron job.</code></pre>
         <article class="tr-block" id="t-h1" data-src="hermes">
           <div class="tr-block__head">
             <span class="tr-tag tr-tag--hermes">Hermes</span>
-            <h4>90 000 звёзд за два месяца</h4>
+            <h4>Более 200 000 звёзд на GitHub</h4>
             <div class="tr-block__actions">
               <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
               <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
             </div>
           </div>
           <div class="tr-block__body">
-            <p class="tr-p">Hermes Agent перешагнул <strong>90 000 звёзд на GitHub за два месяца</strong>. Разработчики тихо строят персональных ИИ-агентов, которые изучают их рабочий процесс, помнят их контекст и работают 24/7.</p>
+            <p class="tr-p">Hermes Agent перешагнул рубеж <strong>200 000 звёзд на GitHub</strong> (первоисточник на момент публикации приводил цифру 90 000 — проект вырос с тех пор более чем вдвое). Разработчики тихо строят персональных ИИ-агентов, которые изучают их рабочий процесс, помнят их контекст и работают 24/7.</p>
             <p class="tr-p">Hermes Agent берёт фундаментально другой подход, который делает его гораздо практичнее <strong>OpenClaw</strong>. Он поставляется с обучающим циклом, который:</p>
             <ul>
               <li><strong>Помнит</strong> между сессиями</li>
@@ -2430,7 +3188,7 @@ Set this up as a recurring cron job.</code></pre>
     <div class="res rv">
       <a class="ext" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">
         <i class="fa-brands fa-github"></i>
-        <div><b>NousResearch/hermes-agent — основной репозиторий</b><span>90k+ звёзд. Класс <code>AIAgent</code> в <code>run_agent.py</code>, ReAct-цикл, шесть бэкендов исполнения, три формата трансляции API, лимит 90 ходов. github.com/NousResearch/hermes-agent</span></div>
+        <div><b>NousResearch/hermes-agent — основной репозиторий</b><span>200 000+ звёзд (233k+ на момент проверки). Класс <code>AIAgent</code> в <code>run_agent.py</code>, ReAct-цикл, шесть бэкендов исполнения, три формата трансляции API, лимит 90 ходов. github.com/NousResearch/hermes-agent</span></div>
       </a>
       <a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener">
         <i class="fa-solid fa-dna"></i>
