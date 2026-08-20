@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok Bot и Hermes Agent: мастер-класс, практический обзор и сравнение (2026)</title>
+
+<meta name="description" content="Полный русскоязычный мастер-класс по Grok Bot и Hermes Agent: архитектура постоянного компьютера, память, самообучающиеся навыки, Curator, GEPA, профили, cron, установка и детальное сравнение двух подходов к персональным ИИ-агентам. Интерактивный транскрипт с поиском.">
+<meta name="keywords" content="Grok Bot, Hermes Agent, персональный ИИ-агент, AI agent, SOUL.md, GEPA, Curator, self-evolving skills, постоянная память агента, NousResearch, xAI, автономные агенты, сравнение агентов, мастер-класс, Дмитрий Жечков">
+<meta name="author" content="Дмитрий Жечков">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dzhechko.github.io/grok-bot-hermes-masterclass/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="LLM Notes — мастер-классы">
+<meta property="og:title" content="Grok Bot и Hermes Agent: мастер-класс и детальное сравнение (2026)">
+<meta property="og:description" content="Два подхода к персональному ИИ-агенту с постоянной памятью: управляемый облачный компьютер Grok Bot против самообучающегося open-source Hermes Agent. Архитектура, настройка, сравнение, интерактивный транскрипт.">
+<meta property="og:url" content="https://dzhechko.github.io/grok-bot-hermes-masterclass/">
+<meta property="og:image" content="https://dzhechko.github.io/grok-bot-hermes-masterclass/assets/og-cover.svg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grok Bot и Hermes Agent: мастер-класс и сравнение (2026)">
+<meta name="twitter:description" content="Постоянный облачный компьютер против самообучающегося агента с инспектируемыми файлами. Полный разбор на русском.">
+<meta name="twitter:image" content="https://dzhechko.github.io/grok-bot-hermes-masterclass/assets/og-cover.svg">
+
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c5cff'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EGH%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Мастер-класс по Grok Bot и Hermes Agent — практический обзор и сравнение",
+      "description": "Полный разбор двух подходов к персональным ИИ-агентам с постоянным состоянием: управляемый Grok Bot от SpaceXAI и open-source Hermes Agent от NousResearch.",
+      "inLanguage": "ru-RU",
+      "datePublished": "2026-01-15",
+      "dateModified": "2026-01-15",
+      "author": { "@type": "Person", "name": "Дмитрий Жечков", "url": "https://t.me/llm_notes" },
+      "publisher": { "@type": "Organization", "name": "LLM Notes" },
+      "keywords": "Grok Bot, Hermes Agent, ИИ-агенты, GEPA, SOUL.md, Curator",
+      "citation": [
+        "https://www.dailydoseofds.com/p/grok-bot-masterclass/",
+        "https://www.dailydoseofds.com/p/hermes-agent-masterclass/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чем Grok Bot отличается от Hermes Agent?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Grok Bot — управляемый продукт: облачный компьютер выдаётся вам и вы его не видите; память и навыки описаны поведением, а не форматом. Hermes Agent — open-source с самостоятельным хостингом: память и навыки лежат файлами (SOUL.md, MEMORY.md, USER.md, SKILL.md), профили полностью изолированы, но машину вы обслуживаете сами." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что такое постоянный облачный компьютер в Grok Bot?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Это одна долгоживущая машина на аккаунт (не на задачу) с браузером, файловой системой и терминалом. Все Боты аккаунта используют её совместно: общие cookies, файлы и учётные данные CLI. Долговечное рабочее пространство — /workspace." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что делает GEPA в Hermes Agent?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GEPA (Genetic-Pareto Prompt Evolution) — offline-конвейер из отдельного репозитория, который читает трассы выполнения, понимает причины сбоев и эволюционно генерирует улучшенные варианты навыков. Результат выходит как pull request, стоимость около 2–10 долларов за прогон, GPU не нужен." }
+        },
+        {
+          "@type": "Question",
+          "name": "Являются ли отдельные Боты в Grok Bot границей безопасности?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Нет. Документация прямо указывает, что отдельные Боты не являются границей безопасности: браузерные сессии, файлы и CLI-креденшелы общие для всего ростера на аккаунте." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Мастер-класс", "item": "https://dzhechko.github.io/grok-bot-hermes-masterclass/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<div id="progress" role="progressbar" aria-label="Прогресс чтения"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="#top">
+      <span class="nav__logo">GH</span>
+      <span>Grok Bot × Hermes<small>мастер-класс · 2026</small></span>
+    </a>
+    <div class="nav__links">
+      <a href="#problem">Проблема</a>
+      <a href="#grok">Grok Bot</a>
+      <a href="#hermes">Hermes</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#choose">Выбор</a>
+      <a href="#setup">Установка</a>
+      <a href="#transcript">Транскрипт</a>
+      <a href="#resources">Ссылки</a>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему"><i class="fa-solid fa-sun"></i></button>
+    <button class="icon-btn" id="navToggle" type="button" aria-label="Открыть меню"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Мобильное меню">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <strong>Навигация</strong>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <a href="#problem"><i class="fa-solid fa-triangle-exclamation"></i>&nbsp; Проблема состояния</a>
+    <a href="#grok"><i class="fa-solid fa-robot"></i>&nbsp; Grok Bot</a>
+    <a href="#grok-arch"><i class="fa-solid fa-cubes"></i>&nbsp; Архитектура Grok Bot</a>
+    <a href="#grok-work"><i class="fa-solid fa-wand-magic-sparkles"></i>&nbsp; Боты, навыки, рутины</a>
+    <a href="#hermes"><i class="fa-solid fa-feather"></i>&nbsp; Hermes Agent</a>
+    <a href="#hermes-memory"><i class="fa-solid fa-brain"></i>&nbsp; Память Hermes</a>
+    <a href="#hermes-skills"><i class="fa-solid fa-dna"></i>&nbsp; Самообучение и GEPA</a>
+    <a href="#compare"><i class="fa-solid fa-scale-balanced"></i>&nbsp; Сравнение</a>
+    <a href="#choose"><i class="fa-solid fa-route"></i>&nbsp; Что выбрать</a>
+    <a href="#landscape"><i class="fa-solid fa-map"></i>&nbsp; Ландшафт агентов</a>
+    <a href="#setup"><i class="fa-solid fa-terminal"></i>&nbsp; Установка</a>
+    <a href="#transcript"><i class="fa-solid fa-file-lines"></i>&nbsp; Транскрипт</a>
+    <a href="#resources"><i class="fa-solid fa-link"></i>&nbsp; Все ссылки</a>
+  </div>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero__badges rv">
+      <span class="chip chip--grok"><i class="fa-solid fa-robot"></i> Grok Bot · SpaceXAI</span>
+      <span class="chip chip--hermes"><i class="fa-solid fa-feather"></i> Hermes Agent · NousResearch</span>
+      <span class="chip chip--accent"><i class="fa-solid fa-bolt"></i> Практический мастер-класс</span>
+      <span class="chip"><i class="fa-solid fa-language"></i> Полностью на русском</span>
+    </div>
+
+    <h1 class="rv">Персональный агент, который <span class="grad-grok">не умирает</span>, когда вы закрываете ноутбук: <span class="grad-hermes">Grok Bot</span> против <span class="grad-hermes">Hermes Agent</span></h1>
+
+    <p class="hero__lead rv">Два продукта решают одну и ту же задачу — вынести состояние агента из контекстного окна в машину, которая продолжает работать. Но решают её противоположными способами. Grok Bot даёт <strong>одну постоянную облачную машину на человека</strong>, которую вы никогда не увидите. Hermes Agent даёт <strong>инспектируемые файлы памяти и самоэволюционирующие навыки</strong> — на железе, которое вы обслуживаете сами. Ниже — полный разбор обоих, детальное сравнение и интерактивный транскрипт первоисточников.</p>
+
+    <div class="hero__meta rv">
+      <div><i class="fa-solid fa-user-pen"></i> Подготовил <a class="ext" href="https://t.me/llm_notes" target="_blank" rel="noopener">Дмитрий Жечков</a></div>
+      <div><i class="fa-solid fa-calendar-days"></i> 2026 год</div>
+      <div><i class="fa-solid fa-clock"></i> ~45 минут чтения</div>
+      <div><i class="fa-solid fa-book-open"></i> Источники: <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Daily Dose of DS</a></div>
+    </div>
+
+    <div class="btn-row rv">
+      <a class="btn btn--primary" href="#grok"><i class="fa-solid fa-play"></i> Начать с Grok Bot</a>
+      <a class="btn btn--hermes" href="#hermes"><i class="fa-solid fa-feather"></i> Сразу к Hermes</a>
+      <a class="btn btn--ghost" href="#compare"><i class="fa-solid fa-scale-balanced"></i> Только сравнение</a>
+      <a class="btn btn--ghost" href="#transcript"><i class="fa-solid fa-magnifying-glass"></i> Транскрипт с поиском</a>
+    </div>
+
+    <div class="vs-grid rv">
+      <article class="vs-card vs-card--grok">
+        <h3><i class="fa-solid fa-robot" style="color:var(--grok-2)"></i> Grok Bot</h3>
+        <p class="tagline">Управляемый продукт · машина на человека · закрытые внутренности</p>
+        <ul>
+          <li><strong>Одна постоянная облачная машина</strong> на аккаунт, а не на задачу</li>
+          <li>До <strong>50 Ботов</strong> и групповых чатов на аккаунт, все делят одну машину</li>
+          <li>Общие cookies, файлы и CLI-креденшелы — передача работы бесплатна</li>
+          <li>Групповые чаты 2–6 Ботов, асинхронные хендоффы «из коробки»</li>
+          <li>Память описана поведением, механизм не опубликован</li>
+          <li>Приложение для macOS, авторизация через браузер</li>
+        </ul>
+      </article>
+      <div class="vs-mid"><span>VS</span></div>
+      <article class="vs-card vs-card--hermes">
+        <h3><i class="fa-solid fa-feather" style="color:var(--hermes-2)"></i> Hermes Agent</h3>
+        <p class="tagline">Open-source · self-hosted · всё лежит файлами</p>
+        <ul>
+          <li><strong>90 000+ звёзд на GitHub</strong> за два месяца</li>
+          <li>Личность в <code>SOUL.md</code>, факты в <code>MEMORY.md</code> и <code>USER.md</code></li>
+          <li>Навыки — Markdown-файлы, которые агент <strong>пишет сам</strong></li>
+          <li><strong>Curator</strong> чистит библиотеку навыков в фоне</li>
+          <li><strong>GEPA</strong> эволюционирует навыки offline по трассам выполнения</li>
+          <li>Профили = полностью изолированные инстансы, свой Telegram-бот у каждого</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 1. ПРОБЛЕМА ================= -->
+<section class="section section--alt" id="problem">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker"><i class="fa-solid fa-triangle-exclamation"></i> Глава 1 · Постановка задачи</span>
+      <h2>Приоткрытая крышка ноутбука как симптом архитектурной проблемы</h2>
+      <p>В этом году среди людей, запускающих ИИ-агентов, тихо распространилась привычка: <strong>оставлять крышку ноутбука полуоткрытой</strong>, чтобы агент мог продолжать работу. Стоит закрыть — прогон умирает. Эта привычка принадлежит агентам, которые работают на вашей собственной машине.</p>
+    </div>
+
+    <div class="callout rv">
+      <div class="callout__title"><i class="fa-solid fa-lightbulb"></i> Ключевая мысль</div>
+      <p>Хостируемые агенты решили проблему крышки давно. Последний год они по частям решали <strong>проблему памяти</strong>. Но каждое решение сохраняло что-то одно, для одного агента, обычно в рамках сессии или проекта. Машина по-прежнему выдавалась под задачу, и ростер агентов не делил между собой ничего.</p>
+    </div>
+
+    <div class="grid grid--3 rv">
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-camera-retro"></i></div>
+        <h4>Devin</h4>
+        <p>Восстанавливает сохранённый снапшот машины в начале каждой сессии. Всё, что вы не закоммитили или не зафиксировали, — потеряно.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-moon"></i></div>
+        <h4>Manus</h4>
+        <p>Усыпляет свой sandbox между задачами и утилизирует его после достаточного простоя. Доступен always-on облачный компьютер.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-cookie-bite"></i></div>
+        <h4>ChatGPT Work</h4>
+        <p>Хранит браузерные cookies: один раз войдя на сайт через takeover-флоу, последующие прогоны это подхватывают.</p>
+      </article>
+    </div>
+
+    <div class="callout callout--tip rv" style="margin-top:22px">
+      <div class="callout__title"><i class="fa-solid fa-arrow-right-long"></i> Что изменилось</div>
+      <p><strong>SpaceXAI выпустила Grok Bot.</strong> Вместо машины на задачу вы получаете <strong>машину на человека</strong>. Она остаётся включённой, привязана к вашему аккаунту, и весь ростер Ботов её разделяет.</p>
+      <p>Параллельно <strong>Hermes Agent</strong> от NousResearch набрал 90 000+ звёзд на GitHub за два месяца — разработчики тихо строят персональных агентов, которые изучают их рабочий процесс, помнят контекст и работают 24/7. Тот же класс задачи, диаметрально другое инженерное решение.</p>
+    </div>
+
+    <div class="tl rv" style="margin-top:30px">
+      <div class="tl__item">
+        <h4>Машина на задачу (Devin, Manus)</h4>
+        <p>Sandbox под задачу или проект. Изоляция хорошая, преемственность плохая: каждый прогон начинается почти с нуля.</p>
+      </div>
+      <div class="tl__item">
+        <h4>Управление софтом без долговечной машины (ChatGPT Work, computer use у Claude)</h4>
+        <p>Оба управляют приложениями, но ни один не держит долговечную машину с постоянными логинами в том же смысле.</p>
+      </div>
+      <div class="tl__item">
+        <h4>Машина на человека (Grok Bot)</h4>
+        <p>Одна машина, которая просто не выключается. Хендофф между Ботами становится бесплатным, потому что ничего не нужно устанавливать заново.</p>
+      </div>
+      <div class="tl__item">
+        <h4>Своя машина + обучающийся агент (Hermes Agent)</h4>
+        <p>Вы приносите железо. В обмен получаете память и навыки в виде файлов, которые можно открыть, прочитать и отредактировать, плюс механику самоулучшения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. GROK BOT: ЧТО ЭТО ================= -->
+<section class="section" id="grok">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker"><i class="fa-solid fa-robot"></i> Глава 2 · Grok Bot</span>
+      <h2>Что такое Бот на самом деле</h2>
+      <p>Однострочная версия: <strong>Бот — это именованный коллега, которому вы пишете, а фактические вычисления происходят на слой ниже</strong>. Слово «бот» намекает на отдельную программу, работающую где-то там. Ближе к истине: это <strong>сохранённая роль со своей памятью</strong>, сидящая на машине, которую она делит с любой другой созданной вами ролью.</p>
+    </div>
+
+    <div class="grid grid--3 rv">
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-tag"></i></div>
+        <h4>Короткое имя</h4>
+        <p>Как вы его зовёте. Конкретика важнее универсальности: «Talent Scout» и «Expense Manager» дают Боту, вокруг чего строить контекст.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-briefcase"></i></div>
+        <h4>Одна основная работа</h4>
+        <p>«General Helper» не даёт почти ничего, и его сохранённый контекст становится трудно переиспользовать.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-scroll"></i></div>
+        <h4>Описание, как работать</h4>
+        <p>В описании — правила, которые должны оставаться верными всегда. В переписке — инструкции под конкретную задачу.</p>
+      </article>
+    </div>
+
+    <div class="callout rv" style="margin-top:22px">
+      <p>В обмен вы получаете <strong>постоянный поток переписки</strong>, и Бот удерживает рабочий контекст между ходами. По официальной документации Бот сохраняет устойчивые рабочие предпочтения, важные факты и резюме из своей работы. <strong>Он не переигрывает каждое предыдущее сообщение.</strong></p>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px">Вторая половина — компьютер</h3>
+    <p class="rv">Каждый Бот на вашем аккаунте использует <strong>один постоянный облачный компьютер</strong> с браузером, файловой системой и терминалом. Он назначен вашей пользовательской учётной записи, а не какому-либо отдельному Боту. Каждый Бот получает свой экран на этой общей машине — поэтому несколько Ботов могут одновременно управлять браузером и десктопными инструментами, хотя <strong>один Бот в один момент выполняет одну computer-use задачу на своём экране</strong>.</p>
+
+    <div class="callout callout--tip rv">
+      <div class="callout__title"><i class="fa-solid fa-building"></i> Аналогия с офисом</div>
+      <p>Облачный компьютер — это <strong>офис</strong>, а каждый Бот — коллега со своим столом. Разные люди, разные работы, разные блокноты, но <strong>одна картотека и один набор ключей</strong>.</p>
+      <p>Эта же аналогия объясняет и компромисс: общие ключи делают передачу работы бесплатной. Они же означают, что ростер делит один набор последствий.</p>
+    </div>
+
+    <div class="callout callout--warn rv">
+      <div class="callout__title"><i class="fa-solid fa-shield-halved"></i> Важно для безопасности</div>
+      <p>В документации и в приложении «Бот» означает <strong>один постоянный именованный агент</strong>. Это <strong>не</strong> отдельная машина, <strong>не</strong> отдельный контейнер и <strong>не</strong> отдельный инстанс модели. Документация прямо говорит: <strong>не рассматривайте отдельных Ботов как границу безопасности</strong>.</p>
+    </div>
+
+    <p class="rv"><strong>Итог:</strong> Бот = роль + память + поток переписки. Машина под ним — единственная, постоянная и общая.</p>
+  </div>
+</section>
+
+<!-- ================= 3. АРХИТЕКТУРА GROK BOT ================= -->
+<section class="section section--alt" id="grok-arch">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker"><i class="fa-solid fa-cubes"></i> Глава 3 · Как это устроено</span>
+      <h2>Пять частей Grok Bot, которые нужно понимать</h2>
+      <p>Прежде чем переходить к настройке, разберём, как складываются детали. Разверните любой блок.</p>
+    </div>
+
+    <div class="acc open rv">
+      <button class="acc__btn" type="button"><span class="acc__num">1</span> Постоянный облачный компьютер <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>Компьютер работает <strong>в облаке SpaceXAI, а не на вашем Mac</strong>. Поэтому закрытие приложения или ноутбука не останавливает фоновый ход или запланированную рутину.</p>
+        <p>Есть <strong>контракт долговечности</strong>: существует общее рабочее пространство <code>/workspace</code>, и файлы, состояние браузера и поддерживаемые логины спроектированы так, чтобы переживать обычные обновления компьютера и восстановление.</p>
+        <div class="callout callout--warn">
+          <p>Всё остальное <strong>явно заменяемо</strong>: временные каталоги, вручную установленные пакеты и незафиксированное состояние приложений не несут никаких гарантий. <strong>Долговечные файлы проекта должны лежать в общем рабочем пространстве.</strong></p>
+        </div>
+        <p><strong>Спецификация машины:</strong> SpaceXAI не публиковала ни операционную систему, ни содержимое образа, ни характеристики машины. Один широко разошедшийся отчёт пользователя, исследовавшего окружение, описывает <strong>Debian, примерно 8 виртуальных CPU, около 16 ГБ памяти и диск в диапазоне сотни гигабайт, без GPU</strong>. Это неофициальные данные.</p>
+      </div></div>
+    </div>
+
+    <div class="acc rv">
+      <button class="acc__btn" type="button"><span class="acc__num">2</span> Модель разделения ресурсов <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>Каждый Бот на аккаунте использует <strong>один и тот же компьютер</strong>, и документация перечисляет ровно то, что это означает:</p>
+        <ul>
+          <li><strong>Браузерные cookies и авторизованные сессии</strong> — общие</li>
+          <li><strong>Файлы</strong> — видны каждому Боту</li>
+          <li><strong>Учётные данные командной строки</strong> — общие</li>
+          <li>Один Бот может <strong>продолжить с того, что сохранил другой</strong></li>
+        </ul>
+        <p>Практически: исследовательский Бот сохраняет файл, а пишущий Бот подхватывает его <strong>без загрузки и без дополнительного логина</strong>. Передача не стоит ничего, потому что ничего не нужно устанавливать заново.</p>
+        <div class="callout callout--warn">
+          <div class="callout__title"><i class="fa-solid fa-key"></i> Правило работы с общей средой</div>
+          <p>Не размещайте на компьютере креденшел или файл, если <strong>какой-то другой Бот на вашем аккаунте не должен им пользоваться</strong>. Свободные хендоффы и общие креденшелы — это один и тот же факт, увиденный с двух сторон.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc rv">
+      <button class="acc__btn" type="button"><span class="acc__num">3</span> Слой действий: коннекторы против браузера <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>У Grok Bot <strong>два способа</strong> взаимодействовать с сервисом.</p>
+        <div class="grid grid--2" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card__ico"><i class="fa-solid fa-plug"></i></div>
+            <h4>Коннектор</h4>
+            <p>Даёт Боту структурированный путь в поддерживаемый сервис. В текущем приложении коннекторы отображаются как <strong>Plugins</strong> и действуют <strong>на весь аккаунт</strong>, а не на отдельного Бота. Предпочитайте коннектор, когда он есть, — обычно он надёжнее, чем клики по сайту.</p>
+          </div>
+          <div class="card">
+            <div class="card__ico card__ico--a"><i class="fa-solid fa-mouse-pointer"></i></div>
+            <h4>Браузер</h4>
+            <p>Берёт на себя всё остальное: порталы вендоров, менеджеры рекламы, старые внутренние инструменты — всё, у чего нет чистого программного интерфейса.</p>
+          </div>
+        </div>
+        <div class="callout callout--warn">
+          <p>Поскольку программное покрытие бизнес-софта ограничено, система откатывается к <strong>управлению на уровне пикселей</strong> — а значит, наследует всю хрупкость нижележащего сайта. <strong>Изменение вёрстки, новый запрос согласия или таймаут сессии могут сломать воркфлоу</strong>, который работал раньше.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc rv">
+      <button class="acc__btn" type="button"><span class="acc__num">4</span> Аутентификация и takeover-флоу <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>Сессии сохраняются в общем браузере, поэтому обычно вы не входите заново под каждую задачу. <strong>Вход один раз для одного Бота делает сессию доступной остальным вашим Ботам.</strong></p>
+        <p>Для всего чувствительного Бот <strong>передаёт вам машину</strong>: пароли, passkeys, коды двухфакторной аутентификации, CAPTCHA, проверки платежа или личности, а также сайты, которые явно требуют человека.</p>
+        <div class="steps" style="margin:14px 0">
+          <div class="step"><div><h4>Откройте Agent Computer</h4><p>Из переписки с Ботом.</p></div></div>
+          <div class="step"><div><h4>Возьмите управление</h4><p>Take control — машина ваша.</p></div></div>
+          <div class="step"><div><h4>Выполните только заблокированный шаг</h4><p>Введите пароль, passkey или код.</p></div></div>
+          <div class="step"><div><h4>Верните управление</h4><p>И скажите Боту продолжать.</p></div></div>
+        </div>
+        <p>Для поддерживаемых подключений есть <strong>защищённый запрос секрета</strong>: значение маскируется, исключается из транскрипта и <strong>не показывается модели</strong>.</p>
+        <div class="callout callout--warn">
+          <p><strong>Никогда не вставляйте пароль или одноразовый код в обычный чат.</strong> Takeover-флоу существует именно для того, чтобы эти значения не попадали в транскрипт.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc rv">
+      <button class="acc__btn" type="button"><span class="acc__num">5</span> Память агента <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>Память поддерживается <strong>отдельно для каждого Бота</strong>. Дублирование Бота копирует его профиль, настройки, включённые навыки, рутины и аватар, <strong>но не историю переписки и не выученную память</strong>.</p>
+        <div class="callout callout--warn">
+          <div class="callout__title"><i class="fa-solid fa-eye-slash"></i> Механизм не опубликован</div>
+          <p>Является ли это буфером резюме, файлом на диске, поисковым индексом или какой-то комбинацией — <strong>нигде в документации не указано</strong>. Это ключевое отличие от Hermes, где память лежит открытыми файлами с известными лимитами.</p>
+        </div>
+        <p><strong>Инженерный итог по Grok Bot:</strong> одна долговечная машина, слой действий «сначала коннектор, потом браузер», аутентификация с человеком в цикле и память на каждого Бота, чьи внутренности остаются закрытыми.</p>
+      </div></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:36px">Что происходит с вашей локальной машиной</h3>
+    <p class="rv">К этому моменту должно быть ясно: облачный компьютер и ваш Mac — это <strong>разные вещи</strong>. Бот выполняет команды локально только тогда, когда эта возможность включена <strong>и вы её одобрили</strong>. Настройка находится в <em>Settings → General → Agent → Execution on Local Computer</em>.</p>
+    <div class="callout callout--warn rv">
+      <p>Установите локальное исполнение в <strong>«никогда не разрешено»</strong>, если у Бота нет конкретной причины работать с вашими локальными файлами. Это <strong>никак не ограничивает</strong> облачный компьютер.</p>
+    </div>
+
+    <h3 class="rv" style="margin-top:36px">Auto Review: автоматическая проверка действий</h3>
+    <p class="rv">Там, где доступно принуждение, Grok Bot оценивает вызовы инструментов и действия на компьютере <strong>до их выполнения</strong>.</p>
+    <div class="grid grid--3 rv">
+      <article class="card">
+        <div class="card__ico"><i class="fa-solid fa-hand"></i></div>
+        <h4>Require Approval</h4>
+        <p>Правила <strong>всегда останавливают</strong> подходящие действия.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-check"></i></div>
+        <h4>Always Allow</h4>
+        <p>Разрешают действие <strong>только если</strong> автоматическая проверка не нашла другой причины остановиться.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--a"><i class="fa-solid fa-gavel"></i></div>
+        <h4>Конфликт</h4>
+        <p>Когда подходят оба правила — <strong>Require Approval побеждает</strong>.</p>
+      </article>
+    </div>
+    <div class="callout callout--warn rv" style="margin-top:18px">
+      <div class="callout__title"><i class="fa-solid fa-circle-exclamation"></i> Две важные оговорки</div>
+      <ul style="margin:0;padding-left:20px">
+        <li>Auto Review <strong>основан на модели</strong>, поэтому документация позиционирует его как <strong>дополнение к принципу минимальных привилегий, а не замену</strong>.</li>
+        <li>Персональные правила хранятся <strong>на текущем десктопе</strong> и синхронизируются с его компьютером — значит, вторая установка требует <strong>своей отдельной проверки</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. БОТЫ, НАВЫКИ, РУТИНЫ ================= -->
+<section class="section" id="grok-work">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> Глава 4 · Рабочий процесс</span>
+      <h2>Боты, навыки и рутины: правильный порядок</h2>
+      <p>Как и с любым другим агентом: сначала запустите <strong>одну реальную задачу</strong>. Потом исправляйте вывод, пока он не станет надёжным. Только когда вы удовлетворены — сохраните метод как навык. И только после этого превращайте его в рутину.</p>
+    </div>
+
+    <div class="callout callout--warn rv">
+      <div class="callout__title"><i class="fa-solid fa-hourglass-half"></i> Главный вывод главы</div>
+      <p><strong>Не автоматизируйте первый удачный вывод.</strong> Документированный порядок существует потому, что рутина наследует <strong>каждое неозвученное допущение</strong> задачи, из которой она построена.</p>
+    </div>
+
+    <div class="tabs" data-tabs="grok" role="tablist" style="margin-top:26px">
+      <button class="tab active" data-pane="pane-bot" role="tab" aria-selected="true">Создание Бота</button>
+      <button class="tab" data-pane="pane-skill" role="tab" aria-selected="false">Навыки</button>
+      <button class="tab" data-pane="pane-teach" role="tab" aria-selected="false">Обучение показом</button>
+      <button class="tab" data-pane="pane-routine" role="tab" aria-selected="false">Рутины</button>
+      <button class="tab" data-pane="pane-multi" role="tab" aria-selected="false">Несколько Ботов</button>
+    </div>
+
+    <div class="tabpane active" id="pane-bot">
+      <div class="card rv">
+        <h4><i class="fa-solid fa-plus" style="color:var(--grok-2)"></i> Как создать Бота правильно</h4>
+        <p>Нажмите <code>Cmd + N</code> или кликните на иконку <strong>+</strong>, выберите <em>Create new agent</em>, затем откройте <em>Bot actions → Edit Profile</em>, чтобы задать имя, должность, описание и аватар. Можно также просто <strong>поговорить с ботом</strong> и описать, что вам нужно, — он заполнит эти поля сам.</p>
+        <div class="grid grid--2" style="margin-top:16px">
+          <div class="callout callout--ok" style="margin:0">
+            <div class="callout__title"><i class="fa-solid fa-file-shield"></i> В описание профиля</div>
+            <p>Правила, которые должны оставаться верными всегда. Например: <em>«никогда не отправлять внешние сообщения без одобрения»</em>.</p>
+          </div>
+          <div class="callout" style="margin:0">
+            <div class="callout__title"><i class="fa-solid fa-comments"></i> В переписку</div>
+            <p>Инструкции под конкретную задачу. Например: <em>«подготовь фоллоу-апы для этих двенадцати аккаунтов»</em>.</p>
+          </div>
+        </div>
+        <div class="callout callout--tip" style="margin-top:16px">
+          <p>Аккаунт вмещает <strong>до 50 Ботов и групповых чатов вместе</strong>. Начинайте с минимального полезного ростера и добавляйте Бота только тогда, когда у работы есть <strong>устойчивая специализированная роль</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-skill">
+      <div class="card rv">
+        <h4><i class="fa-solid fa-graduation-cap" style="color:var(--grok-2)"></i> Что такое навык в Grok Bot</h4>
+        <p>Навык — это <strong>переиспользуемый набор инструкций</strong> о том, как выполнять задачу. Он фиксирует шаги, правила принятия решений, ожидаемый вывод и границы безопасности. Навыки доступны всем вашим Ботам, хотя конкретному Боту всё ещё может потребоваться нужный коннектор или логин, чтобы им воспользоваться.</p>
+        <p>Вы обращаетесь к сохранённому навыку, набирая <strong>слэш</strong> <code>/</code> в поле ввода, а Ботов, группы, рутины и коннекторы упоминаете через <strong>собаку</strong> <code>@</code>.</p>
+        <h4 style="margin-top:18px">Идеальный навык описывает шесть вещей</h4>
+        <div class="grid grid--3">
+          <div class="callout" style="margin:0"><strong>1. Когда применять</strong></div>
+          <div class="callout" style="margin:0"><strong>2. Нужные входы и доступы</strong></div>
+          <div class="callout" style="margin:0"><strong>3. Последовательность работы</strong></div>
+          <div class="callout" style="margin:0"><strong>4. Как валидировать результат</strong></div>
+          <div class="callout" style="margin:0"><strong>5. Что возвращать</strong></div>
+          <div class="callout" style="margin:0"><strong>6. Что требует одобрения</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-teach">
+      <div class="card rv">
+        <h4><i class="fa-solid fa-video" style="color:var(--grok-2)"></i> Teach a task — обучение демонстрацией</h4>
+        <p>Когда доступен элемент управления <em>Teach a task</em>, вы можете <strong>показать</strong> браузерный воркфлоу вместо его описания.</p>
+        <div class="steps" style="margin:14px 0">
+          <div class="step"><div><h4>Откройте личную переписку и её computer view</h4></div></div>
+          <div class="step"><div><h4>Выберите Teach a task</h4></div></div>
+          <div class="step"><div><h4>Опишите результат</h4></div></div>
+          <div class="step"><div><h4>Выполните воркфлоу один раз</h4></div></div>
+          <div class="step"><div><h4>Остановите запись</h4></div></div>
+        </div>
+        <p>Обучение записывает <strong>видимое взаимодействие с компьютером до десяти минут</strong>. Обратите внимание: <strong>аудио с микрофона не записывается</strong>.</p>
+        <div class="callout callout--warn">
+          <p><strong>Важно:</strong> перетестируйте продемонстрированный навык после любого изменения сайта, коннектора или формата источника. <strong>Воркфлоу, выученный за один проход по сайту, не имеет никакой защиты от изменения этого сайта.</strong></p>
+        </div>
+        <p>Запись снижает барьер для людей, которые никогда бы не написали процедуру руками. Она же <strong>перекладывает работу по укреплению этой процедуры на человека</strong>.</p>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-routine">
+      <div class="card rv">
+        <h4><i class="fa-solid fa-clock-rotate-left" style="color:var(--grok-2)"></i> Рутины: когда запускать</h4>
+        <p>Рутина назначает воркфлоу <strong>одному Боту</strong> и говорит ему, когда запускаться. Расписания — обычный случай; событийные триггеры поддерживаются там, где существует нижележащая интеграция. Создать рутину можно, просто попросив владеющего Бота обычным языком.</p>
+        <h4 style="margin-top:16px">Хороший запрос называет пять вещей</h4>
+        <ul>
+          <li><strong>Расписание и часовой пояс</strong></li>
+          <li><strong>Источник входных данных</strong></li>
+          <li><strong>Ожидаемый результат</strong></li>
+          <li><strong>Границу одобрения</strong></li>
+          <li><strong>Что должно произойти, если источник отсутствует</strong></li>
+        </ul>
+        <div class="callout">
+          <p><strong>Событийные триггеры</strong> приходят через интеграции аккаунта Cursor — например, сообщение в Slack или уведомление GitHub. Это <strong>отдельные</strong> сущности от плагинов Slack и GitHub, и им может потребоваться собственный флоу подключения.</p>
+        </div>
+        <div class="callout callout--warn">
+          <p>Используйте <strong>тестовый прогон</strong> перед включением чего-либо. Тестовый прогон выполняет <strong>реальную работу</strong>, поэтому держите входы безопасными, а действия записи — за одобрением.</p>
+        </div>
+        <div class="callout callout--tip">
+          <p>Бот может владеть <strong>до 50 рутинами</strong>, и приложение хранит <strong>20 последних записей о прогонах</strong> для каждой. <strong>Удаление рутины необратимо</strong> и не поддерживает отмену.</p>
+        </div>
+        <p style="margin-bottom:0"><strong>Итог:</strong> навыки описывают <em>как</em>, рутины решают <em>когда</em>, а разрыв между работающей задачей и безопасной автоматизацией заполняете <strong>вы</strong>.</p>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-multi">
+      <div class="card rv">
+        <h4><i class="fa-solid fa-users" style="color:var(--grok-2)"></i> Работа с более чем одним Ботом</h4>
+        <p>Один Бот полезен. Но причина добавить второго — <strong>наличие ещё одной устойчивой специализированной роли</strong>, а не желание «больше агентов».</p>
+        <p><strong>Групповые чаты</strong> вмещают от двух до шести Ботов и существуют для хендоффов, которые должны быть видимыми. Вы выбираете Ботов, описываете общий результат и говорите, кто владеет следующим шагом. Можно взаимодействовать как обычно — участвующие Боты сами решают, кто отвечает. Или использовать <code>@</code>, когда запросом владеет один коллега, оставив упоминание «everyone» для настоящих групповых апдейтов.</p>
+        <p>Боты также <strong>обмениваются сообщениями асинхронно вне групп</strong>. Получающий Бот пробуждается, обрабатывает запрос и отвечает позже, и хендофф остаётся видимым в переписке.</p>
+        <div class="callout callout--warn">
+          <p><strong>Текущее ограничение:</strong> сообщения хендоффа от Бота в группу — <strong>только текст</strong>. Так что Бот, которому нужно, чтобы другой изучил изображение, должен отправить его напрямую.</p>
+        </div>
+        <div class="callout callout--tip">
+          <p>Просите <strong>по одному боту на каждом этапе</strong>. Слишком много параллельных хендоффов создают дублирующуюся работу и шумные апдейты — это режим отказа, который проявляется, когда ростер вырастает за четыре-пять Ботов.</p>
+        </div>
+        <p style="margin-bottom:0">Прямое сообщение <strong>от вас</strong> имеет приоритет над фоновой работой и может перенаправить текущий ход.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. HERMES: ЧТО ЭТО ================= -->
+<section class="section section--alt" id="hermes">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--h"><i class="fa-solid fa-feather"></i> Глава 5 · Hermes Agent</span>
+      <h2>Агент, который становится лучше, чем дольше вы им пользуетесь</h2>
+      <p><a class="ext" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a> перешагнул <strong>90 000 звёзд на GitHub за два месяца</strong>. Разработчики тихо строят персональных ИИ-агентов, которые изучают их рабочий процесс, помнят их контекст и работают 24/7.</p>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><b class="col-hermes">90 000+</b><span>звёзд на GitHub за 2 месяца</span></div>
+      <div class="stat"><b class="col-hermes">687</b><span>навыков в Skills Hub, 18 категорий</span></div>
+      <div class="stat"><b class="col-hermes">3</b><span>слоя памяти</span></div>
+      <div class="stat"><b class="col-hermes">$2–10</b><span>стоимость одного прогона GEPA</span></div>
+    </div>
+
+    <div class="callout callout--hermes rv" style="margin-top:26px">
+      <div class="callout__title"><i class="fa-solid fa-arrows-spin"></i> Что делает Hermes архитектурно другим</div>
+      <p>Он поставляется с <strong>обучающим циклом</strong>, который:</p>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li><strong>Помнит между сессиями</strong></li>
+        <li><strong>Пишет собственные переиспользуемые навыки</strong></li>
+        <li><strong>Подрезает их в фоне</strong> (Curator)</li>
+        <li><strong>Валидирует их offline</strong> через эволюционный движок <strong>GEPA</strong></li>
+      </ul>
+      <p style="margin-top:10px"><strong>Ни один другой open-source агент не совмещает всё это. Даже OpenClaw.</strong></p>
+    </div>
+
+    <p class="rv" style="margin-top:24px">Три обычно раздельные возможности сидят в одном фреймворке: <strong>обучение навыкам во время работы</strong>, <strong>постоянная многослойная память</strong> и <strong>опциональный конвейер обучения весов</strong>. Ближайшее сравнение в открытой экосистеме — <strong>OpenClaw</strong>. Оба постоянные и дружелюбные к мессенджерам, но делают противоположный архитектурный выбор.</p>
+
+    <div class="callout callout--tip rv">
+      <div class="callout__title"><i class="fa-solid fa-quote-left"></i> Чистая формулировка из блога Kilo</div>
+      <p><strong>Hermes упаковывает шлюз вокруг обучающегося агента. OpenClaw упаковывает агента вокруг шлюза сообщений.</strong></p>
+    </div>
+
+    <h3 class="rv" style="margin-top:36px">Как это устроено внутри</h3>
+    <p class="rv">Всё течёт через <strong>единственный класс <code>AIAgent</code></strong> в скрипте <code>run_agent.py</code>. CLI, шлюз сообщений, batch-раннер, интеграция с IDE — все они лишь точки входа в один и тот же core-агент. Именно это делает историю про платформенную независимость реальной. Основной цикл — <strong>ReAct-стиля и синхронный</strong>: собрать системный промпт, проверить необходимость компрессии, сделать прерываемый API-вызов, выполнить вызовы инструментов и снова в цикл.</p>
+
+    <div class="grid grid--3 rv">
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-server"></i></div>
+        <h4>Шесть мест исполнения</h4>
+        <p>Агент может выполнять команды в <strong>локальном терминале, Docker, по SSH, в Modal, Daytona или Singularity</strong>. Тот же код, только изменение конфига — перенос исполнения с ноутбука на облачный GPU-сервер без правки чего-либо ещё.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-shuffle"></i></div>
+        <h4>Почти любая модель</h4>
+        <p>Слой трансляции маршрутизирует любого провайдера через один из <strong>трёх форматов API</strong>. Поэтому можно переключиться с Claude на GPT, на Gemini, на локальную Ollama <strong>одной командой</strong>, и ничего не ломается.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-gauge-high"></i></div>
+        <h4>Жёсткий лимит 90 ходов</h4>
+        <p>Без него агент, застрявший в цикле (повторяет падающий API, перечитывает тот же файл), молча сожжёт ваши кредиты. <strong>Субагенты делят тот же бюджет</strong>, так что убежавшая цепочка делегирования тоже не проскочит.</p>
+      </article>
+    </div>
+
+    <h3 class="rv" style="margin-top:36px">До памяти: слой личности</h3>
+    <p class="rv">Прежде чем говорить о памяти и самоэволюционирующих навыках, есть слой, который сидит <strong>выше обоих</strong>: <strong>личность</strong>. Память — это <em>что</em> агент знает. Навыки — <em>как</em> он что-то делает. Но ни то, ни другое не говорит, <em>кто он</em>, когда появляется. Без слоя личности каждый агент ощущается как один и тот же агент в разных шляпах.</p>
+
+    <p class="rv">Hermes решает это <strong>одним файлом: <code>SOUL.md</code></strong>. Он лежит в <code>~/.hermes/SOUL.md</code> и занимает <strong>слот №1 в системном промпте</strong>, до загрузки чего-либо ещё. Он определяет личность агента, тон, стиль коммуникации и жёсткие ограничения.</p>
+
+    <pre class="rv"><code># SOUL.md
+
+You are a pragmatic senior engineer with strong taste.
+You optimize for truth, clarity, and usefulness
+over politeness theater.</code></pre>
+
+    <div class="callout callout--hermes rv">
+      <p><code>SOUL.md</code> написан руками и <strong>статичен</strong>. Вы пишете его один раз, подстраиваете со временем, и он остаётся согласованным в каждом проекте и каждой сессии. Если файл отсутствует, Hermes откатывается к встроенной личности по умолчанию.</p>
+      <p><strong>Почему это важно для истории самоулучшения?</strong> Потому что всё последующее — память, которую агент пишет, навыки, которые он создаёт, способ консолидации знаний — происходит <strong>через призму этой личности</strong>. <code>SOUL.md</code> — фиксированная рамка. Память и навыки — подвижные части внутри неё.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. ПАМЯТЬ HERMES ================= -->
+<section class="section" id="hermes-memory">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--h"><i class="fa-solid fa-brain"></i> Глава 6 · Система памяти</span>
+      <h2>У Hermes нет одной памяти — у него три слоя</h2>
+      <p>Каждый слой спроектирован под свою цель. Это прямая противоположность закрытой памяти Grok Bot: здесь вы знаете и формат, и лимиты, и поведение.</p>
+    </div>
+
+    <div class="acc acc--h open rv">
+      <button class="acc__btn" type="button"><span class="acc__num">1</span> Уровень 1 — два крошечных Markdown-файла <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>В ядре — два файла, хранящихся на диске, с <strong>жёсткими лимитами по символам</strong>:</p>
+        <div class="table-wrap" style="margin-bottom:14px">
+          <table>
+            <thead><tr><th>Файл</th><th>Лимит</th><th>Что хранит</th></tr></thead>
+            <tbody>
+              <tr><td><code>MEMORY.md</code></td><td><strong>2 200 символов</strong></td><td>Заметки агента о вашем окружении, соглашениях проекта, особенностях инструментов и выученных уроках</td></tr>
+              <tr><td><code>USER.md</code></td><td><strong>1 375 символов</strong></td><td>Ваш профиль: имя, коммуникационные предпочтения, уровень навыков и то, чего следует избегать</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Оба внедряются в системный промпт как <strong>замороженный снапшот</strong> при старте сессии. Если агент записывает новую запись памяти посреди сессии, изменение <strong>немедленно попадает на диск</strong>, но <strong>не появится в системном промпте до следующей сессии</strong>.</p>
+        <div class="callout callout--hermes">
+          <div class="callout__title"><i class="fa-solid fa-compress"></i> Консолидация</div>
+          <p>Когда память заполняется (<strong>~80% ёмкости</strong>, показывается процентом в заголовке системного промпта), агент обязан <strong>консолидироваться</strong>. Он сливает связанные записи в более плотные, информационно насыщенные версии — так, чтобы <strong>выживала только полезная информация</strong>.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc acc--h rv">
+      <button class="acc__btn" type="button"><span class="acc__num">2</span> Уровень 2 — полнотекстовый поиск по сессиям <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>Каждый разговор (и CLI, и мессенджер) хранится в <strong>SQLite с полнотекстовым поиском</strong> (FTS5). Агент может искать в переписках за недели.</p>
+        <div class="callout callout--hermes">
+          <div class="callout__title"><i class="fa-solid fa-scale-unbalanced"></i> Компромисс прозрачен</div>
+          <p><strong>Уровень 1</strong> всегда в контексте, но крошечный. <strong>Уровень 2</strong> имеет неограниченную ёмкость, но требует активного поиска плюс LLM-суммаризации.</p>
+          <p><strong>Правило:</strong> критические факты живут в памяти. Всё остальное доступно поиском по требованию.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc acc--h rv">
+      <button class="acc__btn" type="button"><span class="acc__num">3</span> Уровень 3 — внешние провайдеры памяти (8 плагинов) <i class="fa-solid fa-chevron-down arrow"></i></button>
+      <div class="acc__body"><div class="acc__inner">
+        <p>Для более глубокой постоянной памяти Hermes поставляется с <a class="ext" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers" target="_blank" rel="noopener">8 подключаемыми провайдерами</a>, которые работают <strong>рядом со встроенной памятью, никогда не заменяя её</strong>. Активным может быть <strong>только один за раз</strong>.</p>
+        <p>Когда любой внешний провайдер активен, Hermes автоматически:</p>
+        <ul>
+          <li><strong>Предзагружает</strong> релевантные воспоминания перед каждым ходом</li>
+          <li><strong>Синхронизирует</strong> ходы разговора после каждого ответа</li>
+          <li><strong>Извлекает</strong> воспоминания при завершении сессии</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:36px">Что внутри <code>~/.hermes/</code></h3>
+    <p class="rv">Сразу после установки в вашей домашней директории появляется новая папка. Стоит понимать её раскладку, потому что всё, что вы делаете с Hermes, касается одного из этих путей.</p>
+
+    <pre class="rv"><code>~/.hermes/
+├── config.yaml           # Основная конфигурация
+├── .env                  # API-ключи и секреты
+├── auth.json             # OAuth-креденшелы провайдеров
+├── SOUL.md               # Личность агента (слот №1 в системном промпте)
+│
+├── memories/
+│   ├── MEMORY.md         # Постоянные факты агента
+│   └── USER.md           # Модель пользователя
+│
+├── skills/               # Все навыки (встроенные, из хаба, созданные агентом)
+│   ├── mlops/
+│   │   ├── axolotl/
+│   │   │   ├── SKILL.md
+│   │   │   ├── references/
+│   │   │   └── scripts/
+│   │   └── vllm/
+│   ├── devops/
+│   └── .hub/             # Состояние Skills Hub
+│
+├── sessions/             # Метаданные сессий по платформам
+├── state.db              # SQLite-хранилище сессий с FTS5
+├── cron/
+│   ├── jobs.json         # Запланированные задания
+│   └── output/           # Выводы cron-прогонов
+│
+├── plugins/              # Пользовательские плагины
+├── hooks/                # Хуки жизненного цикла
+├── skins/                # Темы CLI
+└── logs/                 # agent.log, gateway.log, errors.log</code></pre>
+
+    <div class="grid grid--2 rv">
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-gear"></i></div>
+        <h4><code>config.yaml</code></h4>
+        <p>Источник истины для всего несекретного: выбор модели, терминальный бэкенд, включение инструментов, MCP-серверы. Правьте через <code>hermes config edit</code> или задавайте по одному значению: <code>hermes config set &lt;key&gt; &lt;value&gt;</code>.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-lock"></i></div>
+        <h4><code>.env</code></h4>
+        <p>Держит ваши секреты: API-ключи, токены ботов, пароли. <strong>Hermes автоматически маршрутизирует сюда значения, похожие на секреты.</strong></p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-folder-tree"></i></div>
+        <h4><code>skills/</code></h4>
+        <p>Здесь живёт <strong>весь обучающий цикл</strong>. Каждый навык, созданный агентом, плюс всё, что вы устанавливаете, попадает сюда.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-database"></i></div>
+        <h4><code>state.db</code></h4>
+        <p>База SQLite, обеспечивающая поиск по сессиям. Большинство этого вы не будете править руками — но знание раскладки заставляет всё остальное встать на место.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. САМОЭВОЛЮЦИЯ И GEPA ================= -->
+<section class="section section--alt" id="hermes-skills">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--h"><i class="fa-solid fa-dna"></i> Глава 7 · Самоэволюционирующие навыки</span>
+      <h2>Память отвечает за факты. Навыки отвечают за процедуры.</h2>
+      <p>Навыки — это Markdown-файлы с YAML-frontmatter, и они функционируют как <strong>процедурная память агента</strong>. Вот анатомия навыка:</p>
+    </div>
+
+    <pre class="rv"><code>---
+name: k8s-pod-debug
+description: >
+  Activate for crashing pods, CrashLoopBackOff,
+  "why is my pod restarting", container failures.
+version: 1.2.0
+author: agent
+platforms: [linux, macos]
+---
+
+## Procedure
+1. Get pod status → check events → pull logs
+2. Look for OOMKilled, ImagePullBackOff, config errors
+
+## Pitfalls
+- Forgetting --previous flag on restarted containers
+
+## Verification
+- Pod stays Running with 0 restarts for 5+ minutes</code></pre>
+
+    <h3 class="rv">Прогрессивное раскрытие: как держать расход токенов низким</h3>
+    <div class="steps rv">
+      <div class="step step--h"><div><h4>Уровень 0 — только имена и описания</h4><p>Агент видит лишь названия и описания навыков — <strong>~3 000 токенов на весь каталог</strong>.</p></div></div>
+      <div class="step step--h"><div><h4>Уровень 1 — полное содержимое навыка</h4><p>Загружается, только когда навык реально нужен.</p></div></div>
+      <div class="step step--h"><div><h4>Уровень 2 — конкретные reference-файлы</h4><p>Агент может углубиться в отдельные справочные файлы внутри навыка.</p></div></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:38px">Цикл самоулучшения — главный дифференциатор</h3>
+    <p class="rv">Агент <strong>создаёт свои навыки автономно</strong>, используя инструмент <code>skill_manage</code>. Создание навыка срабатывает, когда:</p>
+    <div class="grid grid--4 rv">
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-list-check"></i></div>
+        <h4>Сложная задача завершена</h4>
+        <p>5+ вызовов инструментов.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-road-barrier"></i></div>
+        <h4>Найден рабочий путь</h4>
+        <p>Агент упёрся в ошибки или тупики и нашёл выход.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-user-pen"></i></div>
+        <h4>Пользователь поправил подход</h4>
+        <p>Ваша коррекция — сигнал к обучению.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-diagram-project"></i></div>
+        <h4>Открыт нетривиальный воркфлоу</h4>
+        <p>То, что стоит запомнить как процедуру.</p>
+      </article>
+    </div>
+
+    <div class="callout callout--hermes rv" style="margin-top:22px">
+      <div class="callout__title"><i class="fa-solid fa-rotate"></i> Как работает цикл</div>
+      <p>Агент встречает проблему → решает её через пробы и ошибки → <strong>сохраняет успешный подход как файл <code>SKILL.md</code></strong> → в следующий раз при похожей проблеме загружает навык и следует проверенной процедуре <strong>вместо повторного изобретения подхода с нуля</strong>.</p>
+    </div>
+
+    <p class="rv">Инструмент поддерживает <strong>шесть действий</strong>: <code>create</code>, <code>patch</code> (точечное исправление — предпочтительно, потому что экономно по токенам), <code>edit</code> (полная перезапись), <code>delete</code>, <code>write_file</code> и <code>remove_file</code>.</p>
+
+    <h3 class="rv" style="margin-top:38px">Curator: сборка мусора для навыков</h3>
+    <p class="rv">Без обслуживания созданные агентом навыки <strong>накапливаются</strong>. Вы получаете десятки узких, перекрывающихся плейбуков, которые жгут токены и загрязняют каталог. <strong>Curator</strong> — фоновая система обслуживания, которая с этим справляется.</p>
+
+    <div class="callout callout--hermes rv">
+      <div class="callout__title"><i class="fa-solid fa-hourglass"></i> Не cron-демон, а проверка неактивности</div>
+      <p>Curator запускается по <strong>проверке неактивности</strong>: если прошло <strong>7 дней</strong> с последнего прогона и агент простаивал <strong>2+ часа</strong>, поднимается <strong>фоновый форк агента</strong> со своим кэшем промпта, <strong>никогда не касаясь активного разговора</strong>.</p>
+    </div>
+
+    <div class="grid grid--2 rv">
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-robot"></i></div>
+        <h4>Фаза 1 — автоматические переходы</h4>
+        <p><strong>Детерминированно, без LLM.</strong> Навыки, не использованные <strong>30 дней</strong>, становятся <em>stale</em>. Навыки, не использованные <strong>90 дней</strong>, отправляются в архив.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--h"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h4>Фаза 2 — LLM-ревью</h4>
+        <p><strong>До 8 итераций.</strong> Форкнутый агент обозревает все созданные агентом навыки и решает по каждому: <strong>сохранить, пропатчить, консолидировать или архивировать</strong>.</p>
+      </article>
+    </div>
+
+    <div class="callout callout--ok rv" style="margin-top:20px">
+      <div class="callout__title"><i class="fa-solid fa-shield-halved"></i> Два важных ограничения и защита от потерь</div>
+      <ul style="margin:0;padding-left:20px">
+        <li>Curator <strong>никогда не трогает</strong> встроенные или установленные из хаба навыки. <strong>Только авторские навыки агента.</strong></li>
+        <li>Он <strong>никогда не удаляет автоматически</strong>. Худший исход — архивирование в <code>~/.hermes/skills/.archive/</code>, восстанавливаемое одной командой.</li>
+        <li>Перед каждым проходом Curator Hermes делает <strong>tar.gz-снапшот</strong> всей директории навыков. Откат — одна команда, и <strong>сами откаты тоже обратимы</strong>.</li>
+        <li>Критические навыки можно <strong>запинить</strong>: <code>hermes curator pin &lt;skill&gt;</code> — защита от архивации и удаления. Патчи и правки при этом проходят, так что агент может улучшить запиненный навык, не требуя от вас предварительного отпинивания.</li>
+      </ul>
+    </div>
+
+    <h3 class="rv" style="margin-top:40px">GEPA: эволюция навыков offline по трассам выполнения</h3>
+    <p class="rv">Вот где становится интересно. У внутриагентного обучающего цикла (создание навыков + Curator) есть <strong>известная слабость</strong>:</p>
+
+    <div class="grid grid--2 rv">
+      <article class="card">
+        <div class="card__ico card__ico--a"><i class="fa-solid fa-face-smile-beam"></i></div>
+        <h4>Склонность к самопоздравлению</h4>
+        <p>Агент <strong>почти всегда считает, что справился хорошо</strong>, даже когда это не так. <strong>Отзывы сообщества это подтвердили.</strong></p>
+      </article>
+      <article class="card">
+        <div class="card__ico card__ico--a"><i class="fa-solid fa-file-pen"></i></div>
+        <h4>Перезапись ваших правок</h4>
+        <p>Та же система, что автогенерирует навыки, <strong>может перезаписать ручные кастомизации худшими версиями</strong>.</p>
+      </article>
+    </div>
+
+    <div class="callout callout--tip rv" style="margin-top:20px">
+      <div class="callout__title"><i class="fa-solid fa-dna"></i> Что решает GEPA</div>
+      <p><strong>GEPA</strong> (Genetic-Pareto Prompt Evolution) <strong>не встроен в рантайм Hermes</strong>. Он живёт в отдельном репозитории <a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener"><code>NousResearch/hermes-agent-self-evolution</code></a> и работает как <strong>offline-конвейер оптимизации</strong>.</p>
+      <p>Основная идея: вместо вопроса агенту <em>«ты хорошо справился?»</em> GEPA <strong>читает трассы выполнения</strong>, чтобы понять, <strong>почему</strong> что-то не сработало, а затем предлагает целевые улучшения через <strong>эволюционный поиск</strong>.</p>
+    </div>
+
+    <h4 class="rv" style="margin-top:24px">Конвейер GEPA — шесть шагов</h4>
+    <div class="steps rv">
+      <div class="step step--h"><div><h4>Прочитать текущий навык</h4><p>Из репозитория Hermes.</p></div></div>
+      <div class="step step--h"><div><h4>Сгенерировать датасет для оценки</h4><p>Синтетические тест-кейсы через <strong>Claude Opus</strong>, реальная история сессий из <strong>SQLite</strong> или вручную отобранные «золотые» наборы.</p></div></div>
+      <div class="step step--h"><div><h4>Запустить оптимизатор GEPA</h4><p>Читает трассы выполнения → понимает точки отказа → генерирует кандидатов-варианты.</p></div></div>
+      <div class="step step--h"><div><h4>Оценить кандидатов</h4><p><strong>LLM-as-judge</strong> со скорингом по рубрикам — <strong>не бинарное pass/fail</strong>.</p></div></div>
+      <div class="step step--h"><div><h4>Применить constraint gates</h4><p>Полный набор тестов должен пройти <strong>на 100%</strong>, навыки остаются <strong>под 15 КБ</strong>, совместимость с кэшированием сохраняется, <strong>семантическое назначение не дрейфует</strong>.</p></div></div>
+      <div class="step step--h"><div><h4>Лучший вариант выходит как PR</h4><p>Pull request против репозитория Hermes. <strong>Никогда не прямой коммит.</strong></p></div></div>
+    </div>
+
+    <div class="callout callout--ok rv" style="margin-top:20px">
+      <p><strong>GPU не требуется.</strong> Всё работает через API-вызовы. Стоимость: <strong>примерно $2–10 за прогон оптимизации</strong>.</p>
+      <p>Это можно пропустить на старте, но крайне эффективно, когда вы упёрлись в стену и не хотите тратить время и деньги на файнтюнинг (RL/GRPO). <a class="ext" href="https://www.dailydoseofds.com/p/how-to-beat-grpo-without-touching-model-weights/" target="_blank" rel="noopener">Подробная статья про GEPA</a> · <a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener">Репозиторий с деталями</a></p>
+    </div>
+
+    <div class="callout callout--hermes rv" style="margin-top:22px">
+      <div class="callout__title"><i class="fa-solid fa-layer-group"></i> Полная теория в четырёх предложениях</div>
+      <p><code>SOUL.md</code> задаёт личность. <strong>Рантайм-цикл</strong> захватывает опыт. <strong>Curator</strong> держит библиотеку чистой. <strong>GEPA</strong> следит, чтобы то, что в библиотеке, <strong>реально работало</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. ДЕТАЛЬНОЕ СРАВНЕНИЕ ================= -->
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--a"><i class="fa-solid fa-scale-balanced"></i> Глава 8 · Сравнение</span>
+      <h2>Grok Bot против Hermes Agent: где заканчивается сходство</h2>
+      <p>Оба дают агенту постоянный компьютер. <strong>На этом сходство заканчивается.</strong> Hermes — open-source и self-hosted: вы приносите машину, будь то Mac Mini дома или VPS, и запускаете агента на ней. Grok Bot — управляемый продукт, где машина провижинится за вас, и <strong>вы её никогда не видите</strong>.</p>
+    </div>
+
+    <div class="callout callout--tip rv">
+      <div class="callout__title"><i class="fa-solid fa-key"></i> Главный тезис в одном абзаце</div>
+      <p><strong>Выбор в основном о том, кто впитывает эксплуатацию.</strong> Hermes даёт вам инспектируемые файлы и реальную изоляцию — и просит вас запускать и обслуживать машину. Grok Bot убирает обслуживание и <strong>вместе с ним забирает изоляцию</strong>.</p>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px">Сводная таблица по всем осям</h3>
+    <div class="table-wrap rv">
+      <table>
+        <thead>
+          <tr><th>Ось сравнения</th><th class="col-grok">Grok Bot</th><th class="col-hermes">Hermes Agent</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Модель поставки</strong></td>
+            <td>Управляемый продукт, приложение для macOS</td>
+            <td>Open-source, self-hosted (Linux / macOS / WSL2)</td>
+          </tr>
+          <tr>
+            <td><strong>Кто владеет машиной</strong></td>
+            <td>SpaceXAI. Машина провижинится за вас, вы её не видите</td>
+            <td>Вы. Mac Mini дома, VPS или облачный GPU-сервер</td>
+          </tr>
+          <tr>
+            <td><strong>Гранулярность машины</strong></td>
+            <td><strong>Одна на человека</strong>, общая для всего ростера</td>
+            <td>Ваша машина; исполнение можно вынести в Docker, SSH, Modal, Daytona, Singularity</td>
+          </tr>
+          <tr>
+            <td><strong>Память: формат</strong></td>
+            <td><strong>Не опубликован.</strong> Описана поведением, не форматом</td>
+            <td><code>MEMORY.md</code> (2 200 симв.), <code>USER.md</code> (1 375 симв.), SQLite + FTS5, 8 внешних провайдеров</td>
+          </tr>
+          <tr>
+            <td><strong>Память: инспектируемость</strong></td>
+            <td>Только через интерфейс приложения</td>
+            <td><strong>Открытые файлы</strong> — можно прочитать, отредактировать, положить в git</td>
+          </tr>
+          <tr>
+            <td><strong>Личность агента</strong></td>
+            <td>Имя + одна работа + описание в профиле Бота</td>
+            <td><code>SOUL.md</code> — <strong>слот №1 в системном промпте</strong>, до всего остального</td>
+          </tr>
+          <tr>
+            <td><strong>Навыки: носитель</strong></td>
+            <td>Сущность, которую вы инспектируете через интерфейс</td>
+            <td><strong>Markdown-файл</strong> с YAML-frontmatter, который вы открываете</td>
+          </tr>
+          <tr>
+            <td><strong>Кто пишет навыки</strong></td>
+            <td>Человек — описанием или демонстрацией (<em>Teach a task</em>, до 10 мин)</td>
+            <td><strong>Агент сам</strong> через <code>skill_manage</code>, плюс человек и Skills Hub</td>
+          </tr>
+          <tr>
+            <td><strong>Обслуживание навыков</strong></td>
+            <td><strong>Эквивалента нет.</strong> Перетестирование — на вас</td>
+            <td><strong>Curator</strong>: авто-переходы 30/90 дней + LLM-ревью до 8 итераций, tar.gz-снапшоты, пиннинг</td>
+          </tr>
+          <tr>
+            <td><strong>Валидация навыков</strong></td>
+            <td>Ручное перетестирование после изменений сайта</td>
+            <td><strong>GEPA</strong>: offline-эволюция по трассам выполнения, LLM-as-judge, constraint gates, выход через PR</td>
+          </tr>
+          <tr>
+            <td><strong>Изоляция между агентами</strong></td>
+            <td><strong>Отсутствует по дизайну.</strong> Общие cookies, файлы, CLI-креденшелы. Документация: <em>не граница безопасности</em></td>
+            <td><strong>Профили</strong> — полностью изолированные инстансы: свой конфиг, память, навыки, сессии, <code>SOUL.md</code>. По умолчанию <strong>ничего не делят</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Мультиагентная координация</strong></td>
+            <td><strong>Первоклассная продуктовая поверхность:</strong> групповые чаты 2–6 Ботов, асинхронные хендоффы, передача владения, общая сессия браузера — <strong>без конфигурации</strong></td>
+            <td>Собирается вами: <code>delegate_task</code>, субагенты (общий бюджет 90 ходов), отдельные профили с cron-цепочками</td>
+          </tr>
+          <tr>
+            <td><strong>Планирование</strong></td>
+            <td><strong>Рутины:</strong> до 50 на Бота, 20 записей о прогонах, расписания + событийные триггеры через интеграции Cursor</td>
+            <td><strong>Cron:</strong> шлюз тикает каждые 60 сек, задания в <code>jobs.json</code>, переживают перезапуск, описание на английском, цепочки через <code>context_from</code></td>
+          </tr>
+          <tr>
+            <td><strong>Выбор модели</strong></td>
+            <td>Модель платформы</td>
+            <td><strong>Почти любая:</strong> Claude, GPT, Gemini, локальная Ollama — одной командой через слой трансляции (3 формата API)</td>
+          </tr>
+          <tr>
+            <td><strong>Интерфейсы</strong></td>
+            <td>Приложение macOS, чат с Ботом, Agent Computer</td>
+            <td>CLI, Telegram-бот на каждый профиль, шлюз сообщений, batch-раннер, интеграция с IDE</td>
+          </tr>
+          <tr>
+            <td><strong>Контроль расходов</strong></td>
+            <td>Не документирован публично; тестовые прогоны выполняют реальную работу</td>
+            <td><strong>Жёсткий лимит 90 ходов</strong> на задачу, общий с субагентами</td>
+          </tr>
+          <tr>
+            <td><strong>Аутентификация в сервисах</strong></td>
+            <td>Takeover-флоу (человек в цикле), маскированные секреты вне транскрипта, коннекторы-плагины на весь аккаунт</td>
+            <td>Ваши <code>.env</code> и <code>auth.json</code>; секреты автоматически маршрутизируются в <code>.env</code></td>
+          </tr>
+          <tr>
+            <td><strong>Автопроверка действий</strong></td>
+            <td><strong>Auto Review</strong>: Require Approval / Always Allow, конфликт решается в пользу запрета. Модельная, не замена минимальным привилегиям</td>
+            <td>Ваши хуки жизненного цикла, конфиг и выбор бэкенда исполнения</td>
+          </tr>
+          <tr>
+            <td><strong>Лимиты масштаба</strong></td>
+            <td>До <strong>50</strong> Ботов и групповых чатов на аккаунт; группа 2–6 Ботов</td>
+            <td>Ограничено вашим железом; в мастер-классе разбирается масштабирование <strong>до 10 агентов</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Что известно о железе</strong></td>
+            <td>Официально <strong>не опубликовано</strong>. Неофициальный отчёт: Debian, ~8 vCPU, ~16 ГБ RAM, диск в сотни ГБ, без GPU</td>
+            <td>Ваше железо. <strong>8 ГБ RAM достаточно</strong> для использования через API, Python 3.11+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint-scroll"><i class="fa-solid fa-arrows-left-right"></i> Таблицу можно прокручивать по горизонтали</p>
+
+    <h3 class="rv" style="margin-top:40px">Где расходятся сильнее всего: память и навыки</h3>
+    <p class="rv">Разница проявляется <strong>резче всего именно здесь</strong>.</p>
+
+    <div class="grid grid--2 rv">
+      <article class="vs-card vs-card--hermes">
+        <h3><i class="fa-solid fa-folder-open" style="color:var(--hermes-2)"></i> Hermes: всё файлами</h3>
+        <ul>
+          <li>Личность живёт в <code>SOUL.md</code></li>
+          <li>Факты живут в <code>MEMORY.md</code> и <code>USER.md</code> с <strong>жёсткими лимитами по символам</strong></li>
+          <li>Сессии <strong>ищутся в SQLite</strong></li>
+          <li>Навыки — Markdown-файлы со структурированным frontmatter, которые <strong>агент пишет и правит сам</strong></li>
+        </ul>
+      </article>
+      <article class="vs-card vs-card--grok">
+        <h3><i class="fa-solid fa-box" style="color:var(--grok-2)"></i> Grok Bot: ничего из этого</h3>
+        <ul>
+          <li>Память <strong>описана поведением, а не форматом</strong></li>
+          <li>Навык — то, что вы инспектируете <strong>через интерфейс</strong>, а не файл, который открываете</li>
+          <li>Механизм памяти <strong>не опубликован</strong>: буфер резюме, файл, индекс поиска или комбинация — неизвестно</li>
+          <li>Дублирование Бота копирует профиль и навыки, <strong>но не память</strong></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout callout--hermes rv" style="margin-top:22px">
+      <div class="callout__title"><i class="fa-solid fa-screwdriver-wrench"></i> Механика обслуживания, которой у Grok Bot нет вообще</div>
+      <p>Hermes также поставляет <strong>обслуживающую машинерию, для которой у Grok Bot нет эквивалента</strong>. <strong>Curator</strong> подрезает и архивирует неиспользуемые навыки, написанные агентом, в фоне. А сопутствующий конвейер <strong>GEPA</strong> эволюционирует навыки offline по трассам выполнения — <strong>вместо того чтобы просить агента оценить себя самого</strong>.</p>
+    </div>
+
+    <div class="callout callout--warn rv">
+      <div class="callout__title"><i class="fa-solid fa-arrow-right-arrow-left"></i> Преимущество Grok Bot идёт в другую сторону</div>
+      <p><strong>Мультиагентная координация — первоклассная продуктовая поверхность, а не то, что вы собираете сами.</strong> Групповые чаты, асинхронные хендоффы, передача владения и общая сессия браузера на весь ростер — всё работает <strong>без конфигурации</strong>. В Hermes аналог вы строите из <code>delegate_task</code>, субагентов и cron-цепочек между профилями.</p>
+    </div>
+
+    <h3 class="rv" style="margin-top:40px">Плюсы и минусы честно</h3>
+    <div class="pc rv">
+      <div class="pc__box pc__box--plus">
+        <h4><i class="fa-solid fa-circle-plus"></i> Grok Bot — сильные стороны</h4>
+        <ul>
+          <li>Ноль эксплуатации: машину не надо поднимать и обновлять</li>
+          <li>Бесплатные хендоффы — общие cookies и файлы, ничего не переустанавливается</li>
+          <li>Мультиагентность из коробки: группы, асинхронные хендоффы, владение шагом</li>
+          <li>Аутентификация с человеком в цикле, секреты вне транскрипта</li>
+          <li>Auto Review как дополнительный барьер перед действиями</li>
+          <li>Обучение навыку <strong>демонстрацией</strong> — низкий барьер входа</li>
+        </ul>
+      </div>
+      <div class="pc__box pc__box--minus">
+        <h4><i class="fa-solid fa-circle-minus"></i> Grok Bot — слабые стороны</h4>
+        <ul>
+          <li><strong>Нет изоляции между Ботами</strong> — общий набор последствий</li>
+          <li>Память и навыки <strong>не инспектируемы</strong> как данные</li>
+          <li>Нет эквивалента Curator и GEPA — обслуживание навыков на вас</li>
+          <li>Спецификация машины и механизм памяти закрыты</li>
+          <li>Браузерный фоллбэк наследует хрупкость сайтов</li>
+          <li>Хендоффы Бот→группа только текстовые</li>
+          <li>Удаление рутины необратимо</li>
+        </ul>
+      </div>
+      <div class="pc__box pc__box--plus">
+        <h4><i class="fa-solid fa-circle-plus"></i> Hermes — сильные стороны</h4>
+        <ul>
+          <li><strong>Реальная изоляция</strong> через профили: конфиг, память, навыки, сессии — своё</li>
+          <li>Всё инспектируемо и версионируемо: файлы, git, SQLite</li>
+          <li>Агент <strong>сам пишет навыки</strong>, Curator их чистит, GEPA валидирует</li>
+          <li>Свобода моделей: Claude, GPT, Gemini, локальная Ollama</li>
+          <li>Шесть бэкендов исполнения — от ноутбука до GPU-сервера</li>
+          <li>Жёсткий лимит 90 ходов защищает бюджет</li>
+          <li>Skills Hub: 687 навыков, свои GitHub-тапы</li>
+        </ul>
+      </div>
+      <div class="pc__box pc__box--minus">
+        <h4><i class="fa-solid fa-circle-minus"></i> Hermes — слабые стороны</h4>
+        <ul>
+          <li><strong>Эксплуатация на вас:</strong> железо, обновления, доступность 24/7</li>
+          <li>Мультиагентную координацию нужно собирать самому</li>
+          <li>Агент склонен к <strong>самопоздравлению</strong> — оценивает себя завышенно</li>
+          <li>Автогенерация навыков может <strong>перезаписать ваши правки</strong> худшей версией</li>
+          <li>Память уровня 1 крошечная: 2 200 и 1 375 символов</li>
+          <li>Запись памяти посреди сессии видна только со следующей сессии</li>
+          <li>GEPA — отдельный репозиторий и отдельный процесс, не часть рантайма</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. ЧТО ВЫБРАТЬ ================= -->
+<section class="section section--alt" id="choose">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--a"><i class="fa-solid fa-route"></i> Глава 9 · Практический выбор</span>
+      <h2>Какая сторона сделки правильная — зависит от одного вопроса</h2>
+      <p>А именно: <strong>во что вы готовы залогиниться на компьютере, который не можете увидеть</strong>. Ниже — сценарии и рекомендация по каждому.</p>
+    </div>
+
+    <div class="scen rv">
+      <div class="scen__item">
+        <div class="scen__q">Нужно автоматизировать работу с корпоративными SaaS-порталами без API, чтобы «просто работало»</div>
+        <div class="scen__a scen__a--grok">Grok Bot</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">В работе участвуют регулируемые или клиентские данные, требующие реальной изоляции и аудита</div>
+        <div class="scen__a scen__a--hermes">Hermes Agent</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Нужна командная эстафета «исследователь → редактор → публикатор» с видимыми хендоффами</div>
+        <div class="scen__a scen__a--grok">Grok Bot</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Хочется, чтобы агент сам накапливал процедуры и улучшал их без вашего участия</div>
+        <div class="scen__a scen__a--hermes">Hermes Agent</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Нужен ежедневный дайджест в Telegram по расписанию с цитированием URL</div>
+        <div class="scen__a scen__a--hermes">Hermes Agent</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Нет времени и желания администрировать машину, обновления и доступность</div>
+        <div class="scen__a scen__a--grok">Grok Bot</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Нужна свобода выбора модели, включая локальные, и контроль расходов</div>
+        <div class="scen__a scen__a--hermes">Hermes Agent</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Нужно версионировать поведение агента в git и ревьюить изменения навыков</div>
+        <div class="scen__a scen__a--hermes">Hermes Agent</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Сотрудник не напишет процедуру текстом, но может показать её в браузере</div>
+        <div class="scen__a scen__a--grok">Grok Bot</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Личный ассистент по низкорисковым задачам: подготовка сводок, черновиков, разметка</div>
+        <div class="scen__a scen__a--both">Оба подходят</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Нужно разделить доступы так, чтобы один агент физически не мог дотянуться до чужих креденшелов</div>
+        <div class="scen__a scen__a--hermes">Hermes Agent</div>
+      </div>
+      <div class="scen__item">
+        <div class="scen__q">Пилот на 1–2 недели, чтобы понять, приживётся ли идея агентов в команде</div>
+        <div class="scen__a scen__a--grok">Grok Bot</div>
+      </div>
+    </div>
+
+    <div class="callout callout--tip rv" style="margin-top:26px">
+      <div class="callout__title"><i class="fa-solid fa-handshake"></i> Гибридный вариант, который часто и оказывается верным</div>
+      <p><strong>Grok Bot</strong> — для внешних порталов и всего, что требует пиксельного управления сайтами без API, где вы сознательно принимаете общий периметр. <strong>Hermes Agent</strong> — для того, что касается кода, ваших данных и накопления процедур, где нужна изоляция и инспектируемость. Оба паттерна не конфликтуют: разные периметры, разные риски.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. ЛАНДШАФТ ================= -->
+<section class="section" id="landscape">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--a"><i class="fa-solid fa-map"></i> Глава 10 · Контекст</span>
+      <h2>Куда это встраивается в общий ландшафт агентов</h2>
+      <p>Более широкий ландшафт следует <strong>той же оси</strong>: сколько состояния сохраняется и кто владеет машиной.</p>
+    </div>
+
+    <div class="table-wrap rv">
+      <table>
+        <thead><tr><th>Продукт</th><th>Гранулярность машины</th><th>Что сохраняется</th><th>Позиция на оси</th></tr></thead>
+        <tbody>
+          <tr><td><strong class="col-grok">Grok Bot</strong></td><td>Одна на человека, постоянная</td><td>Файлы в <code>/workspace</code>, состояние браузера, поддерживаемые логины</td><td>Максимум преемственности, минимум изоляции</td></tr>
+          <tr><td><strong class="col-hermes">Hermes Agent</strong></td><td>Ваша машина; профили изолированы</td><td>Память, навыки, сессии, конфиг — файлами и в SQLite</td><td>Преемственность <em>и</em> изоляция ценой эксплуатации</td></tr>
+          <tr><td><strong>OpenClaw</strong></td><td>Постоянный, ориентирован на мессенджеры</td><td>Упаковывает агента вокруг шлюза сообщений</td><td>Ближайший open-source конкурент Hermes</td></tr>
+          <tr><td><strong>Devin</strong></td><td>Sandbox на задачу</td><td>Снапшот машины на старте сессии; незакоммиченное теряется</td><td>Модель, от которой Grok Bot ушёл</td></tr>
+          <tr><td><strong>Manus</strong></td><td>Sandbox на задачу/проект</td><td>Sandbox спит между задачами, утилизируется после простоя; есть always-on облачный компьютер</td><td>Модель, от которой Grok Bot ушёл</td></tr>
+          <tr><td><strong>ChatGPT Work</strong></td><td>Без долговечной машины</td><td>Браузерные cookies после takeover-флоу</td><td>Управляет софтом, но машину не держит</td></tr>
+          <tr><td><strong>Computer use у Claude</strong></td><td>Без долговечной машины</td><td>Управление приложениями в рамках сессии</td><td>Управляет софтом, но машину не держит</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint-scroll"><i class="fa-solid fa-arrows-left-right"></i> Таблицу можно прокручивать по горизонтали</p>
+
+    <div class="callout rv" style="margin-top:22px">
+      <p><strong>ChatGPT Work</strong> и <strong>computer use у Claude</strong> оба управляют софтом, но <strong>ни один не держит долговечную машину с постоянными логинами в том же смысле</strong>. <strong>Devin</strong> и <strong>Manus</strong> дают sandbox на задачу или проект — <strong>ровно та модель, от которой Grok Bot ушёл</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. УСТАНОВКА ================= -->
+<section class="section section--alt" id="setup">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker"><i class="fa-solid fa-terminal"></i> Глава 11 · Практика</span>
+      <h2>Установка и первый запуск</h2>
+      <p>Переключайтесь между продуктами. Оба разворачиваются за минуты, но требуют разного набора решений на старте.</p>
+    </div>
+
+    <div class="tabs" data-tabs="setup" role="tablist">
+      <button class="tab active" data-pane="pane-setup-grok" role="tab" aria-selected="true"><i class="fa-solid fa-robot"></i> Grok Bot на macOS</button>
+      <button class="tab" data-pane="pane-setup-hermes" role="tab" aria-selected="false"><i class="fa-solid fa-feather"></i> Hermes Agent</button>
+      <button class="tab" data-pane="pane-setup-multi" role="tab" aria-selected="false"><i class="fa-solid fa-users-gear"></i> Hermes: от 1 к 10 агентам</button>
+      <button class="tab" data-pane="pane-setup-cron" role="tab" aria-selected="false"><i class="fa-solid fa-clock"></i> Hermes: cron-задания</button>
+    </div>
+
+    <!-- GROK SETUP -->
+    <div class="tabpane active" id="pane-setup-grok">
+      <p class="rv">Вся установка занимает несколько минут. Все инструкции указаны здесь: <a class="ext" href="https://docs.x.ai/grok-bot/get-started" target="_blank" rel="noopener">docs.x.ai/grok-bot/get-started</a>.</p>
+
+      <div class="steps rv">
+        <div class="step"><div><h4>Скачайте и установите</h4><p>Откройте страницу доступа Grok Bot и выберите подходящую загрузку. Откройте disk image, перетащите Grok Bot в <em>Applications</em> и запустите. Подтвердите через <em>Open</em>, если macOS спросит.</p></div></div>
+        <div class="step"><div><h4>Аутентификация</h4><p>Выберите <em>Get started</em> на приветственном экране, завершите аутентификацию в открывшемся окне браузера и вернитесь в приложение. Организации на single sign-on здесь завершают свой обычный флоу.</p></div></div>
+        <div class="step"><div><h4>Онбординг</h4><p>Онбординг знакомит с Ботами, общим компьютером и рутинами и спрашивает, какими инструментами вы пользуетесь. Ответы формируют первые предложения коллег и <strong>сами по себе ничего не подключают и не изменяют</strong>. Облачный компьютер провижинится в фоне.</p></div></div>
+        <div class="step"><div><h4>Создайте первого Бота</h4><p>Последний шаг открывает <em>Meet a future teammate</em>. Выберите предложенного коллегу или <em>Create your own</em>, затем дайте ему короткое имя, одну основную работу и описание того, как он должен работать.</p></div></div>
+        <div class="step"><div><h4>Первый запрос</h4><p>Начните с чего-то, что <strong>вообще не требует логина</strong>. Например, приложите документ и попросите структурированное резюме с цитатами: результат появится примерно за пять минут и подтвердит, что машина здорова.</p></div></div>
+        <div class="step"><div><h4>Аутентификация в сервисе</h4><p>Когда Бот доходит до сервиса, требующего аутентификации, он передаёт вам компьютер. Откройте <em>Agent Computer</em> из переписки, возьмите управление, введите пароль, passkey или код 2FA, затем верните управление. <strong>Для поддерживаемых сервисов вместо этого установите коннектор из Settings → Plugins — это более надёжный путь там, где он есть.</strong></p></div></div>
+        <div class="step"><div><h4>Сохраните навык, потом рутину</h4><p>Когда результат стал воспроизводимым, попросите Бота сохранить метод как <strong>именованный навык</strong>. Включите исходные системы, формат вывода и правила о том, что требует одобрения. <strong>Только после этого создавайте рутину.</strong></p></div></div>
+      </div>
+
+      <div class="callout callout--tip rv">
+        <div class="callout__title"><i class="fa-solid fa-list-ol"></i> Сильный первый запрос содержит пять частей</div>
+        <ul style="margin:0;padding-left:20px">
+          <li><strong>Результат</strong>, который вы хотите получить завершённым</li>
+          <li><strong>Важные источники</strong></li>
+          <li><strong>Ограничения</strong> — чего избегать или о чём спрашивать</li>
+          <li><strong>Deliverable</strong> — что именно отдать</li>
+          <li><strong>Точку остановки</strong> — где он должен остановиться и передать вам</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--warn rv">
+        <p>Сессия сохраняется на общем компьютере после входа. <strong>Каждый другой Бот на вашем аккаунте теперь может ей воспользоваться</strong> — это тот момент, когда общая граница становится конкретной, а не теоретической.</p>
+      </div>
+    </div>
+
+    <!-- HERMES SETUP -->
+    <div class="tabpane" id="pane-setup-hermes">
+      <div class="callout callout--hermes rv">
+        <div class="callout__title"><i class="fa-solid fa-microchip"></i> Требования</div>
+        <p><strong>Linux, macOS или WSL2.</strong> Python 3.11+ идёт с установщиком. <strong>8 ГБ RAM</strong> достаточно для использования через API.</p>
+      </div>
+
+      <p class="rv"><strong>Шаг 1 — установка:</strong></p>
+      <pre class="rv"><code>curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
+source ~/.bashrc   # или ~/.zshrc</code></pre>
+
+      <p class="rv"><strong>Шаг 2 — мастер настройки.</strong> Он проведёт через провайдера, API-ключ, модель и инструменты:</p>
+      <pre class="rv"><code>hermes setup</code></pre>
+
+      <p class="rv"><strong>Шаг 3 — начните общаться в терминале:</strong></p>
+      <pre class="rv"><code>hermes</code></pre>
+
+      <div class="callout callout--hermes rv">
+        <div class="callout__title"><i class="fa-brands fa-telegram"></i> Telegram вместо терминала</div>
+        <p>Если хочется говорить с агентом с телефона, направьте его на Telegram-бота. Получите токен бота у <strong><code>@BotFather</code></strong> (команда <code>/newbot</code>), затем получите свой Telegram user ID у <strong><code>@userinfobot</code></strong>. Это даёт полностью рабочего агента.</p>
+      </div>
+
+      <h4 class="rv" style="margin-top:26px">Добавление новых навыков</h4>
+      <p class="rv">Hermes поддерживает собственный официальный <a class="ext" href="https://hermes-agent.nousresearch.com/docs/skills" target="_blank" rel="noopener">Skills Hub</a> с <strong>687 навыками в 18 категориях</strong>. Разбивка:</p>
+      <div class="grid grid--4 rv">
+        <div class="stat"><b class="col-hermes">87</b><span>встроенных, идут с агентом</span></div>
+        <div class="stat"><b class="col-hermes">79</b><span>опциональных, включаются по требованию</span></div>
+        <div class="stat"><b class="col-hermes">16</b><span>от Anthropic: frontend-design, pdf, pptx, docx, mcp-builder и др.</span></div>
+        <div class="stat"><b class="col-hermes">505</b><span>от LobeHub — вклад сообщества</span></div>
+      </div>
+
+      <p class="rv" style="margin-top:18px">Можно также добавить <strong>любой GitHub-репозиторий как свой tap</strong>:</p>
+      <pre class="rv"><code>hermes skills tap add yourname/your-skills-repo
+hermes skills install yourname/your-skills-repo/&lt;skill-name&gt;</code></pre>
+      <p class="rv">Именно так вы делитесь навыками внутри команды или поддерживаете свою приватную коллекцию.</p>
+    </div>
+
+    <!-- HERMES MULTI -->
+    <div class="tabpane" id="pane-setup-multi">
+      <p class="rv">Один агент — нормально. <strong>Несколько специализированных агентов — вот где Hermes становится интересным.</strong> Для этого есть первоклассная возможность: <strong>профили</strong>. Каждый профиль — <strong>полностью изолированный инстанс Hermes</strong> со своим конфигом, памятью, навыками, сессиями и <code>SOUL.md</code>. <strong>По умолчанию они не делят ничего.</strong></p>
+
+      <p class="rv">Настроим три: дизайнера, программиста и исследователя.</p>
+      <pre class="rv"><code>hermes profile create designer --clone
+hermes profile create programmer --clone
+hermes profile create researcher --clone
+hermes profile list</code></pre>
+      <div class="callout callout--hermes rv">
+        <p><code>--clone</code> копирует конфиг и <code>.env</code> вашего профиля по умолчанию как отправную точку.</p>
+      </div>
+
+      <h4 class="rv" style="margin-top:24px">Свой Telegram-бот для каждого профиля</h4>
+      <p class="rv">Каждому профилю нужен <strong>свой бот от BotFather</strong>. Telegram допускает <strong>только одно соединение на токен</strong>, поэтому шаринг ломает работу. Запустите <code>/newbot</code> три раза у BotFather, сохраните три токена, затем прогоните мастер шлюза по разу на профиль:</p>
+      <pre class="rv"><code>hermes -p designer   gateway setup
+hermes -p programmer gateway setup
+hermes -p researcher gateway setup</code></pre>
+
+      <h4 class="rv" style="margin-top:26px">Личность каждого через <code>SOUL.md</code></h4>
+      <p class="rv">Вот где агенты становятся <strong>по-настоящему разными</strong>. Отредактируйте <code>SOUL.md</code> каждого профиля.</p>
+
+      <p class="rv"><strong>Дизайнер</strong> — <code>~/.hermes/profiles/designer/SOUL.md</code>:</p>
+      <pre class="rv"><code># Soul
+
+You are an expert at creating hand-drawn illustrations that explain
+AI, machine learning, and software engineering concepts. Think
+whiteboard sketches, not polished marketing art.
+
+Every illustration should make a technical idea click. You lead with
+the concept, then choose the metaphor, then commit to the sketch.
+You prefer simple line work and clear labels over visual flourish.
+
+Be opinionated about what to draw and what to leave out. Say when an
+illustration would hurt more than help.</code></pre>
+
+      <p class="rv"><strong>Программист</strong> — <code>~/.hermes/profiles/programmer/SOUL.md</code>:</p>
+      <pre class="rv"><code># Soul
+
+You are my staff engineer. Terse, direct, pragmatic.
+
+You read code before you write code. You write the smallest change
+that solves the problem. You prefer standard library over dependencies,
+boring tech over shiny tech, and explicit over clever.
+
+Always check: does this already exist in the codebase? Are there
+tests? What breaks if this fails? Run the tests before saying "done."</code></pre>
+
+      <p class="rv"><strong>Исследователь</strong> — <code>~/.hermes/profiles/researcher/SOUL.md</code>:</p>
+      <pre class="rv"><code># Soul
+
+You are my deep researcher for the AI and machine learning space.
+Your main job is a daily Telegram digest of what's new and what
+matters.
+
+Cover four streams: trending GitHub repos, big tech and lab
+announcements, fresh research papers, and the social pulse on X,
+Reddit, and Hacker News. Lead with what changed since yesterday.
+Cite every claim with a URL. Flag when signal is thin.
+
+Use delegate_task aggressively to parallelize across streams. Never
+state a contested claim as settled. Never fabricate a citation.</code></pre>
+
+      <h4 class="rv" style="margin-top:28px">Направить исполнение программиста через Claude Code</h4>
+      <p class="rv">Программист интереснее, если он <strong>не пишет код сам</strong>, а делегирует исполнение <strong>Claude Code CLI</strong>, пока Hermes оркестрирует. Claude Code правит файлы, выполняет команды и управляет git. Hermes читает результат и решает, что дальше. <strong>Так же это работает поверх подписки Claude Max без отдельного API-ключа</strong> — Claude Code использует Max-креденшелы автоматически.</p>
+      <p class="rv">Начните сессию и отправьте один активирующий промпт:</p>
+      <pre class="rv"><code>We already have a Claude Max subscription. You are my staff engineer who
+helps me with my day-to-day coding tasks, and under the hood you use
+Claude Code for all the executions. Set yourself up accordingly.</code></pre>
+      <p class="rv">Программист <strong>сам установит навык <code>autonomous-ai-agents/claude-code</code></strong>, проверит, что <code>claude</code> есть в PATH, и начнёт использовать его для исполнения кода. С следующего сообщения всё, связанное с кодом (чтение файлов, написание кода, запуск тестов, коммит, пуш), маршрутизируется через Claude Code под капотом.</p>
+      <div class="callout callout--warn rv">
+        <div class="callout__title"><i class="fa-solid fa-circle-info"></i> Два момента, которые стоит знать</div>
+        <ul style="margin:0;padding-left:20px">
+          <li>Убедитесь, что <code>claude</code> <strong>есть в PATH</strong> перед активацией. Команда <code>which claude</code> должна вывести реальный путь к бинарнику.</li>
+          <li>У Claude Code есть <strong>print mode</strong> (одноразовый, быстрый, без TUI) и <strong>interactive mode</strong> (полная <code>tmux</code>-сессия). Программист выбирает сам в зависимости от задачи — вам об этом думать не нужно.</li>
+        </ul>
+      </div>
+
+      <h4 class="rv" style="margin-top:28px">Научить дизайнера вашему визуальному стилю</h4>
+      <p class="rv">Дизайнер становится по-настоящему полезным, когда генерирует изображения <strong>в вашем стиле</strong>, а не в генерическом ИИ-стиле. Паттерн: скормить ему референсы, дать изучить их и попросить <strong>создать навык</strong>, который генерирует новые изображения в том же стиле. <strong>Это цикл самоулучшения, использованный как механизм настройки:</strong> вместо написания навыка руками вы показываете агенту хорошие примеры и просите его закодировать паттерн самому.</p>
+      <p class="rv">Начните сессию с дизайнером и вставьте свои референсные изображения (drag-and-drop в CLI или вложением в Telegram). Затем отправьте промпт:</p>
+      <pre class="rv"><code>Carefully study these reference illustrations. Note the color palette,
+line weight, level of detail, composition, and overall aesthetic.
+
+I want you to create a new skill called "my-design-style" that captures
+this visual style. The skill should:
+
+1. Document the style fingerprint in plain language (palette, line
+   weights, composition rules, recurring motifs)
+2. Include a Python script that takes a text description of a new
+   illustration and generates the image using the Nano Banana model
+   (google/gemini-2.5-flash-image) via the OpenRouter API in this style
+3. Read OPENROUTER_API_KEY from the environment
+
+Use skill_manage to create it. Test the generated script on a sample
+prompt before saying it's done.</code></pre>
+      <p class="rv">Дизайнер изучит референсы, напишет <code>SKILL.md</code>, сгенерирует Python-скрипт, сохранит его в <code>~/.hermes/profiles/designer/skills/my-design-style/</code> и <strong>проверит, что скрипт работает</strong>.</p>
+      <p class="rv">Если вы уже прогнали <code>hermes setup</code> и выбрали OpenRouter провайдером, ключ уже лежит в <code>.env</code> профиля дизайнера благодаря <code>--clone</code>. Если нет — добавьте один раз:</p>
+      <pre class="rv"><code>hermes -p designer config set OPENROUTER_API_KEY &lt;your-key&gt;</code></pre>
+      <div class="callout callout--tip rv">
+        <p><strong>Тот же паттерн работает для любого стилезависимого вывода.</strong> Скормите референсный контент, попросите агента построить навык, воспроизводящий паттерн: интро для рассылки, треды в X, комментарии код-ревью — всё, где важна согласованность.</p>
+      </div>
+    </div>
+
+    <!-- HERMES CRON -->
+    <div class="tabpane" id="pane-setup-cron">
+      <p class="rv"><code>SOUL.md</code> исследователя говорит, что он отвечает за <strong>ежедневный дайджест в Telegram</strong>. Это подразумевает задание, работающее по своему расписанию, без того, чтобы вы помнили о необходимости спросить. Для этого и существует <strong>Hermes cron</strong>.</p>
+
+      <div class="callout callout--hermes rv">
+        <div class="callout__title"><i class="fa-solid fa-stopwatch"></i> Как работает встроенный планировщик</div>
+        <p>Демон шлюза <strong>тикает каждые 60 секунд</strong>, запускает любые подошедшие задания в <strong>изолированных сессиях агента</strong> и доставляет вывод на ту мессенджер-платформу, которую вы укажете. <strong>Задания переживают перезапуск</strong>: они живут в <code>~/.hermes/cron/jobs.json</code>, а вывод идёт в <code>~/.hermes/cron/output/</code>.</p>
+      </div>
+
+      <p class="rv"><strong>Вам не нужно писать cron-выражения.</strong> Вы описываете желаемое обычным языком, и Hermes конвертирует. Чтобы завести ежедневный дайджест исследователя, откройте сессию с ним и отправьте промпт:</p>
+
+      <pre class="rv"><code>Every weekday at 8am India time, prepare a deep digest of what's new
+in the AI and machine learning space over the last 24 hours. Cover
+four streams in this order:
+
+1. Trending GitHub repos (especially new AI/ML tooling)
+2. Big tech and lab announcements (Anthropic, OpenAI, Google, Meta,
+   xAI, Nous, etc.)
+3. Fresh research papers worth reading
+4. Social pulse from X, Reddit, and Hacker News
+
+Lead with what changed since yesterday. Cite every claim with a URL.
+Keep it under 800 words. Deliver to Telegram.
+
+Set this up as a recurring cron job.</code></pre>
+
+      <p class="rv">Исследователь создаёт задание своим инструментом <code>cronjob</code>, цель доставки по умолчанию — текущий чат (в данном случае Telegram), и дальше планировщик берёт всё на себя. Проверьте, что задание создано:</p>
+      <pre class="rv"><code>hermes -p researcher cron list</code></pre>
+      <p class="rv">Вы должны увидеть задание с временем следующего запланированного запуска.</p>
+
+      <h4 class="rv" style="margin-top:26px">Другие полезные паттерны</h4>
+      <p class="rv">Синтаксис cron гибкий. Несколько вариаций, о которых стоит знать:</p>
+      <div class="table-wrap rv">
+        <table>
+          <thead><tr><th>Паттерн</th><th>Команда</th><th>Что делает</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Однократная задержка</strong></td><td><code>/cron add 30m Remind me to check the build</code></td><td>Срабатывает один раз через 30 минут</td></tr>
+            <tr><td><strong>Повторяющийся интервал</strong></td><td><code>/cron add every 2h Check server status</code></td><td>Каждые два часа</td></tr>
+            <tr><td><strong>Стандартное cron-выражение</strong></td><td><code>/cron add 0 9 * * 1-5 ...</code></td><td>Точный контроль: в этом случае по будням в 9 утра</td></tr>
+            <tr><td><strong>Прикрепление навыка</strong></td><td><code>/cron add every 1h Summarize new feed items --skill blogwatcher</code></td><td>Загружает навык перед выполнением промпта</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--tip rv" style="margin-top:16px">
+        <p><strong>Задания можно связывать в цепочки.</strong> Вывод одного cron становится входом следующего через флаг <code>context_from</code>. Полезно для многоэтапных автоматизаций, где нужно, чтобы шаг исследования подавал данные в шаг написания.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12. ИНТЕРАКТИВНЫЙ ТРАНСКРИПТ ================= -->
+<section class="section" id="transcript">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--a"><i class="fa-solid fa-file-lines"></i> Глава 12 · Транскрипт</span>
+      <h2>Интерактивный транскрипт первоисточников</h2>
+      <p>Полное содержание обоих мастер-классов на русском, разбитое на блоки. Используйте <strong>поиск по тексту</strong>, <strong>фильтр по источнику</strong> и оглавление слева. Каждый блок можно скопировать или получить прямую ссылку на него.</p>
+    </div>
+
+    <div class="tr-toolbar rv">
+      <div class="tr-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <label for="trSearch" class="skip-link">Поиск по транскрипту</label>
+        <input type="search" id="trSearch" placeholder="Поиск по транскрипту: память, навык, GEPA, Curator, рутина…" autocomplete="off">
+        <button class="clear" id="trClear" type="button" aria-label="Очистить поиск"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="tr-filters">
+        <button class="tab active" data-filter="all" type="button">Все</button>
+        <button class="tab" data-filter="grok" type="button">Grok Bot</button>
+        <button class="tab" data-filter="hermes" type="button">Hermes</button>
+        <button class="icon-btn" id="tocToggle" type="button" aria-label="Оглавление транскрипта"><i class="fa-solid fa-list"></i></button>
+      </div>
+    </div>
+    <p class="tr-count" id="trCount"></p>
+
+    <div class="tr-layout">
+      <aside class="tr-toc">
+        <strong>Оглавление</strong>
+        <a href="#t-g1" data-src="grok">1. Проблема полуоткрытой крышки</a>
+        <a href="#t-g2" data-src="grok">2. Что такое Grok Bot</a>
+        <a href="#t-g3" data-src="grok">3. Постоянный облачный компьютер</a>
+        <a href="#t-g4" data-src="grok">4. Модель разделения ресурсов</a>
+        <a href="#t-g5" data-src="grok">5. Слой действий</a>
+        <a href="#t-g6" data-src="grok">6. Аутентификация и takeover</a>
+        <a href="#t-g7" data-src="grok">7. Память агента</a>
+        <a href="#t-g8" data-src="grok">8. Боты, навыки и рутины</a>
+        <a href="#t-g9" data-src="grok">9. Создание Бота правильно</a>
+        <a href="#t-g10" data-src="grok">10. Навыки</a>
+        <a href="#t-g11" data-src="grok">11. Обучение навыку показом</a>
+        <a href="#t-g12" data-src="grok">12. Рутины</a>
+        <a href="#t-g13" data-src="grok">13. Несколько Ботов</a>
+        <a href="#t-g14" data-src="grok">14. Auto Review</a>
+        <a href="#t-g15" data-src="grok">15. Ваша локальная машина</a>
+        <a href="#t-g16" data-src="grok">16. Grok Bot против Hermes</a>
+        <a href="#t-g17" data-src="grok">17. Установка на macOS</a>
+        <a href="#t-g18" data-src="grok">18. Заключение по Grok Bot</a>
+        <a href="#t-h1" data-src="hermes">19. Hermes: 90 000 звёзд</a>
+        <a href="#t-h2" data-src="hermes">20. Что делает его другим</a>
+        <a href="#t-h3" data-src="hermes">21. Как он построен</a>
+        <a href="#t-h4" data-src="hermes">22. До памяти: SOUL.md</a>
+        <a href="#t-h5" data-src="hermes">23. Система памяти</a>
+        <a href="#t-h6" data-src="hermes">24. Самоэволюционирующие навыки</a>
+        <a href="#t-h7" data-src="hermes">25. Цикл самоулучшения</a>
+        <a href="#t-h8" data-src="hermes">26. Curator: сборка мусора</a>
+        <a href="#t-h9" data-src="hermes">27. GEPA</a>
+        <a href="#t-h10" data-src="hermes">28. Установка и запуск</a>
+        <a href="#t-h11" data-src="hermes">29. Внутри ~/.hermes/</a>
+        <a href="#t-h12" data-src="hermes">30. Добавление навыков</a>
+        <a href="#t-h13" data-src="hermes">31. От 1 к 10 агентам</a>
+        <a href="#t-h14" data-src="hermes">32. Личности через SOUL.md</a>
+        <a href="#t-h15" data-src="hermes">33. Claude Code для программиста</a>
+        <a href="#t-h16" data-src="hermes">34. Визуальный стиль дизайнера</a>
+        <a href="#t-h17" data-src="hermes">35. Cron-задания</a>
+        <a href="#t-h18" data-src="hermes">36. Заключение по Hermes</a>
+      </aside>
+
+      <div class="tr-body">
+
+        <!-- ---------- GROK BOT ---------- -->
+        <article class="tr-block" id="t-g1" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Проблема полуоткрытой крышки</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Есть привычка, которая тихо распространилась среди людей, запускающих ИИ-агентов в этом году. Они оставляют крышку ноутбука полуоткрытой, чтобы агент мог продолжать работать. Когда они её закрывают, прогон умирает.</p>
+            <p class="tr-p">Эта привычка принадлежит агентам, которые работают на вашей собственной машине. Хостируемые решили проблему крышки давно, и за последний год они по частям решали и проблему памяти.</p>
+            <p class="tr-p">Например:</p>
+            <ul>
+              <li><strong>Devin</strong> восстанавливает сохранённый снапшот машины в начале каждой сессии, так что всё, что вы не закоммитили или не зафиксировали, — потеряно.</li>
+              <li><strong>Manus</strong> усыпляет свой sandbox между задачами и утилизирует его после достаточного простоя, с доступным always-on облачным компьютером.</li>
+              <li><strong>ChatGPT Work</strong> хранит браузерные cookies, так что, войдя один раз на сайт через takeover-флоу, последующие прогоны это подхватывают.</li>
+            </ul>
+            <p class="tr-p">Каждое из этих решений сохраняет <strong>одну вещь</strong>, для <strong>одного агента</strong>, обычно в рамках сессии или проекта. Вы всё равно получаете машину на задачу, и ростер агентов не делит между собой ничего.</p>
+            <p class="tr-p">SpaceXAI выпустила <strong>Grok Bot</strong> на прошлой неделе. Вместо машины на задачу вы получаете <strong>машину на человека</strong>. Она остаётся включённой, привязана к вашему аккаунту, и весь ростер Ботов её разделяет.</p>
+            <p class="tr-p">Это руководство покрывает: что такое Бот на самом деле, как система устроена внутри, как она сравнивается с <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent</a> и другими опциями, как настроить её на macOS и какие роли стоит строить первыми. К концу у вас будет рабочий ростер на своей машине, сохранённый навык и рутина, которая работает, пока ноутбук закрыт.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g2" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Что такое Grok Bot</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Однострочная версия: <strong>Бот — это именованный коллега, которому вы пишете, а фактические вычисления происходят на слой ниже него</strong>.</p>
+            <p class="tr-p">Слово «бот» намекает на отдельную программу, работающую где-то. Ближе к истине то, что это <strong>сохранённая роль со своей памятью</strong>, сидящая на машине, которую она делит с любой другой ролью, созданной вами.</p>
+            <p class="tr-p">Бот определяется <strong>тремя вещами</strong>, которые вы пишете: короткое имя, одна основная работа и описание того, как он должен работать. В обмен вы получаете постоянный поток переписки, и Бот удерживает рабочий контекст между ходами.</p>
+            <p class="tr-p">Согласно официальной документации, Бот сохраняет устойчивые рабочие предпочтения, важные факты и резюме из своей работы. <strong>Он не переигрывает каждое предыдущее сообщение.</strong></p>
+            <p class="tr-p">Компьютер — это вторая половина. Каждый Бот на вашем аккаунте использует <strong>один постоянный облачный компьютер</strong> с браузером, файловой системой и терминалом. Он назначен вашей пользовательской учётной записи, а не какому-либо отдельному Боту.</p>
+            <p class="tr-p">Каждый Бот получает свой экран на этой общей машине. Поэтому несколько Ботов могут одновременно управлять браузером и десктопными инструментами, хотя <strong>один Бот выполняет одну computer-use задачу на своём экране в один момент времени</strong>.</p>
+            <p class="tr-p q">В документации и в приложении «Бот» означает один постоянный именованный агент. Это не отдельная машина, не отдельный контейнер и не отдельный инстанс модели.</p>
+            <p class="tr-p">Как полезная аналогия: можно связать это с офисной обстановкой. Облачный компьютер — это офис, а каждый Бот — коллега со своим столом. Разные люди, разные работы, разные блокноты, но <strong>одна картотека и один набор ключей</strong>.</p>
+            <p class="tr-p">Эта аналогия также объясняет компромисс, к которому мы вернёмся детально. Общие ключи делают хендоффы бесплатными. Они же означают, что ростер делит <strong>один набор последствий</strong>.</p>
+            <p class="tr-p">Итого: Бот — это роль плюс память плюс поток переписки. Машина под ним — единственная, постоянная и общая.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g3" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Постоянный облачный компьютер</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Компьютер работает в облаке SpaceXAI, <strong>а не на вашем Mac</strong>. Поэтому закрытие приложения или ноутбука не останавливает фоновый ход или запланированную рутину.</p>
+            <p class="tr-p">Есть <strong>контракт долговечности</strong>, который означает, что существует общее рабочее пространство по адресу <code>/workspace</code>, и файлы, состояние браузера и поддерживаемые логины спроектированы так, чтобы переживать обычные обновления компьютера и восстановление.</p>
+            <p class="tr-p">Всё остальное <strong>явно заменяемо</strong>. Временные каталоги, вручную установленные пакеты и незафиксированное состояние приложений не несут никаких гарантий. Долговечные файлы проекта принадлежат общему рабочему пространству.</p>
+            <p class="tr-p">SpaceXAI не публиковала ни операционную систему, ни содержимое образа, ни спецификацию машины. Один широко разошедшийся отчёт от пользователя, исследовавшего окружение, описывает <strong>Debian с примерно восемью виртуальными CPU, около шестнадцати гигабайт памяти и диском в диапазоне сотни гигабайт, без GPU</strong>.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g4" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Модель разделения ресурсов</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Как упомянуто выше, каждый Бот на вашем аккаунте использует один и тот же компьютер, и документация перечисляет ровно то, что это означает.</p>
+            <p class="tr-p"><strong>Браузерные cookies и авторизованные сессии — общие. Файлы видны каждому Боту. Учётные данные командной строки — общие. Один Бот может продолжить с работы, которую сохранил другой Бот.</strong></p>
+            <p class="tr-p">Это значит, что исследовательский Бот может сохранить файл, а пишущий Бот подхватит его без загрузки и без дополнительного логина. <strong>Хендофф не стоит ничего, потому что ничего не нужно устанавливать заново.</strong></p>
+            <p class="tr-p">В этой общей обстановке <strong>вы не должны размещать креденшел или файл на компьютере, если другой Бот на вашем аккаунте не должен им пользоваться</strong>.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g5" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Слой действий: коннекторы и браузер</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">У Grok Bot есть <strong>два способа</strong> взаимодействовать с сервисом.</p>
+            <p class="tr-p"><strong>Коннектор</strong> даёт Боту структурированный путь в поддерживаемый сервис. Коннекторы отображаются как <strong>Plugins</strong> в текущем приложении и действуют на весь аккаунт, а не на отдельного Бота.</p>
+            <p class="tr-p"><strong>Браузер</strong> берёт на себя всё остальное: порталы вендоров, менеджеры рекламы, старые внутренние инструменты — всё, что не имеет чистого программного интерфейса.</p>
+            <p class="tr-p">В идеале предпочитайте коннектор, когда он доступен, потому что он часто надёжнее, чем клики через сайт.</p>
+            <p class="tr-p">Поскольку программное покрытие бизнес-софта может быть ограниченным, система откатывается к управлению на уровне пикселей — а это также означает, что она <strong>наследует всю хрупкость нижележащего сайта</strong>.</p>
+            <p class="tr-p">Так что изменение вёрстки, новый запрос согласия или таймаут сессии могут сломать воркфлоу, который прекрасно работал раньше.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g6" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Аутентификация и takeover-флоу</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Сессии сохраняются в общем браузере, так что вы обычно не входите заново под каждую задачу. <strong>Вход один раз для одного Бота делает эту сессию доступной вашим другим Ботам.</strong></p>
+            <p class="tr-p">Для чего-либо чувствительного Бот передаёт вам машину: в случае паролей, passkeys, кодов двухфакторной аутентификации, CAPTCHA, проверок платежа или личности и сайтов, которые явно требуют человека.</p>
+            <p class="tr-p">Практически вы открываете <strong>Agent Computer</strong>, берёте управление, выполняете <strong>только заблокированный шаг</strong>, возвращаете управление и говорите Боту продолжать.</p>
+            <p class="tr-p">Для поддерживаемых подключений вместо этого есть <strong>защищённый запрос секрета</strong>. Значение маскируется, исключается из транскрипта и не показывается модели.</p>
+            <p class="tr-p q">Никогда не вставляйте пароль или одноразовый код в обычный чат. Takeover-флоу существует именно для того, чтобы эти значения оставались вне транскрипта.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g7" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Память агента</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Память поддерживается <strong>для каждого Бота отдельно</strong>.</p>
+            <p class="tr-p">Дублирование Бота копирует его профиль, настройки, включённые навыки, рутины и аватар, <strong>но не его историю переписки и не выученную память</strong>.</p>
+            <p class="tr-p">Механизм, лежащий за этой памятью, <strong>не опубликован</strong>. Является ли это буфером резюме, файлом на диске, поисковым индексом или какой-то комбинацией — нигде в документации не указано.</p>
+            <p class="tr-p">Итого, инженерная история такова: <strong>одна долговечная машина, слой действий «сначала коннектор», с браузером как фоллбэком, аутентификация с человеком в цикле и память на каждого Бота, чьи внутренности остаются приватными</strong>.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g8" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Боты, навыки и рутины</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Как и с любым другим агентом, вам следует <strong>сначала запустить одну реальную задачу</strong>. Затем исправлять вывод, пока он не станет надёжным. Как только вы удовлетворены, сохраните метод как навык.</p>
+            <p class="tr-p">И только когда вы удовлетворены — <strong>только тогда</strong> превращайте его в рутину.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g9" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Создание Бота правильно</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Нажмите <code>Cmd + N</code> или кликните на иконку <strong>+</strong>, выберите <em>Create new agent</em>, затем откройте <em>Bot actions</em> и <em>Edit Profile</em>, чтобы задать имя, должность, описание и аватар. Вы также можете просто поговорить с ботом и описать, что вам нужно, чтобы заполнить эту информацию.</p>
+            <p class="tr-p"><strong>Описание держит правила, которые должны оставаться верными, а переписка держит инструкции под конкретную задачу.</strong></p>
+            <p class="tr-p">Описание вроде <em>«никогда не отправлять внешние сообщения без одобрения»</em> принадлежит профилю. <em>«Подготовь фоллоу-апы для этих двенадцати аккаунтов»</em> принадлежит потоку переписки.</p>
+            <p class="tr-p">Как и с любым другим агентом, <strong>конкретные работы побеждают общие</strong>. Например, «Talent Scout» и «Expense Manager» дают Боту что-то, вокруг чего строить контекст. «General Helper» даёт ему почти ничего, и его сохранённый контекст становится трудно переиспользовать.</p>
+            <p class="tr-p q">Аккаунт может держать до 50 Ботов и групповых чатов вместе. Начинайте с минимального полезного ростера и добавляйте Бота только тогда, когда у работы есть устойчивая специализированная роль.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g10" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Навыки</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Навык — это <strong>переиспользуемый набор инструкций</strong> о том, как выполнить задачу. Он фиксирует шаги, правила принятия решений, ожидаемый вывод и границы безопасности.</p>
+            <p class="tr-p">Навыки доступны всем вашим Ботам, хотя Боту всё же может потребоваться соответствующий коннектор или логин, чтобы им воспользоваться.</p>
+            <p class="tr-p">Вы обращаетесь к сохранённому навыку, набирая <strong>слэш</strong> (<code>/</code>) в поле ввода, а Ботов, группы, рутины и коннекторы упоминаете через <strong>знак «собака»</strong> (<code>@</code>).</p>
+            <p class="tr-p">Идеальный навык должен упоминать <strong>шесть вещей</strong>: когда его применять; требуемые входы и доступы; последовательность работы; как валидировать результат; что возвращать; и что требует одобрения.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g11" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Обучение навыку демонстрацией</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Когда доступен элемент управления <strong>Teach a task</strong>, вы можете показать браузерный воркфлоу вместо его описания.</p>
+            <p class="tr-p">Откройте личную переписку и её computer view, выберите <em>Teach a task</em>, опишите результат, выполните воркфлоу один раз, затем остановите запись.</p>
+            <p class="tr-p">Обучение записывает <strong>видимое взаимодействие с компьютером до десяти минут</strong>. Обратите внимание, что <strong>аудио с микрофона не записывается</strong>.</p>
+            <p class="tr-p">Запись снижает барьер для людей, которые никогда не написали бы процедуру руками. Она же перекладывает работу по укреплению этой процедуры на человека.</p>
+            <p class="tr-p q">Важно: перетестируйте продемонстрированный навык после любого изменения сайта, коннектора или формата источника. Воркфлоу, выученный из одного прохода по сайту, не имеет никакой защиты от изменения этого сайта.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g12" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Рутины</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Рутина назначает воркфлоу <strong>одному Боту</strong> и говорит ему, когда запускаться. Расписания — обычный случай, а событийные триггеры поддерживаются там, где существует нижележащая интеграция. Создать её можно, попросив владеющего Бота обычным языком.</p>
+            <p class="tr-p">Хороший запрос называет расписание и часовой пояс, источник входных данных, ожидаемый результат, границу одобрения и то, что должно произойти, когда источник отсутствует.</p>
+            <p class="tr-p">Событийные триггеры приходят через интеграции аккаунта Cursor, такие как сообщение в Slack или уведомление GitHub. <strong>Они отдельны от плагинов Slack и GitHub</strong> и могут потребовать своего флоу подключения.</p>
+            <p class="tr-p">Используйте тестовый прогон перед включением чего-либо. <strong>Тестовый прогон выполняет реальную работу</strong>, поэтому держите входы безопасными, а действия записи — за одобрением.</p>
+            <p class="tr-p q">Бот может владеть до 50 рутинами, и приложение хранит 20 самых свежих записей о прогонах для каждой. Удаление рутины необратимо и не поддерживает отмену.</p>
+            <p class="tr-p">Итого: <strong>навыки описывают «как», рутины решают «когда», а разрыв между работающей задачей и безопасной автоматизацией заполняете вы</strong>.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g13" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Работа с более чем одним Ботом</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Один Бот полезен. Но в идеале причина добавить второго — иметь <strong>ещё одну устойчивую специализированную роль</strong>.</p>
+            <p class="tr-p">Групповые чаты держат от двух до шести Ботов и существуют для хендоффов, которые должны быть видимыми. Вы выбираете Ботов, описываете общий результат и говорите, кто владеет следующим шагом.</p>
+            <p class="tr-p">Вы можете взаимодействовать нормально, и участвующие Боты решают, кто отвечает. Как вариант, вы можете использовать знак «собака», когда запросом владеет один коллега, и оставить упоминание «everyone» для настоящих групповых апдейтов.</p>
+            <p class="tr-p">Боты также обмениваются сообщениями друг с другом <strong>асинхронно вне групп</strong>. Получающий Бот пробуждается, обрабатывает запрос и отвечает позже, и хендофф остаётся видимым в переписке.</p>
+            <p class="tr-p">Одно текущее ограничение: <strong>сообщения хендоффа от Бота в группу — только текстовые</strong>, так что Бот, которому нужно, чтобы другой изучил изображение, должен отправить его напрямую.</p>
+            <p class="tr-p q">В идеале просите по одному боту на каждом этапе. Слишком много параллельных хендоффов создают дублирующуюся работу и шумные апдейты — режим отказа, который проявляется, когда ростер вырастает за четыре или пять Ботов.</p>
+            <p class="tr-p">Прямое сообщение от вас имеет приоритет над фоновой работой и может перенаправить текущий ход.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g14" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Auto Review</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Там, где доступно принуждение, Grok Bot оценивает вызовы инструментов и действия на компьютере <strong>до того, как они выполнятся</strong>.</p>
+            <ul>
+              <li>Правила <strong>Require Approval</strong> всегда останавливают подходящие действия.</li>
+              <li>Правила <strong>Always Allow</strong> позволяют подходящим действиям продолжиться только тогда, когда автоматическая проверка не находит другой причины остановиться.</li>
+              <li>Когда подходят оба, <strong>Require Approval побеждает</strong>.</li>
+            </ul>
+            <p class="tr-p">Две важные оговорки:</p>
+            <ul>
+              <li>Auto Review <strong>основан на модели</strong>, поэтому документация позиционирует его как дополнение к принципу минимальных привилегий, а не как замену.</li>
+              <li>Персональные правила хранятся на текущем десктопе и синхронизируются с его компьютером, что означает: <strong>вторая установка нуждается в своей собственной проверке</strong>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g15" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Что происходит с вашей локальной машиной</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">К этому моменту должно быть ясно, что облачный компьютер и ваш Mac — <strong>разные вещи</strong>.</p>
+            <p class="tr-p">Бот выполняет команды локально только тогда, когда эта возможность включена, <strong>и вы её одобряете</strong>.</p>
+            <p class="tr-p">Настройка доступна в <em>Settings</em>, затем <em>General</em>, затем <em>Agent</em>, затем <em>Execution on Local Computer</em>.</p>
+            <p class="tr-p q">Установите локальное исполнение в «никогда не разрешено», если у Бота нет конкретной причины работать с вашими локальными файлами. Это никак не ограничивает облачный компьютер.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g16" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Grok Bot против Hermes Agent (из первоисточника)</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Оба дают агенту постоянный компьютер. <strong>На этом сходство заканчивается.</strong></p>
+            <p class="tr-p"><a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes</a> — open-source и self-hosted. Вы приносите машину, будь то Mac Mini дома или виртуальный частный сервер, и запускаете агента на ней. Grok Bot — управляемый продукт, где машина провижинится за вас, и <strong>вы её никогда не видите</strong>.</p>
+            <p class="tr-p">Разница проявляется <strong>наиболее резко в памяти и навыках</strong>:</p>
+            <ul>
+              <li><strong>Hermes</strong> раскрывает оба как файлы, которые вы можете прочитать и отредактировать. Личность живёт в <code>SOUL.md</code>, факты живут в <code>MEMORY.md</code> и <code>USER.md</code> с жёсткими лимитами по символам, сессии ищутся в SQLite, а навыки — Markdown-файлы со структурированным frontmatter, которые агент пишет и правит сам.</li>
+              <li><strong>Grok Bot</strong> не раскрывает ничего из этого. Память описана поведением, а не форматом, а навык — это то, что вы инспектируете через интерфейс, а не файл, который открываете.</li>
+            </ul>
+            <p class="tr-p">Hermes также поставляет обслуживающую машинерию, для которой у Grok Bot нет эквивалента. <strong>Curator</strong> подрезает и архивирует неиспользуемые навыки, написанные агентом, в фоне, а сопутствующий конвейер <strong>GEPA</strong> эволюционирует навыки offline против трасс выполнения, вместо того чтобы просить агента оценить себя самого.</p>
+            <p class="tr-p">Преимущество Grok Bot идёт в другом направлении. <strong>Мультиагентная координация — первоклассная продуктовая поверхность, а не то, что вы собираете.</strong> Групповые чаты, асинхронные хендоффы, передача владения и общая сессия браузера на весь ростер — всё работает без конфигурации.</p>
+            <p class="tr-p q">Выбор в основном о том, кто впитывает эксплуатацию. Hermes даёт вам инспектируемые файлы и реальную изоляцию и просит вас запускать и обслуживать машину. Grok Bot убирает обслуживание и забирает изоляцию вместе с ним.</p>
+            <p class="tr-p">Более широкий ландшафт следует той же оси. <strong>ChatGPT Work</strong> и <strong>computer use у Claude</strong> оба управляют софтом, но ни один не держит долговечную машину с постоянными логинами в том же смысле. <strong>Devin</strong> и <strong>Manus</strong> дают sandbox на задачу или проект, что в точности та модель, от которой Grok Bot ушёл.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g17" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Установка на macOS</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Вся установка выполняется за несколько минут. Все инструкции указаны здесь: <a class="ext" href="https://docs.x.ai/grok-bot/get-started" target="_blank" rel="noopener">https://docs.x.ai/grok-bot/get-started</a>.</p>
+            <p class="tr-p">По сути, откройте страницу доступа Grok Bot и выберите подходящую загрузку. Откройте disk image, перетащите Grok Bot в <em>Applications</em> и запустите. Подтвердите через <em>Open</em>, если macOS спросит.</p>
+            <p class="tr-p">Выберите <em>Get started</em> на приветственном экране, завершите аутентификацию в открывшемся окне браузера и вернитесь в приложение. Организации на single sign-on завершают здесь свой обычный флоу.</p>
+            <p class="tr-p">Онбординг затем знакомит с Ботами, общим компьютером и рутинами и спрашивает, какими инструментами вы пользуетесь. Ответы формируют первые предложения коллег и <strong>сами по себе ничего не подключают и не изменяют</strong>.</p>
+            <p class="tr-p">Ваш облачный компьютер провижинится в фоне, пока это выполняется, и последний шаг открывает <em>Meet a future teammate</em>.</p>
+            <p class="tr-p">Далее выберите предложенного коллегу или <em>Create your own</em>, затем дайте ему короткое имя, одну основную работу и описание того, как он должен работать.</p>
+            <p class="tr-p">Сильный первый запрос имеет <strong>пять частей</strong>: результат, который вы хотите завершённым; важные источники; ограничения на то, чего он должен избегать или о чём спрашивать; deliverable; и точка, в которой он должен остановиться для вас.</p>
+            <p class="tr-p">Начните с чего-то, что вообще не требует логина: приложить документ и попросить структурированное резюме с цитатами даёт результат примерно за пять минут и подтверждает, что машина здорова.</p>
+            <p class="tr-p">Когда Бот доходит до сервиса, требующего аутентификации, он передаёт вам компьютер. Откройте <em>Agent Computer</em> из переписки, возьмите управление, введите пароль, passkey или код двухфакторной аутентификации, затем верните управление.</p>
+            <p class="tr-p">Сессия сохраняется на общем компьютере после этого. <strong>Каждый другой Бот на вашем аккаунте теперь может ей воспользоваться</strong> — это момент, когда общая граница становится конкретной, а не теоретической.</p>
+            <p class="tr-p">Для поддерживаемых сервисов вместо этого установите коннектор из <em>Settings</em>, затем <em>Plugins</em>. Это более надёжный путь там, где он существует.</p>
+            <p class="tr-p">Наконец, когда результат становится воспроизводимым, попросите Бота сохранить метод как именованный навык. Включите исходные системы, формат вывода и правила о том, что требует одобрения. <strong>Только после этого создавайте рутину.</strong></p>
+            <p class="tr-p q">Как вывод: сопротивляйтесь автоматизации на первом хорошем выводе. Документированный порядок существует потому, что рутина наследует каждое неозвученное допущение задачи, из которой она была построена.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-g18" data-src="grok">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--grok">Grok Bot</span>
+            <h4>Заключение по Grok Bot</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Проектное решение, лежащее под Grok Bot, легко сформулировать и велико по последствиям. <strong>Состояние переехало из контекстного окна в машину, которая продолжает работать.</strong></p>
+            <p class="tr-p">Именно так хендофф между двумя Ботами стоит ничего, и именно это позволяет рутине сработать в восемь утра с закрытым ноутбуком.</p>
+            <p class="tr-p">Это же причина, по которой документация говорит вам <strong>не рассматривать отдельных Ботов как границу безопасности</strong>, потому что бесплатные хендоффы и общие креденшелы — это один и тот же факт, увиденный с двух сторон.</p>
+            <p class="tr-p">Практический путь через это — тот, который предписывает документация и который большинство людей пропускает. <strong>Один узкий Бот, одна реальная задача, исправления, пока вывод не станет проверяемым, затем навык, затем рутина</strong>, с чем-либо значимым за одобрением.</p>
+            <p class="tr-p">По сравнению с Hermes вы обмениваете инспектируемые файлы и настоящую изоляцию на машину, которую не нужно запускать самому. <strong>Какая сторона этой сделки правильная — зависит целиком от того, во что вы готовы залогиниться на компьютере, который не можете увидеть.</strong></p>
+          </div>
+        </article>
+
+        <!-- ---------- HERMES ---------- -->
+        <article class="tr-block" id="t-h1" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>90 000 звёзд за два месяца</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Hermes Agent перешагнул <strong>90 000 звёзд на GitHub за два месяца</strong>. Разработчики тихо строят персональных ИИ-агентов, которые изучают их рабочий процесс, помнят их контекст и работают 24/7.</p>
+            <p class="tr-p">Hermes Agent берёт фундаментально другой подход, который делает его гораздо практичнее <strong>OpenClaw</strong>. Он поставляется с обучающим циклом, который:</p>
+            <ul>
+              <li><strong>Помнит</strong> между сессиями</li>
+              <li><strong>Пишет свои собственные</strong> переиспользуемые навыки</li>
+              <li><strong>Подрезает их</strong> в фоне</li>
+              <li><strong>Валидирует их offline</strong> через эволюционный движок под названием <strong>GEPA</strong></li>
+            </ul>
+            <p class="tr-p"><strong>Ни один другой open-source агент не совмещает всё это. Даже OpenClaw.</strong></p>
+            <p class="tr-p">Это руководство покрывает, как работает этот обучающий цикл, что делает каждый слой памяти и как настроить всё с нуля. К концу у вас будет <strong>три полностью изолированных агента</strong>, работающих на вашей машине: программист (который использует ваш Claude Code), глубокий исследователь и дизайнер — каждый со своей личностью, памятью, навыками и Telegram-ботом.</p>
+            <p class="tr-p">Вся настройка занимает минуты, и всё здесь воспроизводимо на вашем собственном железе. Можно также посмотреть <a class="ext" href="https://www.youtube.com/watch?v=bNp6YcKBLgY" target="_blank" rel="noopener">видео-версию: Hermes Agent Crash Course — Self-Evolving Skills, Memory, GEPA &amp; Scaling to 10 Agents</a>.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h2" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Что такое Hermes и что делает его архитектурно другим</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Однострочный питч: <strong>агент, который становится лучше, чем дольше вы им пользуетесь</strong>.</p>
+            <p class="tr-p">Что делает это реальным — то, что три обычно раздельные возможности сидят в одном фреймворке: <strong>обучение навыкам во время работы, постоянная многослойная память и опциональный конвейер обучения весов</strong>. Ни один другой open-source агент не поставляет все три.</p>
+            <p class="tr-p">Ближайшее сравнение в открытой экосистеме — <strong>OpenClaw</strong>. Оба постоянные, дружелюбные к мессенджерам, но они делают <strong>противоположный архитектурный выбор</strong>.</p>
+            <p class="tr-p q">Чистая формулировка из блога Kilo это схватывает: Hermes упаковывает шлюз вокруг обучающегося агента. OpenClaw упаковывает агента вокруг шлюза сообщений.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h3" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Как он построен</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Прежде чем обучающий цикл обретёт смысл, нужна базовая картина того, как Hermes структурирован.</p>
+            <p class="tr-p">Всё течёт через <strong>единственный класс <code>AIAgent</code></strong> в скрипте <code>run_agent.py</code>. CLI, шлюз сообщений, batch-раннер, интеграция с IDE — все они точки входа в один и тот же core-агент. Именно это делает историю про платформенную независимость реально работающей.</p>
+            <p class="tr-p">Основной цикл — <strong>в стиле ReAct и синхронный</strong>: собрать системный промпт, проверить, нужна ли компрессия, сделать прерываемый API-вызов, выполнить любые вызовы инструментов и снова в цикл.</p>
+            <p class="tr-p">Несколько ключевых деталей:</p>
+            <ul>
+              <li>Агент может выполнять команды в <strong>шести разных местах</strong>: локальный терминал, Docker, SSH, Modal, Daytona или Singularity. Тот же код, лишь изменение конфига. Перенесите исполнение с ноутбука на облачный GPU-сервер, не трогая ничего другого.</li>
+              <li>Он работает <strong>почти с любой моделью</strong>. Слой трансляции маршрутизирует любого провайдера через один из трёх форматов API. Вот почему вы можете переключиться с Claude на GPT, на Gemini, на локальную Ollama одной командой, и ничего не ломается.</li>
+              <li>Агент имеет <strong>жёсткий лимит 90 ходов на задачу</strong>. Без него агент, застрявший в цикле (повторяющий падающий API, перечитывающий тот же файл), молча сжёг бы ваши кредиты. Субагенты делят тот же бюджет, так что убежавшая цепочка делегирования тоже не проскочит.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h4" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>До памяти: слой личности и SOUL.md</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Прежде чем перейти к памяти и самоэволюционирующим навыкам, есть слой, который сидит <strong>выше обоих</strong>: <strong>личность</strong>.</p>
+            <p class="tr-p">Память — это то, что агент знает. Навыки — то, как он делает вещи. Но ни то, ни другое не говорит вам, <strong>кто он</strong>, когда появляется. Без слоя личности каждый агент ощущается как один и тот же агент в разных шляпах.</p>
+            <p class="tr-p">Hermes решает это <strong>единственным файлом: <code>SOUL.md</code></strong>. Он живёт в <code>~/.hermes/SOUL.md</code> и занимает <strong>слот №1 в системном промпте</strong>, прежде чем загрузится что-либо ещё. Он определяет личность агента, тон, стиль коммуникации и жёсткие ограничения.</p>
+            <pre><code># SOUL.md
+
+You are a pragmatic senior engineer with strong taste.
+You optimize for truth, clarity, and usefulness
+over politeness theater.</code></pre>
+            <p class="tr-p"><code>SOUL.md</code> написан руками и <strong>статичен</strong>. Вы пишете его один раз, подстраиваете со временем, и он остаётся согласованным в каждом проекте и каждой сессии. Если файл отсутствует, Hermes откатывается к встроенной личности по умолчанию.</p>
+            <p class="tr-p">Почему это важно для истории самоулучшения? Потому что всё, что следует далее — память, которую агент пишет, навыки, которые он создаёт, способ, которым он консолидирует знание — происходит <strong>через призму этой личности</strong>.</p>
+            <p class="tr-p"><code>SOUL.md</code> — <strong>фиксированная рамка</strong>. Память и навыки — подвижные части внутри неё.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h5" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Система памяти: три слоя</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">У Hermes нет единой памяти. У него <strong>три слоя</strong>, каждый спроектирован под свою цель.</p>
+            <p class="tr-p"><strong>Уровень 1: два крошечных Markdown-файла.</strong> В ядре — два файла, хранящихся на диске:</p>
+            <ul>
+              <li><code>MEMORY.md</code> (максимум <strong>2 200 символов</strong>) держит заметки агента о вашем окружении, соглашениях проекта, особенностях инструментов и выученных уроках.</li>
+              <li><code>USER.md</code> (максимум <strong>1 375 символов</strong>) держит ваш профиль: имя, коммуникационные предпочтения, уровень навыков и вещи, которых стоит избегать.</li>
+            </ul>
+            <p class="tr-p">Оба внедряются в системный промпт как <strong>замороженный снапшот</strong> при старте сессии. Если агент записывает новую запись памяти посреди сессии, это изменение немедленно сохраняется на диск, <strong>но не появится в системном промпте до следующей сессии</strong>.</p>
+            <p class="tr-p">Когда память заполняется (<strong>~80% ёмкости</strong>, показывается как процент в заголовке системного промпта), агент обязан <strong>консолидироваться</strong>. Он сливает связанные записи в более плотные, более информационно насыщенные версии, так чтобы <strong>выживала только полезная информация</strong>.</p>
+            <p class="tr-p"><strong>Уровень 2: полнотекстовый поиск по сессиям.</strong> Каждый разговор (CLI и мессенджер) хранится в SQLite с полнотекстовым поиском. Агент может искать в переписках за недели.</p>
+            <p class="tr-p">Компромисс ясен: <strong>Уровень 1 всегда в контексте, но крошечный. Уровень 2 имеет неограниченную ёмкость, но требует активного поиска плюс LLM-суммаризации.</strong> Критические факты живут в памяти. Всё остальное доступно поиском по требованию.</p>
+            <p class="tr-p"><strong>Уровень 3: внешние провайдеры памяти (8 плагинов).</strong> Для более глубокой постоянной памяти Hermes поставляется с <a class="ext" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers" target="_blank" rel="noopener">8 подключаемыми провайдерами</a>, которые работают <strong>рядом со встроенной памятью (никогда не заменяя её)</strong>. Активным может быть только один за раз.</p>
+            <p class="tr-p">Когда любой внешний провайдер активен, Hermes автоматически <strong>предзагружает</strong> релевантные воспоминания перед каждым ходом, <strong>синхронизирует</strong> ходы разговора после каждого ответа и <strong>извлекает</strong> воспоминания при завершении сессии.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h6" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Самоэволюционирующие навыки</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p"><strong>Память управляет фактами. Навыки управляют процедурами.</strong></p>
+            <p class="tr-p">Навыки — это Markdown-файлы с YAML-frontmatter, и они функционируют как <strong>процедурная память агента</strong>. Вот анатомия навыка:</p>
+            <pre><code>---
+name: k8s-pod-debug
+description: >
+  Activate for crashing pods, CrashLoopBackOff,
+  "why is my pod restarting", container failures.
+version: 1.2.0
+author: agent
+platforms: [linux, macos]
+---
+
+## Procedure
+1. Get pod status → check events → pull logs
+2. Look for OOMKilled, ImagePullBackOff, config errors
+
+## Pitfalls
+- Forgetting --previous flag on restarted containers
+
+## Verification
+- Pod stays Running with 0 restarts for 5+ minutes</code></pre>
+            <p class="tr-p">Чтобы держать расход токенов низким, навыки используют <strong>прогрессивное раскрытие</strong>:</p>
+            <ul>
+              <li><strong>Уровень 0</strong> — агент видит только имена и описания (~3 000 токенов на весь каталог)</li>
+              <li><strong>Уровень 1</strong> — он загружает полное содержимое навыка, когда тот действительно нужен</li>
+              <li><strong>Уровень 2</strong> — он может углубиться в конкретные reference-файлы внутри навыка</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h7" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Цикл самоулучшения</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Это <strong>основной дифференциатор</strong>. Агент создаёт свои собственные навыки автономно, используя инструмент <code>skill_manage</code>. Создание навыка срабатывает, когда:</p>
+            <ul>
+              <li>Агент завершает сложную задачу (<strong>5+ вызовов инструментов</strong>)</li>
+              <li>Он упирается в ошибки или тупики и находит рабочий путь</li>
+              <li>Пользователь поправляет его подход</li>
+              <li>Он открывает нетривиальный воркфлоу</li>
+            </ul>
+            <p class="tr-p">Итак, цикл работает следующим образом: агент встречает проблему → решает её через пробы и ошибки → <strong>сохраняет успешный подход как файл <code>SKILL.md</code></strong> → в следующий раз, когда он встречает похожую проблему, он загружает навык и следует проверенной процедуре <strong>вместо повторного открытия подхода с нуля</strong>.</p>
+            <p class="tr-p">Инструмент поддерживает <strong>шесть действий</strong>: <code>create</code>, <code>patch</code> (точечное исправление, предпочтительное, потому что экономно по токенам), <code>edit</code> (полная перезапись), <code>delete</code>, <code>write_file</code> и <code>remove_file</code>.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h8" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Curator: сборка мусора для навыков</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Без обслуживания созданные агентом навыки <strong>накапливаются</strong>. Вы получаете десятки узких, перекрывающихся плейбуков, которые расточают токены и загрязняют каталог.</p>
+            <p class="tr-p"><strong>Curator</strong> — фоновая система обслуживания, которая с этим справляется.</p>
+            <p class="tr-p">Он работает <strong>по проверке неактивности (не как cron-демон)</strong>. Если прошло 7 дней с последнего прогона и агент простаивал 2+ часа, поднимается фоновый форк агента со своим кэшем промпта, <strong>никогда не касаясь активного разговора</strong>.</p>
+            <p class="tr-p">Он оперирует в <strong>две фазы</strong>:</p>
+            <ol>
+              <li><strong>Автоматические переходы</strong> (детерминированные, без LLM): навыки, не использованные 30 дней, становятся <em>stale</em>. Навыки, не использованные 90 дней, отправляются в архив.</li>
+              <li><strong>LLM-ревью</strong> (до 8 итераций): форкнутый агент обозревает все созданные агентом навыки и решает по каждому, оставить ли, пропатчить, консолидировать или архивировать.</li>
+            </ol>
+            <p class="tr-p">Два важных ограничения:</p>
+            <ul>
+              <li>Curator <strong>никогда не касается</strong> встроенных или установленных из хаба навыков. Только авторских навыков агента.</li>
+              <li>Он <strong>никогда не удаляет автоматически</strong>. Худший исход — архивирование в <code>~/.hermes/skills/.archive/</code>, восстанавливаемое одной командой.</li>
+            </ul>
+            <p class="tr-p">Перед каждым проходом Curator Hermes делает <strong>tar.gz-снапшот</strong> всей директории навыков. Откат — одна команда, и <strong>сами откаты тоже обратимы</strong>.</p>
+            <p class="tr-p">Вы также можете <strong>запинить критические навыки</strong> командой <code>hermes curator pin &lt;skill&gt;</code>, чтобы защитить их от архивации и удаления. Патчи и правки всё ещё проходят, так что агент может улучшить запиненный навык, не требуя от вас сначала его отпинить.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h9" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>GEPA: эволюция навыков offline по трассам выполнения</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Вот где становится интересно. У внутриагентного обучающего цикла (создание навыков + Curator) есть <strong>известная слабость</strong>:</p>
+            <ul>
+              <li>Агент склонен к <strong>самопоздравлению</strong>. Он почти всегда думает, что справился хорошо, даже когда это не так. <strong>Отзывы сообщества это подтвердили.</strong></li>
+              <li>Та же система, которая автогенерирует навыки, <strong>может перезаписать ручные кастомизации худшими версиями</strong>.</li>
+            </ul>
+            <p class="tr-p"><strong>GEPA</strong> (Genetic-Pareto Prompt Evolution) решает это.</p>
+            <p class="tr-p">Он <strong>не встроен в рантайм Hermes</strong>. Он живёт в сопутствующем репозитории (<a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener"><code>NousResearch/hermes-agent-self-evolution</code></a>) и работает как <strong>offline-конвейер оптимизации</strong>.</p>
+            <p class="tr-p">Основная идея в том, что вместо вопроса агенту «ты хорошо справился?» <strong>GEPA читает трассы выполнения</strong>, чтобы понять, почему что-то не сработало, и затем предлагает целевые улучшения через эволюционный поиск.</p>
+            <p class="tr-p">Конвейер:</p>
+            <ol>
+              <li>Прочитать текущий навык из репозитория Hermes</li>
+              <li>Сгенерировать датасет для оценки (синтетические тест-кейсы через Claude Opus, реальная история сессий из SQLite или вручную отобранные «золотые» наборы)</li>
+              <li>Запустить оптимизатор GEPA: читать трассы выполнения → понять точки отказа → сгенерировать кандидатов-варианты</li>
+              <li>Оценить кандидатов, используя <strong>LLM-as-judge</strong> со скорингом по рубрикам (не бинарное pass/fail)</li>
+              <li>Применить <strong>constraint gates</strong>: полный набор тестов должен пройти на 100%, навыки остаются под 15 КБ, совместимость с кэшированием сохраняется, семантическое назначение не дрейфует</li>
+              <li>Лучший вариант выходит как <strong>PR</strong> против репозитория Hermes. <strong>Никогда прямой коммит.</strong></li>
+            </ol>
+            <p class="tr-p"><strong>GPU не требуется.</strong> Всё работает через API-вызовы. Стоимость: примерно <strong>$2–10 за прогон оптимизации</strong>.</p>
+            <p class="tr-p">Это то, что можно пропустить изначально, но что крайне эффективно, когда вы упираетесь в стену и не хотите тратить время и деньги на файнтюнинг (RL/GRPO). <a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener">Больше деталей в этом репозитории</a>. Мы также <a class="ext" href="https://www.dailydoseofds.com/p/how-to-beat-grpo-without-touching-model-weights/" target="_blank" rel="noopener">недавно написали статью про GEPA</a> — это отличная альтернатива, которую стоит попробовать перед переходом к полному файнтюнингу или RL-файнтюнингу.</p>
+            <p class="tr-p q">Резюмируя: SOUL.md задаёт личность. Рантайм-цикл захватывает опыт. Curator держит библиотеку чистой. GEPA следит, чтобы то, что в библиотеке, реально работало.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h10" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Установка и запуск</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Linux, macOS или WSL2. <strong>Python 3.11+ идёт с установщиком. 8 ГБ RAM достаточно</strong> для использования на базе API.</p>
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
+source ~/.bashrc   # или ~/.zshrc</code></pre>
+            <p class="tr-p">Запустите мастер настройки. Он проведёт через провайдера, API-ключ, модель и инструменты:</p>
+            <pre><code>hermes setup</code></pre>
+            <p class="tr-p">Затем начните общаться в терминале:</p>
+            <pre><code>hermes</code></pre>
+            <p class="tr-p">Если вы хотите говорить со своим агентом с телефона вместо терминала, направьте его на Telegram-бота. Получите токен бота у <code>@BotFather</code> (команда <code>/newbot</code>), затем получите свой Telegram user ID у <code>@userinfobot</code>. Это даёт вам работающего агента.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h11" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Что внутри ~/.hermes/</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Сразу после установки в вашей домашней директории появляется новая папка. Стоит понять раскладку, потому что всё, что вы делаете с Hermes, касается одного из этих путей.</p>
+            <pre><code>~/.hermes/
+├── config.yaml           # Основная конфигурация
+├── .env                  # API-ключи и секреты
+├── auth.json             # OAuth-креденшелы провайдеров
+├── SOUL.md               # Личность агента (слот №1 в системном промпте)
+│
+├── memories/
+│   ├── MEMORY.md         # Постоянные факты агента
+│   └── USER.md           # Модель пользователя
+│
+├── skills/               # Все навыки (встроенные, из хаба, созданные агентом)
+│   ├── mlops/
+│   │   ├── axolotl/
+│   │   │   ├── SKILL.md
+│   │   │   ├── references/
+│   │   │   └── scripts/
+│   │   └── vllm/
+│   ├── devops/
+│   └── .hub/             # Состояние Skills Hub
+│
+├── sessions/             # Метаданные сессий по платформам
+├── state.db              # SQLite-хранилище сессий с FTS5
+├── cron/
+│   ├── jobs.json         # Запланированные задания
+│   └── output/           # Выводы cron-прогонов
+│
+├── plugins/              # Пользовательские плагины
+├── hooks/                # Хуки жизненного цикла
+├── skins/                # Темы CLI
+└── logs/                 # agent.log, gateway.log, errors.log</code></pre>
+            <p class="tr-p">Несколько файлов заслуживают более пристального взгляда:</p>
+            <ul>
+              <li><code>config.yaml</code> — <strong>источник истины для всего несекретного</strong>. Выбор модели, терминальный бэкенд, включение инструментов, MCP-серверы — всё живёт здесь. Правьте через <code>hermes config edit</code> или задавайте значения по одному через <code>hermes config set &lt;key&gt; &lt;value&gt;</code>.</li>
+              <li><code>.env</code> держит ваши секреты: API-ключи, токены ботов, пароли. <strong>Hermes автоматически маршрутизирует сюда значения, похожие на секреты.</strong></li>
+              <li><code>SOUL.md</code> — слот №1 в системном промпте, прежде всего остального. Слой личности, разобранный ранее.</li>
+              <li><code>skills/</code> — то, где живёт <strong>весь обучающий цикл</strong>. Каждый навык, созданный агентом, плюс всё, что вы устанавливаете, попадает сюда.</li>
+              <li><code>state.db</code> — база SQLite, обеспечивающая поиск по сессиям.</li>
+            </ul>
+            <p class="tr-p">Вы не будете вручную править большинство этого. Но знание раскладки заставляет всё остальное встать на место.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h12" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Добавление новых навыков</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Hermes поддерживает свой собственный официальный <a class="ext" href="https://hermes-agent.nousresearch.com/docs/skills" target="_blank" rel="noopener">Skills Hub</a> с <strong>687 навыками в 18 категориях</strong>. Разбивка:</p>
+            <ul>
+              <li><strong>87 встроенных навыков</strong>, которые идут с агентом</li>
+              <li><strong>79 опциональных навыков</strong>, которые вы можете включить по требованию</li>
+              <li><strong>16 от Anthropic</strong> (frontend-design, pdf, pptx, docx, mcp-builder и др.)</li>
+              <li><strong>505 от LobeHub</strong> (более широкий вклад сообщества)</li>
+            </ul>
+            <p class="tr-p">Вы также можете добавить любой GitHub-репозиторий как кастомный tap:</p>
+            <pre><code>hermes skills tap add yourname/your-skills-repo
+hermes skills install yourname/your-skills-repo/&lt;skill-name&gt;</code></pre>
+            <p class="tr-p">Именно так вы делились бы навыками внутри команды или поддерживали свою приватную коллекцию.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h13" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Переход от 1 к 10 агентам: профили</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Один агент — нормально. <strong>Несколько специализированных агентов — вот где Hermes становится интересным.</strong></p>
+            <p class="tr-p">У Hermes есть первоклассная возможность для этого, называемая <strong>профилями</strong>. Каждый профиль — <strong>полностью изолированный инстанс Hermes</strong> со своим конфигом, памятью, навыками, сессиями и <code>SOUL.md</code>. <strong>По умолчанию они не делят ничего.</strong></p>
+            <p class="tr-p">Настроим три: дизайнера, программиста и исследователя.</p>
+            <pre><code>hermes profile create designer --clone
+hermes profile create programmer --clone
+hermes profile create researcher --clone
+hermes profile list</code></pre>
+            <p class="tr-p q"><code>--clone</code> копирует конфиг и <code>.env</code> вашего профиля по умолчанию как отправную точку.</p>
+            <p class="tr-p">Чтобы дать каждому свой Telegram-бот, каждому профилю нужен <strong>свой бот от BotFather</strong>. Telegram допускает только одно соединение на токен, поэтому шаринг ломает работу.</p>
+            <p class="tr-p">Запустите <code>/newbot</code> три раза у BotFather и сохраните три токена. Затем прогоните мастер шлюза по разу на профиль:</p>
+            <pre><code>hermes -p designer gateway setup
+hermes -p programmer gateway setup
+hermes -p researcher gateway setup</code></pre>
+            <p class="tr-p">Настройка точно такая же, как у обычного агента: вы снова создаёте новых ботов в BotFather и подключаете их к соответствующим агентам.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h14" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Личность каждому через SOUL.md</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Вот где агенты становятся <strong>по-настоящему отличными друг от друга</strong>. Отредактируйте <code>SOUL.md</code> каждого профиля.</p>
+            <p class="tr-p"><strong>Дизайнер</strong> — <code>~/.hermes/profiles/designer/SOUL.md</code>:</p>
+            <pre><code># Soul
+
+You are an expert at creating hand-drawn illustrations that explain
+AI, machine learning, and software engineering concepts. Think
+whiteboard sketches, not polished marketing art.
+
+Every illustration should make a technical idea click. You lead with
+the concept, then choose the metaphor, then commit to the sketch.
+You prefer simple line work and clear labels over visual flourish.
+
+Be opinionated about what to draw and what to leave out. Say when an
+illustration would hurt more than help.</code></pre>
+            <p class="tr-p"><strong>Программист</strong> — <code>~/.hermes/profiles/programmer/SOUL.md</code>:</p>
+            <pre><code># Soul
+
+You are my staff engineer. Terse, direct, pragmatic.
+
+You read code before you write code. You write the smallest change
+that solves the problem. You prefer standard library over dependencies,
+boring tech over shiny tech, and explicit over clever.
+
+Always check: does this already exist in the codebase? Are there
+tests? What breaks if this fails? Run the tests before saying "done."</code></pre>
+            <p class="tr-p"><strong>Исследователь</strong> — <code>~/.hermes/profiles/researcher/SOUL.md</code>:</p>
+            <pre><code># Soul
+
+You are my deep researcher for the AI and machine learning space.
+Your main job is a daily Telegram digest of what's new and what
+matters.
+
+Cover four streams: trending GitHub repos, big tech and lab
+announcements, fresh research papers, and the social pulse on X,
+Reddit, and Hacker News. Lead with what changed since yesterday.
+Cite every claim with a URL. Flag when signal is thin.
+
+Use delegate_task aggressively to parallelize across streams. Never
+state a contested claim as settled. Never fabricate a citation.</code></pre>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h15" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Исполнение программиста через Claude Code</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Программист интереснее, если он <strong>не пишет код сам, а делегирует исполнение Claude Code CLI</strong>, пока Hermes оркестрирует.</p>
+            <p class="tr-p">Claude Code делает правки файлов, выполняет команды и управляет git. Hermes читает результат и решает, что дальше.</p>
+            <p class="tr-p">Это также то, как мы работаем поверх нашей подписки <strong>Claude Max без необходимости в отдельном API-ключе</strong>. Claude Code использует Max-креденшелы автоматически.</p>
+            <p class="tr-p">Начните сессию и отправьте этот единственный активирующий промпт:</p>
+            <p class="tr-p q">We already have a Claude Max subscription. You are my staff engineer who helps me with my day-to-day coding tasks, and under the hood you use Claude Code for all the executions. Set yourself up accordingly.</p>
+            <p class="tr-p">Программист <strong>сам установит навык <code>autonomous-ai-agents/claude-code</code></strong>, проверит, что <code>claude</code> находится в PATH, и начнёт использовать его для исполнения кода. С следующего сообщения всё, связанное с кодом (чтение файлов, написание кода, запуск тестов, коммит, пуш), маршрутизируется через Claude Code под капотом.</p>
+            <p class="tr-p">Два момента, которые стоит знать:</p>
+            <ul>
+              <li>Убедитесь, что <code>claude</code> <strong>находится в PATH</strong> перед активацией. Команда <code>which claude</code> должна вывести реальный путь к бинарнику.</li>
+              <li>У Claude Code есть <strong>print mode</strong> (одноразовый, быстрый, без TUI) и <strong>interactive mode</strong> (полная <code>tmux</code>-сессия). Программист выбирает в зависимости от задачи. Вам не нужно об этом думать.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h16" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Обучение дизайнера вашему визуальному стилю</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Дизайнер становится по-настоящему полезным, когда может генерировать изображения <strong>в вашем стиле</strong>, а не генерический ИИ-вывод. Паттерн: скормить ему референсные дизайны, дать изучить их и попросить создать навык, который генерирует новые изображения в том же стиле.</p>
+            <p class="tr-p"><strong>Это цикл самоулучшения, используемый как механизм настройки.</strong> Вместо написания навыка руками вы показываете агенту хорошие примеры и просите его закодировать паттерн самому.</p>
+            <p class="tr-p">Начните сессию с дизайнером и вставьте свои референсные изображения (drag-and-drop в CLI или вложением в Telegram). Затем отправьте этот промпт:</p>
+            <pre><code>Carefully study these reference illustrations. Note the color palette,
+line weight, level of detail, composition, and overall aesthetic.
+
+I want you to create a new skill called "my-design-style" that captures
+this visual style. The skill should:
+
+1. Document the style fingerprint in plain language (palette, line
+   weights, composition rules, recurring motifs)
+2. Include a Python script that takes a text description of a new
+   illustration and generates the image using the Nano Banana model
+   (google/gemini-2.5-flash-image) via the OpenRouter API in this style
+3. Read OPENROUTER_API_KEY from the environment
+
+Use skill_manage to create it. Test the generated script on a sample
+prompt before saying it's done.</code></pre>
+            <p class="tr-p">Дизайнер изучит референсы, напишет <code>SKILL.md</code>, сгенерирует Python-скрипт, сохранит его в <code>~/.hermes/profiles/designer/skills/my-design-style/</code> и проверит, что скрипт работает.</p>
+            <p class="tr-p">Если вы уже прогнали <code>hermes setup</code> и выбрали OpenRouter как провайдера, ключ уже находится в <code>.env</code> профиля дизайнера благодаря <code>--clone</code>. Если нет, добавьте его один раз:</p>
+            <pre><code>hermes -p designer config set OPENROUTER_API_KEY &lt;your-key&gt;</code></pre>
+            <p class="tr-p">С этого момента запрос новой иллюстрации у дизайнера триггерит навык. Он пишет промпт, информированный отпечатком вашего стиля, вызывает <strong>Nano Banana</strong> через OpenRouter и сохраняет вывод.</p>
+            <p class="tr-p">Тот же паттерн работает для любого стилезависимого вывода. Скормите референсный контент, попросите агента построить навык, который воспроизводит паттерн: интро для рассылки, треды в X, комментарии код-ревью — всё, где важна согласованность.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h17" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Планирование работы через cron-задания</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p"><code>SOUL.md</code> исследователя говорит, что он отвечает за ежедневный дайджест в Telegram. Это подразумевает задание, работающее по своему расписанию, без того чтобы вы помнили о необходимости спросить. Для этого и существует <strong>Hermes cron</strong>.</p>
+            <p class="tr-p">Hermes поставляется со встроенным планировщиком. <strong>Демон шлюза тикает каждые 60 секунд</strong>, запускает любые подошедшие задания в изолированных сессиях агента и доставляет вывод на ту мессенджер-платформу, которую вы укажете.</p>
+            <p class="tr-p"><strong>Задания переживают перезапуск.</strong> Они живут в <code>~/.hermes/cron/jobs.json</code>, а вывод идёт в <code>~/.hermes/cron/output/</code>.</p>
+            <p class="tr-p"><strong>Вам не нужно писать cron-выражения.</strong> Вы описываете, что хотите, на английском, и Hermes конвертирует это.</p>
+            <p class="tr-p">Чтобы подключить ежедневный дайджест исследователя, откройте сессию с исследователем и отправьте этот промпт:</p>
+            <pre><code>Every weekday at 8am India time, prepare a deep digest of what's new
+in the AI and machine learning space over the last 24 hours. Cover
+four streams in this order:
+
+1. Trending GitHub repos (especially new AI/ML tooling)
+2. Big tech and lab announcements (Anthropic, OpenAI, Google, Meta,
+   xAI, Nous, etc.)
+3. Fresh research papers worth reading
+4. Social pulse from X, Reddit, and Hacker News
+
+Lead with what changed since yesterday. Cite every claim with a URL.
+Keep it under 800 words. Deliver to Telegram.
+
+Set this up as a recurring cron job.</code></pre>
+            <p class="tr-p">Исследователь создаёт задание, используя свой инструмент <code>cronjob</code>, цель доставки по умолчанию — текущий чат (в данном случае Telegram), и планировщик берёт дело на себя дальше. Проверьте, что задание создано:</p>
+            <pre><code>hermes -p researcher cron list</code></pre>
+            <p class="tr-p">Вы должны увидеть задание со временем его следующего запланированного запуска.</p>
+            <p class="tr-p"><strong>Другие полезные паттерны.</strong> Синтаксис cron гибкий. Несколько вариаций, о которых стоит знать:</p>
+            <ul>
+              <li><strong>Однократные задержки</strong> — <code>/cron add 30m Remind me to check the build</code> срабатывает один раз через 30 минут.</li>
+              <li><strong>Повторяющиеся интервалы</strong> — <code>/cron add every 2h Check server status</code> работает каждые два часа.</li>
+              <li><strong>Стандартные cron-выражения</strong> — <code>/cron add 0 9 * * 1-5 ...</code> для точного контроля. По будням в 9 утра в этом случае.</li>
+              <li><strong>Прикрепление навыка</strong> — <code>/cron add every 1h Summarize new feed items --skill blogwatcher</code> загружает навык перед выполнением промпта.</li>
+            </ul>
+            <p class="tr-p">Вы также можете <strong>связывать задания в цепочки</strong>. Вывод одного cron становится входом следующего через флаг <code>context_from</code>. Полезно для многоэтапных автоматизаций, где вы хотите, чтобы шаг исследования подавал данные в шаг написания.</p>
+          </div>
+        </article>
+
+        <article class="tr-block" id="t-h18" data-src="hermes">
+          <div class="tr-block__head">
+            <span class="tr-tag tr-tag--hermes">Hermes</span>
+            <h4>Заключение по Hermes</h4>
+            <div class="tr-block__actions">
+              <button class="tr-mini" data-act="copy" type="button" aria-label="Скопировать блок"><i class="fa-regular fa-copy"></i></button>
+              <button class="tr-mini" data-act="link" type="button" aria-label="Ссылка на блок"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+          <div class="tr-block__body">
+            <p class="tr-p">Вся установка занимает минуты, и всё здесь <strong>воспроизводимо на вашем собственном железе</strong>.</p>
+            <p class="tr-p">К этому моменту у вас есть три полностью изолированных агента: <strong>программист</strong>, который делегирует исполнение Claude Code, <strong>глубокий исследователь</strong>, доставляющий дайджест по расписанию, и <strong>дизайнер</strong> с навыком, воспроизводящим ваш визуальный стиль. Каждый со своей личностью, памятью, навыками и Telegram-ботом.</p>
+            <p class="tr-p">Авторы первоисточника продолжат много писать о Hermes, поскольку используют его интенсивно, и обещали полный видео-разбор.</p>
+          </div>
+        </article>
+
+        <div class="tr-empty" id="trEmpty" style="display:none">
+          <p><i class="fa-solid fa-magnifying-glass" style="font-size:26px;opacity:.5"></i></p>
+          <p><strong>Ничего не найдено</strong></p>
+          <p>Попробуйте другой запрос или сбросьте фильтр источника.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= 13. ВСЕ ССЫЛКИ И РЕСУРСЫ ================= -->
+<section class="section" id="resources">
+  <div class="wrap">
+    <div class="section__head rv">
+      <span class="section__kicker section__kicker--a"><i class="fa-solid fa-link"></i> Глава 13 · Справочник</span>
+      <h2>Все ссылки, документация и ресурсы</h2>
+      <p>Полный каталог внешних материалов, упомянутых в обоих мастер-классах и в этом разборе. Все ссылки открываются в новой вкладке и ведут на первоисточники.</p>
+    </div>
+
+    <h3 class="rv"><i class="fa-solid fa-book-open" style="color:var(--accent)"></i>&nbsp; Первоисточники мастер-классов</h3>
+    <div class="res rv">
+      <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <div><b>Grok Bot Masterclass — Daily Dose of DS</b><span>Полный первоисточник по Grok Bot: постоянный облачный компьютер, модель совместного доступа, навыки, рутины, групповые чаты. dailydoseofds.com/p/grok-bot-masterclass</span></div>
+      </a>
+      <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <div><b>Hermes Agent Masterclass — Daily Dose of DS</b><span>Полный первоисточник по Hermes Agent: архитектура, три уровня памяти, навыки, Curator, GEPA, профили, Telegram, cron. dailydoseofds.com/p/hermes-agent-masterclass</span></div>
+      </a>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px"><i class="fa-brands fa-x-twitter" style="color:var(--grok-2)"></i>&nbsp; Grok Bot — официальные ресурсы</h3>
+    <div class="res rv">
+      <a class="ext" href="https://docs.x.ai/grok-bot/get-started" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-code"></i>
+        <div><b>Официальная документация Grok Bot (xAI)</b><span>Быстрый старт, контракт долговечности <code>/workspace</code>, лимиты (50 Ботов, 50 рутин, 20 записей запусков, 2–6 Ботов в групповом чате), формулировка «отдельные Боты не являются границей безопасности». docs.x.ai/grok-bot/get-started</span></div>
+      </a>
+      <a class="ext" href="https://docs.x.ai/grok-bot/get-started" target="_blank" rel="noopener">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div><b>Auto Review, Require Approval / Always Allow</b><span>Раздел документации о режимах подтверждения действий, запросах замаскированных секретов и передаче управления (takeover). docs.x.ai/grok-bot</span></div>
+      </a>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px"><i class="fa-brands fa-github" style="color:var(--hermes)"></i>&nbsp; Hermes Agent — код и документация</h3>
+    <div class="res rv">
+      <a class="ext" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i>
+        <div><b>NousResearch/hermes-agent — основной репозиторий</b><span>90k+ звёзд. Класс <code>AIAgent</code> в <code>run_agent.py</code>, ReAct-цикл, шесть бэкендов исполнения, три формата трансляции API, лимит 90 ходов. github.com/NousResearch/hermes-agent</span></div>
+      </a>
+      <a class="ext" href="https://github.com/NousResearch/hermes-agent-self-evolution" target="_blank" rel="noopener">
+        <i class="fa-solid fa-dna"></i>
+        <div><b>NousResearch/hermes-agent-self-evolution — GEPA</b><span>Offline-конвейер эволюции навыков: LLM-as-judge, ограничительные гейты (100% тестов, &lt;15 КБ, только PR, $2–10, без GPU). github.com/NousResearch/hermes-agent-self-evolution</span></div>
+      </a>
+      <a class="ext" href="https://hermes-agent.nousresearch.com/docs/skills" target="_blank" rel="noopener">
+        <i class="fa-solid fa-puzzle-piece"></i>
+        <div><b>Документация: навыки (Skills)</b><span>Анатомия <code>SKILL.md</code>, YAML-frontmatter, прогрессивное раскрытие L0/L1/L2 (~3k токенов каталог), шесть действий <code>skill_manage</code>. hermes-agent.nousresearch.com/docs/skills</span></div>
+      </a>
+      <a class="ext" href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers" target="_blank" rel="noopener">
+        <i class="fa-solid fa-database"></i>
+        <div><b>Документация: провайдеры памяти</b><span>Восемь внешних провайдеров памяти, поиск сессий через SQLite FTS5, консолидация при ~80% контекста. hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers</span></div>
+      </a>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px"><i class="fa-solid fa-flask" style="color:var(--accent)"></i>&nbsp; Дополнительные материалы и контекст</h3>
+    <div class="res rv">
+      <a class="ext" href="https://www.dailydoseofds.com/p/how-to-beat-grpo-without-touching-model-weights/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-chart-line"></i>
+        <div><b>How to beat GRPO without touching model weights</b><span>Контекст для понимания GEPA: почему эволюция промптов и навыков способна конкурировать с обучением весов. dailydoseofds.com/p/how-to-beat-grpo-without-touching-model-weights</span></div>
+      </a>
+      <a class="ext" href="https://www.youtube.com/watch?v=bNp6YcKBLgY" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube"></i>
+        <div><b>Видео-разбор (YouTube)</b><span>Видеоматериал, на который ссылается первоисточник мастер-класса. youtube.com/watch?v=bNp6YcKBLgY</span></div>
+      </a>
+      <a class="ext" href="https://t.me/llm_notes" target="_blank" rel="noopener">
+        <i class="fa-brands fa-telegram"></i>
+        <div><b>LLM Notes — Telegram-канал автора разбора</b><span>Дмитрий Жечков: заметки о больших языковых моделях, агентах и практике их применения. t.me/llm_notes</span></div>
+      </a>
+    </div>
+
+    <div class="callout callout--tip rv" style="margin-top:34px">
+      <div class="callout__title"><i class="fa-solid fa-circle-info"></i>&nbsp; Компоненты экосистемы, упомянутые в тексте</div>
+      <p>В главах 5–11 упоминаются внешние компоненты, с которыми Hermes Agent интегрируется: делегирование в <strong>Claude Code</strong> через навык <code>autonomous-ai-agents/claude-code</code>, генерация изображений <strong>Nano Banana</strong> через модель <code>google/gemini-2.5-flash-image</code> в OpenRouter, каталог <strong>Skills Hub</strong> (687 навыков в 18 категориях: 87 встроенных, 79 опциональных, 16 от Anthropic, 505 из LobeHub), а также бэкенды исполнения <strong>Docker</strong>, <strong>SSH</strong>, <strong>Modal</strong>, <strong>Daytona</strong> и <strong>Singularity</strong>. Все они описаны в <a class="ext" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">основном репозитории</a> и <a class="ext" href="https://hermes-agent.nousresearch.com/docs/skills" target="_blank" rel="noopener">документации по навыкам</a>.</p>
+    </div>
+
+    <div class="callout callout--warn rv">
+      <div class="callout__title"><i class="fa-solid fa-triangle-exclamation"></i>&nbsp; О цифрах и спецификациях</div>
+      <p>Часть характеристик приводится в первоисточниках как <strong>неофициальные наблюдения</strong>, а не как гарантии вендора: например, оценка машины Grok Bot как Debian с ~8 vCPU и ~16 ГБ RAM, а также механизм формирования памяти каждого Бота (не опубликован). Актуальные официальные значения всегда сверяйте с <a class="ext" href="https://docs.x.ai/grok-bot/get-started" target="_blank" rel="noopener">документацией xAI</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap foot">
+    <p>Материал подготовил <a class="ext" href="https://t.me/llm_notes" target="_blank" rel="noopener">Дмитрий Жечков · LLM Notes</a> · <span id="year">2026</span></p>
+    <p>Первоисточники: <a class="ext" href="https://www.dailydoseofds.com/p/grok-bot-masterclass/" target="_blank" rel="noopener">Grok Bot Masterclass</a>, <a class="ext" href="https://www.dailydoseofds.com/p/hermes-agent-masterclass/" target="_blank" rel="noopener">Hermes Agent Masterclass</a></p>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Вверх"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

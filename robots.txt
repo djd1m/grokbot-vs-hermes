@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dzhechko.github.io/grok-bot-hermes-masterclass/sitemap.xml

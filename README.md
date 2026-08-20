@@ -1,21 +1,120 @@
-```txt
-npm install
-npm run dev
+# Grok Bot и Hermes Agent — мастер-класс, практический обзор и сравнение (2026)
+
+Статический интерактивный веб-сайт на русском языке, построенный на содержании двух мастер-классов
+Daily Dose of DS. Готов к публикации на **GitHub Pages** (сборка не требуется).
+
+## О проекте
+
+- **Тема**: Мастер-класс по Grok Bot и Hermes Agent — практический обзор и сравнение
+- **Автор разбора**: Дмитрий Жечков — [t.me/llm_notes](https://t.me/llm_notes)
+- **Дата**: 2026 год
+- **Первоисточники**:
+  - [Grok Bot Masterclass](https://www.dailydoseofds.com/p/grok-bot-masterclass/)
+  - [Hermes Agent Masterclass](https://www.dailydoseofds.com/p/hermes-agent-masterclass/)
+
+## Структура изложения (13 глав)
+
+Вместо простой схемы «сначала одно, потом другое, потом сравнение» выбрана последовательность,
+которая сначала формулирует общую проблему, затем разбирает каждый продукт от концепции к
+внутреннему устройству и практике, и только после этого переходит к сравнению и выбору.
+
+| # | Раздел | Anchor | Содержание |
+|---|--------|--------|------------|
+| 1 | Постановка задачи | `#problem` | Проблема полуоткрытой крышки ноутбука, состояние в контексте, Devin / Manus / ChatGPT Work |
+| 2 | Что такое Grok Bot | `#grok` | Определение Бота, три определяющих свойства, офисная аналогия, «не граница безопасности» |
+| 3 | Архитектура Grok Bot | `#grok-arch` | 5 аккордеонов: облачный компьютер, модель разделения, слой действий, авторизация и takeover, память |
+| 4 | Работа с Grok Bot | `#grok-work` | 5 табов: создание Бота, навыки, Teach a task, рутины, групповые чаты |
+| 5 | Что такое Hermes Agent | `#hermes` | 90k+ звёзд, `AIAgent` / `run_agent.py`, ReAct, 6 бэкендов, `SOUL.md` |
+| 6 | Память Hermes | `#hermes-memory` | Три уровня памяти, `~/.hermes/`, `MEMORY.md` / `USER.md`, консолидация при ~80% |
+| 7 | Навыки и саморазвитие | `#hermes-skills` | Анатомия `SKILL.md`, прогрессивное раскрытие L0/L1/L2, Curator, конвейер GEPA |
+| 8 | Детальное сравнение | `#compare` | Таблица на 20 критериев, расхождения по памяти и навыкам, плюсы/минусы |
+| 9 | Что выбрать | `#choose` | 12 сценариев → рекомендация, гибридная схема |
+| 10 | Ландшафт | `#landscape` | Сравнение с OpenClaw, Devin, Manus, ChatGPT Work, Claude computer use |
+| 11 | Практика и установка | `#setup` | 4 таба с командами: Grok Bot, Hermes, мультиагентная схема, cron |
+| 12 | Интерактивный транскрипт | `#transcript` | 36 блоков с поиском, фильтром по источнику и оглавлением |
+| 13 | Все ссылки и ресурсы | `#resources` | 11 карточек внешних ресурсов + примечания об экосистеме и неофициальных цифрах |
+
+## Интерактивные возможности
+
+- **Интерактивный транскрипт**: 36 блоков (18 Grok + 18 Hermes), живой поиск с подсветкой
+  (`<mark>` через `document.createTreeWalker` — инлайн-ссылки внутри текста не ломаются),
+  фильтр по источнику (все / Grok / Hermes), синхронизированное оглавление, копирование блока
+  и постоянная ссылка на блок.
+- **Тёмная и светлая темы** с сохранением выбора в `localStorage`.
+- **Прогресс чтения**, подсветка активного раздела в навигации (IntersectionObserver).
+- **Аккордеоны и табы** для плотного материала.
+- **Кнопки копирования** автоматически добавляются ко всем блокам кода (33 блока).
+- **Mobile-first**: боковое меню-drawer, скрываемое оглавление, скроллируемые таблицы и код,
+  контрольные точки 1080 / 960 / 720 / 420 px, поддержка `prefers-reduced-motion`, стили печати.
+
+## SEO
+
+- `<title>`, `description`, `keywords`, `author`, `robots`, `canonical`
+- Open Graph и Twitter Card + обложка `assets/og-cover.svg` (1200×630)
+- JSON-LD `@graph`: `Article` (с `citation` на оба первоисточника), `FAQPage` (4 вопроса),
+  `BreadcrumbList`
+- Семантический HTML5, осмысленные `id`, `robots.txt`, `sitemap.xml`
+- `.nojekyll` — GitHub Pages отдаёт файлы напрямую, без обработки Jekyll
+
+## Структура файлов
+
+```
+webapp/
+├── index.html              # весь сайт: SEO-голова, 13 разделов, транскрипт, футер
+├── assets/
+│   ├── css/styles.css      # дизайн-система, темы, адаптивность
+│   ├── js/app.js           # тема, прогресс, drawer, аккордеоны, табы, копирование, поиск
+│   └── og-cover.svg        # обложка для соцсетей 1200×630
+├── .nojekyll               # обязательно для GitHub Pages
+├── robots.txt
+└── sitemap.xml
 ```
 
-```txt
-npm run deploy
+Файлы `package.json`, `vite.config.ts`, `wrangler.jsonc`, `src/`, `public/` остались от
+изначального шаблона и сайтом не используются — сборка для GitHub Pages не нужна.
+
+## Локальный запуск
+
+```bash
+cd /home/user/webapp
+python3 -m http.server 3000
+# затем откройте http://localhost:3000
 ```
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+## Публикация на GitHub Pages
 
-```txt
-npm run cf-typegen
+```bash
+cd /home/user/webapp
+git add -A
+git commit -m "Grok Bot и Hermes Agent masterclass site"
+git remote add origin https://github.com/<USER>/<REPO>.git
+git push -u origin main
 ```
 
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
+Затем в репозитории: **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)`**.
 
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
-```
+> **Важно:** канонический URL, `og:image`, `sitemap.xml` и `robots.txt` содержат адрес
+> `https://dzhechko.github.io/grok-bot-hermes-masterclass/`. Если имя пользователя или репозитория
+> отличается, замените его в `index.html` (строки с `canonical`, `og:url`, `og:image`,
+> `twitter:image`, JSON-LD), `robots.txt` и `sitemap.xml`.
+
+## Проверка качества
+
+| Проверка | Результат |
+|---|---|
+| Баланс HTML-тегов (20 типов) | 0 расхождений |
+| Дубли `id` | нет |
+| Битые внутренние якоря | нет |
+| Соответствие JS-селекторов разметке | все найдены |
+| Ошибки в консоли браузера | нет |
+| Тема, аккордеоны, табы, копирование | PASS |
+| Поиск: подсветка, пустое состояние, сброс, фильтр | PASS |
+| Сохранность инлайн-ссылок после подсветки | PASS |
+| Мобильный вид 390 px: нет горизонтального скролла | PASS |
+
+## Статус
+
+- **Платформа**: GitHub Pages (статический сайт, без сборки)
+- **Стек**: HTML5 + CSS3 (custom properties) + vanilla JS, Tailwind не используется;
+  из CDN подключены только Google Fonts (Inter, JetBrains Mono) и Font Awesome 6.5.2
+- **Обновлено**: 2026-08-20
